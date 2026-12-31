@@ -2,7 +2,7 @@
 
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
-- **Status:** Pre-Implementation (Documentation Initialized)
+- **Status:** Phase 1 Completed – Ready for Review (Phase 2 Not Started)
 - **Last Updated:** 2026-12-31
 
 ---
@@ -45,7 +45,7 @@ No application code has been written, no dependencies have been installed, and P
 
 | Phase | Phase Name | Scope Summary | Status |
 | --- | --- | --- | --- |
-| Phase 1 | Environment Setup | Python, VS Code, Arduino IDE/ESP32 support, Git/GitHub, app directory structure, Python dependencies, verification | Not Started |
+| Phase 1 | Environment Setup | Python, VS Code, Arduino IDE/ESP32 support, Git/GitHub, app directory structure, Python dependencies, verification | Completed – Ready for Review |
 | Phase 2 | Sensor and Component Selection | ESP32, MQ-135, DHT22, PMS5003, optional MQ-2/OLED/LEDs/buzzer, specs, compatibility, virtual equivalents | Not Started |
 | Phase 3 | Circuit Design and Simulation | Circuit architecture, GPIO pins, wiring diagrams, voltage/power specs, UART/ADC/digital interfaces, simulation | Not Started |
 | Phase 4 | Sensor Data Reading | ESP32 firmware, sensor acquisition, Python virtual simulator, validation, standardized format, backend comms | Not Started |

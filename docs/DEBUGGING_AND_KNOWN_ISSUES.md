@@ -3,17 +3,17 @@
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
 - **Status:** Active
-- **Last Updated:** 2026-12-30
+- **Last Updated:** 2026-12-31
 
 ---
 
 ## Known Issues Register
 
-> No application issues exist yet because implementation has not started. Track every defect, bug, or anomaly here as development progresses.
-
 | Issue ID | Phase | Component | Description | Severity | Status | Resolution / Workaround |
 | --- | --- | --- | --- | --- | --- | --- |
-| — | — | — | No application issues logged yet | — | — | Pre-implementation baseline |
+| `ENV-001` | Phase 1 | Arduino IDE | Directory `C:\Users\rishi\AppData\Local\Programs\Arduino IDE` exists, but executable/version could not be verified from the sandboxed terminal | Low | Open | Verify manually in Windows before Phase 4 firmware work (note: PlatformIO IDE is also installed in VS Code) |
+| `ENV-002` | Phase 1 | ESP32 Board Package | `Arduino15\packages\esp32\tools` (`3.3.11`, `esptool_py 5.3.1`) is present, but `packages\esp32\hardware\esp32` is missing | Medium | Open | Re-install or verify ESP32 core via Arduino IDE Boards Manager (or PlatformIO) prior to Phase 4 |
+| `ENV-003` | Phase 1 | Windows `py` Launcher | `py -0p` reports no installed Pythons in sandboxed view | Low | Mitigated | Direct `python` (`3.11.0`) and `.venv\Scripts\python.exe` work reliably |
 
 ---
 

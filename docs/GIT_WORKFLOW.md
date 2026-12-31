@@ -84,7 +84,7 @@ A **clean Git working tree** is required at the end of every completed implement
 
 ## Repository Hygiene (`.gitignore`)
 
-The root `.gitignore` excludes Python virtual environments, caches, `.env` secrets, SQLite database files and journals, runtime logs, temporary directories, generated reports, firmware build artifacts, and IDE/OS temporary files—while keeping source code, `docs/`, requirements files, and intentional project evidence tracked.
+The root `.gitignore` excludes Python virtual environments, caches, `.env` secrets, SQLite database files and journals, `data/runtime/*`, `outputs/logs/*`, `outputs/reports/*` (while preserving `.gitkeep` placeholders), temporary directories, firmware build artifacts, and IDE/OS temporary files—while keeping source code, `docs/`, `data/samples/`, `requirements.txt`, and intentional project evidence tracked.
 
 ---
 

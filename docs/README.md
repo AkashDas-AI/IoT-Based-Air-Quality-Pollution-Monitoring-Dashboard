@@ -3,7 +3,7 @@
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
 - **Entry Point:** `docs/README.md`
-- **Current Status:** Pre-Implementation Baseline (Phase 1 Not Started)
+- **Current Status:** Phase 1 Completed – Ready for Review (Phase 2 Not Started)
 - **Last Updated:** 2026-12-31
 
 ---
@@ -126,11 +126,11 @@ All technical documentation lives exclusively inside `docs/`.
 
 ## Project Status
 
-- **Current Phase:** Pre-Phase 1 (Documentation Baseline Only)
-- **Application Code:** Not created
-- **Dependencies Installed:** None
-- **Hardware / Firmware:** Not wired or flashed
+- **Current Phase:** Phase 1 – Environment Setup (Completed – Ready for Review; Phase 2 Not Started)
+- **Application Code:** Not created (organizational directories with `.gitkeep` only)
+- **Dependencies Installed:** Baseline Python packages installed in `.venv` from `requirements.txt` (verified)
+- **Hardware / Firmware:** Not wired or flashed; Arduino IDE / ESP32 package need verification before Phase 4
 - **Backend / Database / Frontend:** Planned only (local Streamlit + Plotly, FastAPI, SQLite; cloud hosting optional later — not implemented or tested)
-- **Completed:** Baseline technical documentation structure inside `docs/` and this central navigation README.
+- **Completed:** Documentation suite, local Git workflow & history, `.venv` environment setup, modular project directory structure, and root `README.md`.
 
 No planned feature described in this documentation suite has been implemented or tested yet. Track future progress in [DOCUMENTATION_INDEX.md](DOCUMENTATION_INDEX.md), [EXECUTION_LOG.md](EXECUTION_LOG.md), and [TESTING_AND_VALIDATION_REPORTS.md](TESTING_AND_VALIDATION_REPORTS.md).

@@ -2,22 +2,62 @@
 
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
-- **Status:** Baseline Ready (No Dependencies Installed Yet)
+- **Status:** Phase 1 Complete (Python `.venv` Configured & Verified)
 - **Last Updated:** 2026-12-31
 
 ---
 
-## Installed Dependencies Inventory
+## Verified Development Environment (Phase 1)
 
-> **Current State:** No packages, SDKs, or libraries have been installed. This table will be updated strictly when dependencies are added during implementation.
+| Tool | Verified Version / Path | Status |
+| --- | --- | --- |
+| **Python** | `3.11.0` (`C:\Users\rishi\AppData\Local\Programs\Python\Python311\python.exe`) | Verified |
+| **Virtual Environment** | `.venv/` (`Python 3.11.0`, `pip 22.3` inside `.venv`; system `pip 26.1.1`) | Verified |
+| **SQLite (built-in)** | `sqlite3 3.38.4` | Verified |
+| **Git** | `2.56.1.windows.2` (branch `main`, local only, author `Akash Das`) | Verified |
+| **Visual Studio Code** | `1.151.1` (x64) with Python, Pylance, Debugpy, Python Envs, and PlatformIO IDE extensions | Verified |
+| **Arduino IDE** | Directory `C:\Users\rishi\AppData\Local\Programs\Arduino IDE` exists, but executable/version could not be verified from sandbox | Unverified |
+| **ESP32 Arduino Package** | `Arduino15\packages\esp32\tools` (`3.3.11`, `esptool_py 5.3.1`) present; `hardware\esp32` missing | Incomplete / Needs Check |
 
-| Component | Package / Library | Version | Purpose | Status |
+---
+
+## Python Virtual Environment Setup
+
+Create, activate, install, and verify from the repository root (PowerShell):
+
+```powershell
+# Create virtual environment
+python -m venv .venv
+
+# Activate virtual environment
+.\.venv\Scripts\Activate.ps1
+
+# Install baseline dependencies
+python -m pip install -r requirements.txt
+
+# Verify core imports
+python -c "import sqlite3, fastapi, uvicorn, streamlit, plotly, pandas, pydantic, dotenv, pytest, httpx; print('All imports OK')"
+```
+
+---
+
+## Installed Dependencies Inventory (Verified in `.venv`)
+
+> Direct baseline dependencies are declared in [../requirements.txt](../requirements.txt). No MQTT packages are installed.
+
+| Component | Package / Library | Verified Version | Purpose | Status |
 | --- | --- | --- | --- | --- |
-| Firmware (ESP32) | — | — | None installed yet | Pending |
-| Backend | — | — | None installed yet | Pending |
-| Database / ORM | — | — | None installed yet | Pending |
-| Frontend | — | — | None installed yet | Pending |
-| Testing / Tooling | — | — | None installed yet | Pending |
+| Backend | `fastapi` | `0.170.8` | HTTP REST API framework | Installed & Verified |
+| Backend Server | `uvicorn` | `0.58.0` | ASGI server for FastAPI | Installed & Verified |
+| Dashboard | `streamlit` | `1.69.0` | Interactive web dashboard | Installed & Verified |
+| Visualization | `plotly` | `6.9.0` | Interactive environmental charts | Installed & Verified |
+| Data Processing | `pandas` | `2.3.3` | Tabular analytics & report export | Installed & Verified |
+| Validation | `pydantic` | `2.14.4` | Request/response schema validation | Installed & Verified |
+| Configuration | `python-dotenv` | `1.2.5` | `.env` configuration loading | Installed & Verified |
+| Testing | `pytest` | `9.2.0` | Unit and integration test runner | Installed & Verified |
+| HTTP Client | `httpx` | `0.29.0` | Simulator/test HTTP client | Installed & Verified |
+| Database | `sqlite3` (stdlib) | `3.38.4` | Built-in SQLite persistence | Verified |
+| Firmware (ESP32) | Arduino/ESP32 libraries | — | Deferred to Phase 4 | Pending |
 
 ---
 
@@ -26,11 +66,11 @@
 | Variable / Setting (Planned) | Category | Purpose | Default / Note |
 | --- | --- | --- | --- |
 | `APP_ENV` | Runtime | Environment mode (`development`, `testing`, `production`) | TBD |
-| `API_HOST` / `API_PORT` | Backend | Bind host and port for API server | TBD |
+| `API_HOST` / `API_PORT` | Backend | Bind host and port for FastAPI server | TBD |
 | `DATABASE_URL` | Database | Connection string / file path for SQLite database | SQLite baseline (never commit secrets) |
 | `MQTT_BROKER_URL` *(optional future)* | Messaging | Optional future broker URL (not used in initial HTTP baseline) | Not used initially |
 | `DEVICE_API_KEY` | Security | Shared/per-device authentication token for ingestion | TBD (secret) |
-| `LOG_LEVEL` / `LOG_DIR` | Logging | Logging verbosity and output directory | TBD |
+| `LOG_LEVEL` / `LOG_DIR` | Logging | Logging verbosity and output directory | `outputs/logs/` |
 | `SIMULATOR_ENABLED` | Simulation | Toggle virtual sensor generator on/off | TBD |
 | `SIMULATOR_INTERVAL_SEC` | Simulation | Sampling period for virtual telemetry | TBD |
 | `AQI_STANDARD` | AQI Engine | Selected official breakpoint standard | CPCB National AQI (where valid data is available) |
@@ -43,4 +83,4 @@
 
 - Never commit real API keys, Wi-Fi credentials, database passwords, or tokens into source control or documentation.
 - Document only placeholder names and descriptions inside `docs/`.
-- Maintain a `.env.example` template once implementation begins.
+- Maintain a `.env.example` template when backend configuration is implemented.
