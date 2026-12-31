@@ -1,0 +1,67 @@
+# Air Quality Report Generation
+
+- **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
+- **Author:** Akash Das
+- **Status:** Planned (Not Implemented or Tested)
+- **Last Updated:** 2026-12-31
+
+---
+
+## Overview
+
+This document defines the planned air-quality report generation feature for the **IoT-Based Air Quality & Pollution Monitoring Dashboard**. Reports convert actual stored readings from the SQLite database into structured, downloadable files for analysis, academic evaluation, and audit evidence.
+
+> **Accuracy Rule:** All generated CSV and TXT reports must be derived strictly from **actual stored readings**—never fabricated example rows. Missing values must be clearly distinguished from numeric zero (`0`). If an official AQI value cannot be validly calculated under the applicable CPCB National AQI methodology, the report must mark it as **unavailable** (e.g., blank / `N/A`) rather than inventing a value.
+
+---
+
+## Required Report Fields
+
+Every air-quality report record must support the following fields:
+
+| Field | Unit / Type | Meaning & Rules |
+| --- | --- | --- |
+| **Timestamp** | ISO 8601 (UTC / documented local offset) | Time of measurement capture (and receipt where applicable) |
+| **Device / Source ID** | String | Identifies the ESP32 node or virtual simulator instance and `source_type` (`hardware` or `simulated`) |
+| **Air-Quality Value** | Numeric or `N/A` | Exact meaning and unit must be labeled; official AQI only when valid, otherwise marked unavailable or explicitly labeled as an educational/project-defined indicator |
+| **PM2.5 Concentration** | µg/m³ | Particulate matter ≤ 2.5 µm estimate from PMS5003 or simulator |
+| **PM10 Concentration** | µg/m³ | Particulate matter ≤ 10 µm estimate from PMS5003 or simulator |
+| **Temperature** | °C | Ambient temperature from DHT22 or simulator |
+| **Relative Humidity** | %RH | Relative humidity from DHT22 or simulator |
+| **Pollution Category** | String | Configured category/band (educational vs. official clearly labeled) |
+| **Alert Status** | String | Active/triggered alert state and severity at the time of reading |
+
+---
+
+## Supported Report Formats
+
+### Required Formats (Baseline)
+- **CSV (`.csv`):** Machine-readable tabular export with consistent column headers, explicit units, ISO 8601 timestamps, empty/null-safe missing values (distinct from `0`), and `source_type` tagging.
+- **Plain-Text TXT (`.txt`):** Human-readable summary report containing report metadata (author/project, generation timestamp, selected time range, device/source filter), summary statistics (min, max, average, valid sample count, missing count), alert summary, and tabular/key-value highlights.
+
+### Optional Future Enhancement
+- **PDF (`.pdf`):** Printable formatted report combining summary tables and optional chart snapshots. Not required for the initial baseline.
+
+---
+
+## Report Generation Behaviour (Planned)
+
+1. **Historical Selection:** Filter by date/time range, `device_id`, and `source_type` (`hardware`, `simulated`, or `all` with clear separation).
+2. **Consistent Schema:** Use standardized column/field names and explicit units across CSV and TXT outputs.
+3. **Missing-Data Handling:** Represent missing/invalid measurements as empty cells (CSV) or `N/A` (TXT) — never coerce missing readings to `0`.
+4. **AQI Integrity:** Leave official AQI unavailable whenever required pollutant inputs, averaging windows, or valid breakpoints are absent. Never derive official AQI from raw MQ-135/MQ-2 ADC counts.
+5. **Export & Download:** Expose export through the FastAPI backend (`GET /api/reports/export`) and trigger file downloads directly from the Streamlit dashboard.
+6. **Report Validation:** Verify row counts, header consistency, timestamp ordering, unit labels, and agreement with underlying SQLite records before marking the feature tested.
+
+---
+
+## Required Evidence & Screenshots (For Final Review)
+
+> All screenshots must come from actual implemented output during testing.
+
+- Report generation interface in the Streamlit dashboard (filters, format selector, download button).
+- CSV download confirmation or generated `.csv` file listing.
+- Actual CSV file contents showing headers, units, timestamps, and stored values.
+- Actual plain-text `.txt` report contents showing summary metadata, stats, and alert state.
+- Optional PDF report output (if implemented as an enhancement).
+- Matching stored sensor readings in SQLite/dashboard history to confirm report fidelity.
