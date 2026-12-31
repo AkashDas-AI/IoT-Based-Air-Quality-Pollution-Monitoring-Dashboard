@@ -1,0 +1,56 @@
+# Testing and Validation Reports
+
+- **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
+- **Author:** Akash Das
+- **Status:** Active (No Application Tests Executed Yet)
+- **Last Updated:** 2026-12-31
+
+---
+
+## Testing Strategy (Planned)
+
+| Test Category | Scope | Validation Focus |
+| --- | --- | --- |
+| **Documentation Verification** | `docs/` structure and naming | Files exist inside `docs/`, use full capital letters without numeric prefixes, and cover required technical topics |
+| **Unit Tests** | AQI engine, calibration math, validators, alert rules | Boundary conditions, interpolation accuracy, invalid inputs, cooldown logic |
+| **Integration Tests** | Ingestion API, database persistence, logging, report exports | Payload lifecycle, DB reads/writes, error responses, report accuracy |
+| **Virtual Simulation Tests** | Scenarios A–E | Normal, Moderate, Smoke/Gas Leakage, Hazardous, Temp/Humidity Variation; 9-step output pipeline; `source_type` tagging |
+| **Report Generation Tests** | CSV & TXT (PDF optional) | Required fields, missing values distinct from `0`, official AQI marked unavailable if invalid, match with SQLite |
+| **Hardware & Sensor Tests** | ESP32 wiring, GPIO reads, Wi-Fi reconnect, calibration | Stable readings, power integrity, checksum verification, warm-up handling, real Serial Monitor evidence |
+| **End-to-End (E2E) Tests** | Source -> FastAPI -> SQLite -> Streamlit Dashboard | Live auto-refresh, alert widget states, Plotly trend charts, CSV/TXT export downloads |
+
+---
+
+## Required Screenshot & Evidence Checklist (For Final Review)
+
+> All screenshots must show **actual implemented output**. Never use mockups or present simulator logs as physical ESP32 Serial Monitor evidence.
+
+- **Dashboard:** Full overview, 9 required sensor readings, pollution status & alert widget, PM2.5/PM10 graphs, temperature/humidity graphs, historical data view, report/export interface.
+- **Virtual Simulation (Console/Log Output):** Scenario A (Normal), Scenario B (Moderate), Scenario C (Smoke/Gas Leakage), Scenario D (Hazardous), Scenario E (Temp/Humidity Variation), alert trigger, updated dashboard & graphs, saved CSV/TXT/log files.
+- **Physical Hardware (When Available):** ESP32 Serial Monitor screenshots showing actual sensor output.
+- **Reports:** Report generation UI, CSV download/file listing, CSV contents, TXT report contents, optional PDF output, and matching stored SQLite readings.
+
+---
+
+## Validation Reports Log
+
+| Date (IST) | Phase | Test Suite / Check | Result | Evidence / Summary |
+| --- | --- | --- | --- | --- |
+| 2026-12-30 | Pre-Phase 1 | `docs/` baseline structure check | PASS | Verified only `docs/` exists in workspace, all 16 files use full capital letters without numeric prefixes, no application code modified, no dependencies installed |
+
+---
+
+## Report Template (For Future Phases)
+
+Use this template after each implementation phase:
+
+```text
+Phase / Milestone:
+Date:
+Scope Tested:
+Validation Steps Performed:
+Expected Outcome:
+Actual Outcome:
+Status: PASS / FAIL / BLOCKED
+Notes / Follow-Up Actions:
+```
