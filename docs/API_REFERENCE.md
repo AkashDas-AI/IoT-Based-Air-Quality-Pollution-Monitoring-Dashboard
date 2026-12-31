@@ -1,0 +1,77 @@
+# API Reference
+
+- **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
+- **Author:** Akash Das
+- **Status:** Planned (No Endpoints Implemented Yet)
+- **Last Updated:** 2026-12-31
+
+---
+
+## Overview
+
+This document defines the planned **FastAPI HTTP REST** API surface connecting physical ESP32 devices, the Python virtual sensor simulator, and the Streamlit + Plotly monitoring dashboard to the backend service. All routes, methods, authentication schemes, and schemas are preliminary baselines and will be updated with exact contracts as endpoints are implemented.
+
+---
+
+## Planned Endpoint Inventory
+
+| Category | Method | Route (Planned) | Purpose | Status |
+| --- | --- | --- | --- | --- |
+| **Health** | `GET` | `/api/health` | Service and database health check | Planned |
+| **Ingestion** | `POST` | `/api/telemetry` | Ingest telemetry payload from ESP32 or virtual simulator | Planned |
+| **Telemetry** | `GET` | `/api/telemetry/latest` | Fetch latest readings across devices or by `device_id` | Planned |
+| **Telemetry** | `GET` | `/api/telemetry/history` | Query time-range readings with optional aggregation interval | Planned |
+| **AQI** | `GET` | `/api/aqi/current` | Return latest AQI score, category, and dominant pollutant | Planned |
+| **AQI** | `GET` | `/api/aqi/trends` | Return historical AQI trend series | Planned |
+| **Devices** | `GET` | `/api/devices` | List registered ESP32 and virtual devices with status | Planned |
+| **Devices** | `POST` | `/api/devices` | Register a new physical or virtual sensor node | Planned |
+| **Alerts** | `GET` | `/api/alerts` | List active, acknowledged, and resolved alerts | Planned |
+| **Alerts** | `PATCH` | `/api/alerts/{alert_id}` | Acknowledge or resolve an alert | Planned |
+| **Calibration** | `GET` | `/api/calibration/{sensor_id}` | Retrieve calibration history and active offsets | Planned |
+| **Calibration** | `POST` | `/api/calibration/{sensor_id}` | Record a new calibration entry | Planned |
+| **Simulator** | `GET` | `/api/simulator/status` | View current virtual simulator state and active profile | Planned |
+| **Simulator** | `POST` | `/api/simulator/control` | Start, stop, or switch virtual simulation profile | Planned |
+| **Reports** | `GET` | `/api/reports/export` | Export filtered telemetry/AQI summary from stored SQLite readings (**CSV**, plain-text **TXT**; PDF optional) | Planned |
+
+> **Optional Future Enhancements (Not in Initial Baseline):** WebSocket live push (e.g., `/ws/live`) and MQTT ingestion may be considered after the HTTP REST + Streamlit auto-refresh baseline is implemented and tested.
+
+---
+
+## Planned Telemetry Payload Format
+
+```json
+{
+  "device_id": "esp32-node-alpha",
+  "source_type": "hardware",
+  "timestamp": "2026-12-30T19:00:00Z",
+  "readings": {
+    "pm25": null,
+    "pm10": null,
+    "co2": null,
+    "co": null,
+    "voc": null,
+    "temperature": null,
+    "humidity": null
+  },
+  "quality_flag": "valid"
+}
+```
+
+---
+
+## Standard Error Response Plan
+
+- `400 Bad Request` — Malformed JSON or failed schema validation.
+- `401 Unauthorized` / `403 Forbidden` — Missing or invalid device/API credential.
+- `404 Not Found` — Unknown `device_id`, `sensor_id`, or `alert_id`.
+- `422 Unprocessable Entity` — Semantically invalid measurement values or time range.
+- `500 Internal Server Error` — Unexpected server or database error (logged with correlation ID).
+
+---
+
+## Security & Validation Plan
+
+- Device authentication via API key / token (TBD) for hardware ingestion routes.
+- Strict payload schema validation and timestamp sanity checks.
+- Configurable CORS policy restricted to approved dashboard origins.
+- Rate limiting on ingestion and report export endpoints.
