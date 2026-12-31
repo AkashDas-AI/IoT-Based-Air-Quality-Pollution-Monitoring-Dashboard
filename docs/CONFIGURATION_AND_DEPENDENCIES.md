@@ -2,7 +2,7 @@
 
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
-- **Status:** Phase 1 Complete (Python `.venv` Configured & Verified)
+- **Status:** Phase 1 Partially Verified (`ENV-001` & `ENV-002` Open — Python `.venv` Verified)
 - **Last Updated:** 2026-12-31
 
 ---
@@ -16,8 +16,8 @@
 | **SQLite (built-in)** | `sqlite3 3.38.4` | Verified |
 | **Git** | `2.56.1.windows.2` (branch `main`, local only, author `Akash Das`) | Verified |
 | **Visual Studio Code** | `1.151.1` (x64) with Python, Pylance, Debugpy, Python Envs, and PlatformIO IDE extensions | Verified |
-| **Arduino IDE** | Directory `C:\Users\rishi\AppData\Local\Programs\Arduino IDE` exists, but executable/version could not be verified from sandbox | Unverified |
-| **ESP32 Arduino Package** | `Arduino15\packages\esp32\tools` (`3.3.11`, `esptool_py 5.3.1`) present; `hardware\esp32` missing | Incomplete / Needs Check |
+| **Arduino IDE** | Empty folder `C:\Users\rishi\AppData\Local\Programs\Arduino IDE`; no registry/Start Menu/Appx/PATH executable found (prior logs from `2026-08-19` exist in `C:\Users\rishi\.arduinoIDE\logs`) | **Missing (`ENV-001`)** |
+| **ESP32 Arduino Package** | `Arduino15\packages\esp32\tools` and staged `esp32-core-3.3.11.zip` (46.9 MB) exist, but `packages\esp32\hardware` is missing and `arduino-cli.yaml` has `additional_urls: []` | **Incomplete (`ENV-002`)** |
 
 ---
 
