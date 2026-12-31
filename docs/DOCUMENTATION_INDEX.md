@@ -4,7 +4,7 @@
 - **Author:** Akash Das
 - **Documentation Directory:** `docs/`
 - **Main Entry Point:** [README.md](README.md)
-- **Current Status:** Phase 1 Completed – Ready for Review (Phase 2 Not Started)
+- **Current Status:** Phase 1 READY FOR REVIEW (Simulation-First Policy; Phase 2 Not Started)
 - **Last Updated:** 2026-12-31
 
 ---
@@ -45,7 +45,7 @@ This directory is the single source of truth for all technical documentation of 
 
 | Phase | Phase Name | Status | Primary Docs Updated |
 | --- | --- | --- | --- |
-| Phase 1 | Environment Setup | Completed – Ready for Review | `CONFIGURATION_AND_DEPENDENCIES.md`, `EXECUTION_LOG.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `DEBUGGING_AND_KNOWN_ISSUES.md`, `PROJECT_CONTEXT.md`, `PROJECT_OVERVIEW.md`, `README.md`, `GIT_WORKFLOW.md` |
+| Phase 1 | Environment Setup | READY FOR REVIEW (Simulation-First) | `CONFIGURATION_AND_DEPENDENCIES.md`, `EXECUTION_LOG.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `DEBUGGING_AND_KNOWN_ISSUES.md`, `PROJECT_CONTEXT.md`, `PROJECT_OVERVIEW.md`, `README.md`, `GIT_WORKFLOW.md` |
 | Phase 2 | Sensor and Component Selection | Not Started | Pending |
 | Phase 3 | Circuit Design and Simulation | Not Started | Pending |
 | Phase 4 | Sensor Data Reading | Not Started | Pending |

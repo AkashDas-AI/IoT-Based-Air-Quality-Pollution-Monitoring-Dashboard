@@ -2,7 +2,7 @@
 
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
-- **Status:** Phase 1 Partially Verified (`ENV-001` & `ENV-002` Open — Python `.venv` Verified)
+- **Status:** Phase 1 Complete – READY FOR REVIEW (Simulation-First Environment Verified; Hardware Tools Deferred)
 - **Last Updated:** 2026-12-31
 
 ---
@@ -16,8 +16,8 @@
 | **SQLite (built-in)** | `sqlite3 3.38.4` | Verified |
 | **Git** | `2.56.1.windows.2` (branch `main`, local only, author `Akash Das`) | Verified |
 | **Visual Studio Code** | `1.151.1` (x64) with Python, Pylance, Debugpy, Python Envs, and PlatformIO IDE extensions | Verified |
-| **Arduino IDE** | Empty folder `C:\Users\rishi\AppData\Local\Programs\Arduino IDE`; no registry/Start Menu/Appx/PATH executable found (prior logs from `2026-08-19` exist in `C:\Users\rishi\.arduinoIDE\logs`) | **Missing (`ENV-001`)** |
-| **ESP32 Arduino Package** | `Arduino15\packages\esp32\tools` and staged `esp32-core-3.3.11.zip` (46.9 MB) exist, but `packages\esp32\hardware` is missing and `arduino-cli.yaml` has `additional_urls: []` | **Incomplete (`ENV-002`)** |
+| **Arduino IDE** *(Deferred — Future Hardware)* | Empty folder `C:\Users\rishi\AppData\Local\Programs\Arduino IDE`; no registry/Start Menu/Appx/PATH exe found | **Deferred / Not Installed (`ENV-001`)** |
+| **ESP32 Arduino Package** *(Deferred — Future Hardware)* | `Arduino15\packages\esp32\tools` and staged `esp32-core-3.3.11.zip` exist; `packages\esp32\hardware` missing | **Deferred / Incomplete (`ENV-002`)** |
 
 ---
 

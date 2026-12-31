@@ -3,7 +3,7 @@
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
 - **Entry Point:** `docs/README.md`
-- **Current Status:** Phase 1 Completed – Ready for Review (Phase 2 Not Started)
+- **Current Status:** Phase 1 READY FOR REVIEW (Simulation-First Policy; Phase 2 Not Started)
 - **Last Updated:** 2026-12-31
 
 ---
@@ -126,10 +126,10 @@ All technical documentation lives exclusively inside `docs/`.
 
 ## Project Status
 
-- **Current Phase:** Phase 1 – Environment Setup (Completed – Ready for Review; Phase 2 Not Started)
+- **Current Phase:** Phase 1 – Environment Setup (READY FOR REVIEW — Simulation-First Policy; Phase 2 Not Started)
 - **Application Code:** Not created (organizational directories with `.gitkeep` only)
 - **Dependencies Installed:** Baseline Python packages installed in `.venv` from `requirements.txt` (verified)
-- **Hardware / Firmware:** Not wired or flashed; Arduino IDE / ESP32 package need verification before Phase 4
+- **Hardware / Firmware (Deferred Future Version):** Arduino IDE, ESP32 board core, physical sensors, firmware, and Serial Monitor testing are **deferred** and not installed/verified.
 - **Backend / Database / Frontend:** Planned only (local Streamlit + Plotly, FastAPI, SQLite; cloud hosting optional later — not implemented or tested)
 - **Completed:** Documentation suite, local Git workflow & history, `.venv` environment setup, modular project directory structure, and root `README.md`.
 
