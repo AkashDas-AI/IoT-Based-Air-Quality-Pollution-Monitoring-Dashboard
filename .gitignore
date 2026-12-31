@@ -29,7 +29,13 @@ secrets.*
 *-wal
 *-shm
 
-# Runtime logs and temporary outputs
+# Runtime data, logs, and generated reports (preserve directory placeholders)
+data/runtime/*
+!data/runtime/.gitkeep
+outputs/logs/*
+!outputs/logs/.gitkeep
+outputs/reports/*
+!outputs/reports/.gitkeep
 logs/
 *.log
 tmp/
