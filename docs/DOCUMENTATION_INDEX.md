@@ -1,0 +1,67 @@
+# Technical Documentation Index
+
+- **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
+- **Author:** Akash Das
+- **Documentation Directory:** `docs/`
+- **Main Entry Point:** [README.md](README.md)
+- **Current Status:** Documentation Baseline Initialized (Phase 1 Not Started)
+- **Last Updated:** 2026-12-31
+
+---
+
+## Purpose
+
+This directory is the single source of truth for all technical documentation of the **IoT-Based Air Quality & Pollution Monitoring Dashboard**. Every architectural decision, hardware specification, circuit connection, GPIO pin assignment, sensor calibration record, backend module, API endpoint, database schema, simulation profile, frontend component, configuration setting, dependency, execution log, test report, and debugging note is maintained exclusively inside `docs/`.
+
+---
+
+## Documentation Catalog
+
+| Document | Technical Coverage | Status |
+| --- | --- | --- |
+| [README.md](README.md) | Main documentation entry point, navigation hub, reading order, and mode comparison | Active |
+| [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) | Master project context, locked baseline stack, mandatory phases, rules, and execution boundary | Active |
+| [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md) | Project goals, scope, authorship, and ten-phase development roadmap | Baseline Ready |
+| [SYSTEM_ARCHITECTURE.md](SYSTEM_ARCHITECTURE.md) | Layered system architecture, component interactions, and deployment view | Baseline Ready |
+| [HARDWARE_AND_CIRCUIT_DESIGN.md](HARDWARE_AND_CIRCUIT_DESIGN.md) | ESP32 and sensor specs, circuit design, GPIO pin assignments, power, and hardware limitations | Planned |
+| [SENSOR_DATA_AND_CALIBRATION.md](SENSOR_DATA_AND_CALIBRATION.md) | Environmental measurement collection, unit conversion, calibration workflow, and baseline logs | Planned |
+| [DATA_FLOW_AND_LOGGING.md](DATA_FLOW_AND_LOGGING.md) | End-to-end data flow (Sensors to Dashboard), payload lifecycle, and data logging system | Planned |
+| [VIRTUAL_SENSOR_SIMULATION.md](VIRTUAL_SENSOR_SIMULATION.md) | Software-based virtual sensor simulation, fault/threshold profiles, and hardware toggle | Planned |
+| [AQI_AND_ALERT_ENGINE.md](AQI_AND_ALERT_ENGINE.md) | AQI calculation methodology, pollution threshold logic, and alert generation system | Planned |
+| [DATABASE_DESIGN.md](DATABASE_DESIGN.md) | Schema design, entity relationships, indexing, and data retention policy | Planned |
+| [API_REFERENCE.md](API_REFERENCE.md) | REST and real-time API endpoints, payload contracts, and error handling | Planned |
+| [BACKEND_MODULES.md](BACKEND_MODULES.md) | Backend service modules, internal workflows, and inter-module dependencies | Planned |
+| [FRONTEND_DASHBOARD.md](FRONTEND_DASHBOARD.md) | Local Streamlit + Plotly dashboard fields, graphs, alert widget, cloud clarification, and screenshot evidence | Planned |
+| [REPORT_GENERATION.md](REPORT_GENERATION.md) | Planned CSV and TXT report generation (PDF optional), required fields, missing-data handling, and evidence | Planned |
+| [CONFIGURATION_AND_DEPENDENCIES.md](CONFIGURATION_AND_DEPENDENCIES.md) | Dependencies inventory, runtime configuration, environment variables, and version tracking | Baseline Ready |
+| [GIT_WORKFLOW.md](GIT_WORKFLOW.md) | Local Git workflow, commit message convention, hygiene rules, and Phase 10 publishing procedure | Active |
+| [EXECUTION_LOG.md](EXECUTION_LOG.md) | Chronological log of project actions, phase updates, and implementation milestones | Active |
+| [TESTING_AND_VALIDATION_REPORTS.md](TESTING_AND_VALIDATION_REPORTS.md) | Test strategy, validation checklists, and execution test reports | Active |
+| [DEBUGGING_AND_KNOWN_ISSUES.md](DEBUGGING_AND_KNOWN_ISSUES.md) | Debugging records, known issues register, hardware constraints, and resolutions | Active |
+
+---
+
+## Ten-Phase Development Tracker
+
+| Phase | Phase Name | Status | Primary Docs Updated |
+| --- | --- | --- | --- |
+| Phase 1 | Environment Setup | Not Started | Pending authorization |
+| Phase 2 | Sensor and Component Selection | Not Started | Pending |
+| Phase 3 | Circuit Design and Simulation | Not Started | Pending |
+| Phase 4 | Sensor Data Reading | Not Started | Pending |
+| Phase 5 | AQI and Pollution Threshold Logic | Not Started | Pending |
+| Phase 6 | Alert Generation | Not Started | Pending |
+| Phase 7 | Dashboard Integration | Not Started | Pending |
+| Phase 8 | Data Logging | Not Started | Pending |
+| Phase 9 | Visualization and Report Generation | Not Started | Pending |
+| Phase 10 | GitHub Upload | Not Started | Pending |
+
+---
+
+## Maintenance Rules
+
+1. Keep all technical documentation files strictly inside the `docs/` folder.
+2. Name every documentation file in **FULL CAPITAL LETTERS** using descriptive names without numerical prefixes or numbering.
+3. Update the relevant document whenever a module, feature, API, database model, sensor integration, circuit connection, GPIO mapping, dashboard component, or configuration changes.
+4. Record every implementation milestone in [EXECUTION_LOG.md](EXECUTION_LOG.md), every verification result in [TESTING_AND_VALIDATION_REPORTS.md](TESTING_AND_VALIDATION_REPORTS.md), and every defect or hardware constraint in [DEBUGGING_AND_KNOWN_ISSUES.md](DEBUGGING_AND_KNOWN_ISSUES.md).
+5. Clearly distinguish **Planned** specifications from **Implemented & Verified** behavior.

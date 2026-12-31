@@ -1,0 +1,136 @@
+# IoT-Based Air Quality & Pollution Monitoring Dashboard — Documentation Hub
+
+- **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
+- **Author:** Akash Das
+- **Entry Point:** `docs/README.md`
+- **Current Status:** Pre-Implementation Baseline (Phase 1 Not Started)
+- **Last Updated:** 2026-12-31
+
+---
+
+## Introduction
+
+Welcome to the central documentation hub for the **IoT-Based Air Quality & Pollution Monitoring Dashboard**. This project is designed to collect, simulate, validate, log, store, analyze, and visualize real-time air quality and pollution telemetry across an end-to-end IoT pipeline—connecting ESP32 environmental sensors (or virtual sensor simulators) with a backend processing service, database, AQI and alert engine, and interactive monitoring dashboard.
+
+---
+
+## System Architecture & Data Flow Overview
+
+The planned system is organized into five logical layers:
+
+1. **Edge / Source Layer:** Physical environmental sensors wired to an ESP32 microcontroller, or the software-based virtual sensor simulator.
+2. **Communication Layer:** Structured telemetry payloads transmitted over Wi-Fi / HTTP REST (initial baseline; MQTT is deferred as an optional future enhancement).
+3. **Backend & Processing Layer:** Ingestion gateway, schema validation, calibration transforms, AQI calculation, threshold/alert evaluation, structured logging, and report generation.
+4. **Persistence Layer:** Primary database storing devices, sensors, time-series readings, AQI snapshots, alerts, and calibration logs.
+5. **Presentation Layer:** Frontend dashboard displaying live readings, historical trends, active alerts, device status, and exportable reports.
+
+```text
+Sensors / Virtual Simulator
+        │
+        ▼
+ESP32 Firmware / Simulator Payload (source_type: hardware | simulated)
+        │
+        ▼
+Backend Ingestion API ──► Validation & Calibration ──► Data Logging System
+        │
+        ├──► Database (telemetry, AQI snapshots, alerts, calibration logs)
+        │
+        ├──► AQI & Alert Engine (sub-indices, thresholds, deduplication)
+        │
+        ▼
+Frontend Monitoring Dashboard (live monitor, trends, alerts, reports)
+```
+
+For full diagrams and details, see [SYSTEM_ARCHITECTURE.md](SYSTEM_ARCHITECTURE.md) and [DATA_FLOW_AND_LOGGING.md](DATA_FLOW_AND_LOGGING.md).
+
+---
+
+## Documentation Directory
+
+All technical documentation lives exclusively inside `docs/`.
+
+### Project Overview and Architecture
+- [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) — Master project context, locked technology stack, ten-phase roadmap, accuracy rules, and execution boundaries.
+- [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md) — Project goals, scope, authorship, and ten-phase development roadmap.
+- [SYSTEM_ARCHITECTURE.md](SYSTEM_ARCHITECTURE.md) — Layered architecture, Mermaid system diagram, module map, and design decisions log.
+- [DATA_FLOW_AND_LOGGING.md](DATA_FLOW_AND_LOGGING.md) — End-to-end telemetry sequence flow, payload lifecycle, and data logging system design.
+- [DOCUMENTATION_INDEX.md](DOCUMENTATION_INDEX.md) — Complete documentation catalog, ten-phase status tracker, and maintenance rules.
+
+### Hardware and Circuit Design
+- [HARDWARE_AND_CIRCUIT_DESIGN.md](HARDWARE_AND_CIRCUIT_DESIGN.md) — ESP32 specifications, planned sensor inventory, circuit block diagram, GPIO pin assignment matrix, electrical protection notes, and hardware limitations.
+
+### Sensors, Calibration, and Virtual Simulation
+- [SENSOR_DATA_AND_CALIBRATION.md](SENSOR_DATA_AND_CALIBRATION.md) — Environmental measurement acquisition, signal processing pipeline, calibration procedures, and baseline records register.
+- [VIRTUAL_SENSOR_SIMULATION.md](VIRTUAL_SENSOR_SIMULATION.md) — Software-based virtual sensor simulation, scenario/fault profiles, and configuration controls.
+
+### AQI and Alert Engine
+- [AQI_AND_ALERT_ENGINE.md](AQI_AND_ALERT_ENGINE.md) — AQI sub-index interpolation formula, severity bands, alert lifecycle, deduplication/cooldown logic, and planned notification channels.
+
+### Backend, APIs, and Database
+- [BACKEND_MODULES.md](BACKEND_MODULES.md) — Planned backend service modules, responsibilities, and inter-module dependency flow.
+- [API_REFERENCE.md](API_REFERENCE.md) — Planned FastAPI HTTP REST endpoint inventory, telemetry payload contract, error responses, and security plan.
+- [DATABASE_DESIGN.md](DATABASE_DESIGN.md) — Conceptual entity-relationship diagram, indexing strategy, retention policy, and migration plan.
+
+### Frontend Dashboard and Reporting
+- [FRONTEND_DASHBOARD.md](FRONTEND_DASHBOARD.md) — Local Streamlit + Plotly dashboard fields, graphs, alert widget, cloud clarification, and required screenshot evidence.
+- [REPORT_GENERATION.md](REPORT_GENERATION.md) — Planned CSV and plain-text TXT report generation (PDF optional), required fields, missing-data rules, and report evidence.
+
+### Configuration and Dependencies
+- [CONFIGURATION_AND_DEPENDENCIES.md](CONFIGURATION_AND_DEPENDENCIES.md) — Dependencies inventory (none installed yet), planned environment/configuration keys, and secret hygiene.
+- [GIT_WORKFLOW.md](GIT_WORKFLOW.md) — Local Git repository workflow, commit message convention, scopes, hygiene rules, and Phase 10 publishing guide.
+
+### Testing, Execution Logs, Debugging, and Known Issues
+- [EXECUTION_LOG.md](EXECUTION_LOG.md) — Chronological audit log of project actions and phase updates.
+- [TESTING_AND_VALIDATION_REPORTS.md](TESTING_AND_VALIDATION_REPORTS.md) — Test strategy, validation logs, and report template.
+- [DEBUGGING_AND_KNOWN_ISSUES.md](DEBUGGING_AND_KNOWN_ISSUES.md) — Known issues register, hardware constraints watchlist, and debugging session log.
+
+---
+
+## Relationship with `DOCUMENTATION_INDEX.md`
+
+- **`README.md` (this file)** is the **primary entry point and navigation hub**—designed for quick orientation, understanding how the system fits together, choosing a reading order, and jumping to the right document.
+- **[DOCUMENTATION_INDEX.md](DOCUMENTATION_INDEX.md)** is the **structured maintenance registry**—tracking every document's status, the ten-phase development tracker, and the rules for keeping technical documentation updated as the project evolves.
+
+---
+
+## Recommended Reading Sequence for New Developers
+
+1. [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) — Read the master specification, baseline stack, accuracy rules, and execution boundary.
+2. [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md) — Understand project goals, scope, and ten-phase roadmap.
+2. [SYSTEM_ARCHITECTURE.md](SYSTEM_ARCHITECTURE.md) — Learn the layered architecture and component boundaries.
+3. [DATA_FLOW_AND_LOGGING.md](DATA_FLOW_AND_LOGGING.md) — Trace how telemetry moves from source to dashboard and logs.
+4. [HARDWARE_AND_CIRCUIT_DESIGN.md](HARDWARE_AND_CIRCUIT_DESIGN.md) — Review ESP32 specs, wiring, GPIO plan, and hardware constraints.
+5. [SENSOR_DATA_AND_CALIBRATION.md](SENSOR_DATA_AND_CALIBRATION.md) — Understand measurement acquisition and calibration math.
+6. [VIRTUAL_SENSOR_SIMULATION.md](VIRTUAL_SENSOR_SIMULATION.md) — See how hardware-free development and fault testing work.
+7. [AQI_AND_ALERT_ENGINE.md](AQI_AND_ALERT_ENGINE.md) — Review AQI calculation rules and alert lifecycle logic.
+8. [DATABASE_DESIGN.md](DATABASE_DESIGN.md) — Inspect planned schemas, relationships, and indexing.
+9. [BACKEND_MODULES.md](BACKEND_MODULES.md) and [API_REFERENCE.md](API_REFERENCE.md) — Review backend services and API contracts.
+10. [FRONTEND_DASHBOARD.md](FRONTEND_DASHBOARD.md) and [REPORT_GENERATION.md](REPORT_GENERATION.md) — Understand dashboard views, Plotly charts, alert widgets, and CSV/TXT exports.
+11. [CONFIGURATION_AND_DEPENDENCIES.md](CONFIGURATION_AND_DEPENDENCIES.md) — Check configuration keys and dependency status.
+12. [EXECUTION_LOG.md](EXECUTION_LOG.md), [TESTING_AND_VALIDATION_REPORTS.md](TESTING_AND_VALIDATION_REPORTS.md), and [DEBUGGING_AND_KNOWN_ISSUES.md](DEBUGGING_AND_KNOWN_ISSUES.md) — Review current project history, validation state, and open constraints.
+
+---
+
+## Physical Hardware Mode vs. Virtual Simulation Mode
+
+| Aspect | Physical Hardware Mode (Planned) | Virtual Simulation Mode (Planned) |
+| --- | --- | --- |
+| **Data Source** | Environmental sensors wired to an ESP32 microcontroller | Software-based virtual telemetry generator |
+| **Payload Tag** | `source_type: "hardware"` | `source_type: "simulated"` |
+| **Hardware Required** | Yes (ESP32, regulated power, sensors, wiring) | No (runs fully in software) |
+| **Primary Use Case** | Real-world air quality monitoring and calibration validation | Development, UI/API testing, threshold/alert checks, and fault scenarios |
+| **Ingestion Path** | Same backend ingestion API and schema contract | Same backend ingestion API and schema contract |
+| **Data Separation** | Stored and labeled distinctly as hardware telemetry | Stored and labeled distinctly as simulated telemetry |
+
+---
+
+## Project Status
+
+- **Current Phase:** Pre-Phase 1 (Documentation Baseline Only)
+- **Application Code:** Not created
+- **Dependencies Installed:** None
+- **Hardware / Firmware:** Not wired or flashed
+- **Backend / Database / Frontend:** Planned only (local Streamlit + Plotly, FastAPI, SQLite; cloud hosting optional later — not implemented or tested)
+- **Completed:** Baseline technical documentation structure inside `docs/` and this central navigation README.
+
+No planned feature described in this documentation suite has been implemented or tested yet. Track future progress in [DOCUMENTATION_INDEX.md](DOCUMENTATION_INDEX.md), [EXECUTION_LOG.md](EXECUTION_LOG.md), and [TESTING_AND_VALIDATION_REPORTS.md](TESTING_AND_VALIDATION_REPORTS.md).
