@@ -3,7 +3,7 @@
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author / Project Owner:** Akash Das
 - **Phase / Task:** Phase 7 – Task 1 (Dashboard Architecture & UI Design Specification)
-- **Status:** Tasks 1–4 Implemented (`dashboard/app.py`, status panel, 7 KPI cards, pollution panel — [DASHBOARD_OVERVIEW_AND_LIVE_METRICS.md](DASHBOARD_OVERVIEW_AND_LIVE_METRICS.md); charts & full alert panel deferred to Task 5)
+- **Status:** Tasks 1–5 Implemented (`dashboard/app.py`, status, KPIs, pollution, alert panel + ack, Plotly charts — [DASHBOARD_ALERTS_AND_HISTORICAL_CHARTS.md](DASHBOARD_ALERTS_AND_HISTORICAL_CHARTS.md); SQLite persistence is Phase 8)
 - **Last Updated:** 2027-01-01
 
 ---

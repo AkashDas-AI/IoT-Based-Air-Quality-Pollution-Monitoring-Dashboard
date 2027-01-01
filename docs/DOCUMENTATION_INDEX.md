@@ -4,7 +4,7 @@
 - **Author:** Akash Das
 - **Documentation Directory:** `docs/`
 - **Main Entry Point:** [README.md](README.md)
-- **Current Status:** Phase 7 – Task 4 IMPLEMENTED – TESTED (`197/197` Passing; Charts & Alerts Deferred to Task 5)
+- **Current Status:** Phase 7 – Task 5 IMPLEMENTED – TESTED (`203/203` Passing; In-Memory Only)
 - **Last Updated:** 2027-01-01
 
 ---
@@ -57,6 +57,7 @@ This directory is the single source of truth for all technical documentation of 
 | [DASHBOARD_ARCHITECTURE_AND_UI_SPECIFICATION.md](DASHBOARD_ARCHITECTURE_AND_UI_SPECIFICATION.md) | Phase 7 architecture (`dashboard/`), UI layout, API mapping, latest-reading gap, freshness, config, and task breakdown | Approved Baseline |
 | [DASHBOARD_API_CLIENT_AND_FORMATTING.md](DASHBOARD_API_CLIENT_AND_FORMATTING.md) | Dashboard config, presentation formatters, HTTPX API client, and unit tests (`14` new tests) | IMPLEMENTED – TESTED |
 | [DASHBOARD_OVERVIEW_AND_LIVE_METRICS.md](DASHBOARD_OVERVIEW_AND_LIVE_METRICS.md) | Streamlit `app.py`, status panel, 7 KPI cards, pollution panel, and `AppTest` results (`6` new tests) | IMPLEMENTED – TESTED |
+| [DASHBOARD_ALERTS_AND_HISTORICAL_CHARTS.md](DASHBOARD_ALERTS_AND_HISTORICAL_CHARTS.md) | Alert panel, acknowledgement workflow, resolved history, and retained in-memory Plotly charts (`8` focused tests) | IMPLEMENTED – TESTED |
 | [REPORT_GENERATION.md](REPORT_GENERATION.md) | Planned CSV and TXT report generation (PDF optional), required fields, missing-data handling, and evidence | Planned |
 | [CONFIGURATION_AND_DEPENDENCIES.md](CONFIGURATION_AND_DEPENDENCIES.md) | Dependencies inventory, runtime configuration, environment variables, and version tracking | Baseline Ready |
 | [GIT_WORKFLOW.md](GIT_WORKFLOW.md) | Local Git workflow, commit message convention, hygiene rules, and Phase 10 publishing procedure | Active |
@@ -84,7 +85,7 @@ This directory is the single source of truth for all technical documentation of 
 | Phase 4 | Sensor Data Reading | Closed / Approved (`PHASE_FOUR_AUDIT_REPORT.md`) | `VIRTUAL_SENSOR_ACQUISITION_IMPLEMENTATION.md`, `SENSOR_READING_VALIDATION.md`, `SENSOR_SAMPLING_AND_SCHEDULING.md`, `BACKEND_API_SENSOR_INTEGRATION.md`, `PHASE_FOUR_TEST_EXECUTION_REPORT.md`, `PHASE_FOUR_AUDIT_REPORT.md`, `API_REFERENCE.md`, `BACKEND_MODULES.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `README.md`, `DOCUMENTATION_INDEX.md`, `EXECUTION_LOG.md` |
 | Phase 5 | AQI and Pollution Threshold Logic | READY FOR OWNER REVIEW (`PHASE_FIVE_AUDIT_REPORT.md`) | `POLLUTION_THRESHOLDS_AND_AQI_METHODOLOGY.md`, `POLLUTION_CLASSIFICATION_ENGINE.md`, `OFFICIAL_AQI_DATA_READINESS.md`, `POLLUTION_CLASSIFICATION_API_INTEGRATION.md`, `PHASE_FIVE_TEST_EXECUTION_REPORT.md`, `PHASE_FIVE_AUDIT_REPORT.md`, `API_REFERENCE.md`, `BACKEND_MODULES.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `README.md`, `DOCUMENTATION_INDEX.md`, `EXECUTION_LOG.md` |
 | Phase 6 | Alert Generation | Closed / Approved (`PHASE_SIX_AUDIT_REPORT.md`) | `ALERT_RULES_AND_LIFECYCLE.md`, `POLLUTION_ALERT_ENGINE.md`, `ALERT_API_INTEGRATION.md`, `PHASE_SIX_TEST_EXECUTION_REPORT.md`, `PHASE_SIX_AUDIT_REPORT.md`, `API_REFERENCE.md`, `BACKEND_MODULES.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `README.md`, `DOCUMENTATION_INDEX.md`, `EXECUTION_LOG.md` |
-| Phase 7 | Dashboard Integration | Task 4 IMPLEMENTED – TESTED | `DASHBOARD_ARCHITECTURE_AND_UI_SPECIFICATION.md`, `TELEMETRY_QUERY_API_AND_IN_MEMORY_STORE.md`, `DASHBOARD_API_CLIENT_AND_FORMATTING.md`, `DASHBOARD_OVERVIEW_AND_LIVE_METRICS.md`, `FRONTEND_DASHBOARD.md`, `CONFIGURATION_AND_DEPENDENCIES.md`, `API_REFERENCE.md`, `BACKEND_MODULES.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `README.md`, `DOCUMENTATION_INDEX.md`, `EXECUTION_LOG.md` |
+| Phase 7 | Dashboard Integration | Task 5 IMPLEMENTED – TESTED | `DASHBOARD_ARCHITECTURE_AND_UI_SPECIFICATION.md`, `TELEMETRY_QUERY_API_AND_IN_MEMORY_STORE.md`, `DASHBOARD_API_CLIENT_AND_FORMATTING.md`, `DASHBOARD_OVERVIEW_AND_LIVE_METRICS.md`, `DASHBOARD_ALERTS_AND_HISTORICAL_CHARTS.md`, `FRONTEND_DASHBOARD.md`, `CONFIGURATION_AND_DEPENDENCIES.md`, `API_REFERENCE.md`, `BACKEND_MODULES.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `README.md`, `DOCUMENTATION_INDEX.md`, `EXECUTION_LOG.md` |
 | Phase 8 | Data Logging | Not Started | Pending |
 | Phase 9 | Visualization and Report Generation | Not Started | Pending |
 | Phase 10 | GitHub Upload | Not Started | Pending |

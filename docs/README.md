@@ -3,7 +3,7 @@
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
 - **Entry Point:** `docs/README.md`
-- **Current Status:** Phase 7 – Task 4 IMPLEMENTED – TESTED (`197/197` Tests Passed; Live Overview UI Ready; Charts & Alerts Deferred to Task 5)
+- **Current Status:** Phase 7 – Task 5 IMPLEMENTED – TESTED (`203/203` Tests Passed; Alert Panel & Plotly Charts Integrated; In-Memory Only)
 - **Last Updated:** 2027-01-01
 
 ---
@@ -98,6 +98,7 @@ All technical documentation lives exclusively inside `docs/`.
 - [DASHBOARD_ARCHITECTURE_AND_UI_SPECIFICATION.md](DASHBOARD_ARCHITECTURE_AND_UI_SPECIFICATION.md) — Phase 7 architecture using existing `dashboard/` directory, UI layout, API mapping, missing latest-reading endpoint gap, freshness policy, config, error handling, and task breakdown.
 - [DASHBOARD_API_CLIENT_AND_FORMATTING.md](DASHBOARD_API_CLIENT_AND_FORMATTING.md) — Phase 7 `dashboard/config.py`, `dashboard/utils/formatting.py`, `dashboard/services/api_client.py`, and unit tests (`14` new tests; `191/191` passing).
 - [DASHBOARD_OVERVIEW_AND_LIVE_METRICS.md](DASHBOARD_OVERVIEW_AND_LIVE_METRICS.md) — Phase 7 `dashboard/app.py`, status panel, 7 KPI cards, pollution panel, refresh logic, and `AppTest` integration results (`197/197` passing).
+- [DASHBOARD_ALERTS_AND_HISTORICAL_CHARTS.md](DASHBOARD_ALERTS_AND_HISTORICAL_CHARTS.md) — Phase 7 alert panel, acknowledgement controls, resolved history table, and retained in-memory Plotly charts (`203/203` passing).
 - [REPORT_GENERATION.md](REPORT_GENERATION.md) — Planned CSV and plain-text TXT report generation (PDF optional), required fields, missing-data rules, and report evidence.
 
 ### Configuration and Dependencies
@@ -159,7 +160,7 @@ All technical documentation lives exclusively inside `docs/`.
 
 ## Project Status
 
-- **Current Phase:** Phase 7 – Dashboard Integration (Task 4 Live Overview UI **IMPLEMENTED – TESTED**; charts & full alert widgets deferred to Task 5)
+- **Current Phase:** Phase 7 – Dashboard Integration (Task 5 Alert Panel & Plotly Charts **IMPLEMENTED – TESTED**; in-memory backend only)
 - **Application Code:** Virtual sensor simulator, validation, scheduler, HTTPX transport, FastAPI `v1` health/ingestion endpoints, project-defined PM2.5/PM10 classifier, and official CPCB AQI data-readiness evaluator implemented & tested (no SQLite persistence, numeric official AQI, alerts, or Streamlit UI yet)
 - **Dependencies Installed:** Baseline Python packages installed in `.venv` from `requirements.txt` (verified)
 - **Hardware / Firmware (Deferred Future Version):** Arduino IDE, ESP32 board core, physical sensors, firmware, and Serial Monitor testing are **deferred** and not installed/verified.
