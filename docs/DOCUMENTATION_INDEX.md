@@ -62,6 +62,7 @@ This directory is the single source of truth for all technical documentation of 
 | [REPORT_GENERATION.md](REPORT_GENERATION.md) | Planned CSV and TXT report generation (PDF optional), required fields, missing-data handling, and evidence | Planned |
 | [REPORT_GENERATION_ARCHITECTURE.md](REPORT_GENERATION_ARCHITECTURE.md) | Phase 9 Task 1 implementation-ready architecture for CSV/TXT exports, API design, dashboard controls, and testing strategy | READY FOR REVIEW |
 | [CONFIGURATION_AND_DEPENDENCIES.md](CONFIGURATION_AND_DEPENDENCIES.md) | Dependencies inventory, runtime configuration, environment variables, and version tracking | Baseline Ready |
+| [SETUP_AND_RUN_GUIDE.md](SETUP_AND_RUN_GUIDE.md) | Step-by-step local setup, running FastAPI/simulator/dashboard, report download CLI, and pytest verification | Active |
 | [GIT_WORKFLOW.md](GIT_WORKFLOW.md) | Local Git workflow, commit message convention, hygiene rules, and Phase 10 publishing procedure | Active |
 | [EXECUTION_LOG.md](EXECUTION_LOG.md) | Chronological log of project actions, phase updates, and implementation milestones | Active |
 | [TESTING_AND_VALIDATION_REPORTS.md](TESTING_AND_VALIDATION_REPORTS.md) | Test strategy, validation checklists, and execution test reports | Active |

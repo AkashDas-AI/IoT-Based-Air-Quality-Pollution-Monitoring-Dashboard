@@ -104,7 +104,8 @@ All technical documentation lives exclusively inside `docs/`.
 - [REPORT_GENERATION_ARCHITECTURE.md](REPORT_GENERATION_ARCHITECTURE.md) — Phase 9 Task 1 implementation-ready architecture for CSV/TXT exports, API endpoints, dashboard controls, filtering semantics, and testing matrix (**design only**).
 
 ### Configuration and Dependencies
-- [CONFIGURATION_AND_DEPENDENCIES.md](CONFIGURATION_AND_DEPENDENCIES.md) — Dependencies inventory (none installed yet), planned environment/configuration keys, and secret hygiene.
+- [CONFIGURATION_AND_DEPENDENCIES.md](CONFIGURATION_AND_DEPENDENCIES.md) — Dependencies inventory, planned environment/configuration keys, and secret hygiene.
+- [SETUP_AND_RUN_GUIDE.md](SETUP_AND_RUN_GUIDE.md) — Step-by-step local setup, FastAPI/simulator/dashboard run commands, report download examples, and test execution.
 - [GIT_WORKFLOW.md](GIT_WORKFLOW.md) — Local Git repository workflow, commit message convention, scopes, hygiene rules, and Phase 10 publishing guide.
 
 ### Testing, Execution Logs, Debugging, and Known Issues
