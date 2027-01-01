@@ -78,6 +78,7 @@ All technical documentation lives exclusively inside `docs/`.
 
 ### AQI and Alert Engine
 - [POLLUTION_THRESHOLDS_AND_AQI_METHODOLOGY.md](POLLUTION_THRESHOLDS_AND_AQI_METHODOLOGY.md) — Phase 5 project-defined PM2.5/PM10 thresholds, decision rules, official CPCB NAQI review, data-sufficiency gap analysis, and proposed engine I/O.
+- [POLLUTION_CLASSIFICATION_ENGINE.md](POLLUTION_CLASSIFICATION_ENGINE.md) — Phase 5 standalone project-defined pollution classifier, immutable thresholds, UTC timestamp handling, and pytest results.
 - [AQI_AND_ALERT_ENGINE.md](AQI_AND_ALERT_ENGINE.md) — AQI sub-index interpolation formula, severity bands, alert lifecycle, deduplication/cooldown logic, and planned notification channels.
 
 ### Backend, APIs, and Database

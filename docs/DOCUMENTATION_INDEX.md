@@ -4,7 +4,7 @@
 - **Author:** Akash Das
 - **Documentation Directory:** `docs/`
 - **Main Entry Point:** [README.md](README.md)
-- **Current Status:** Phase 5 – Task 1 READY FOR REVIEW (Thresholds & AQI Methodology Defined; Task 2 Not Started)
+- **Current Status:** Phase 5 – Task 2 IMPLEMENTED – TESTED (Pollution Classifier Standalone; Task 3 Not Started)
 - **Last Updated:** 2027-01-01
 
 ---
@@ -41,7 +41,8 @@ This directory is the single source of truth for all technical documentation of 
 | [SENSOR_READING_VALIDATION.md](SENSOR_READING_VALIDATION.md) | Implemented standalone telemetry validation module, rules, error structures, batch validation, and pytest results | IMPLEMENTED – TESTED |
 | [SENSOR_SAMPLING_AND_SCHEDULING.md](SENSOR_SAMPLING_AND_SCHEDULING.md) | Implemented monotonic sampling scheduler, DHT22 2 s policy, CLI scheduled mode, and pytest results | IMPLEMENTED – TESTED |
 | [AQI_AND_ALERT_ENGINE.md](AQI_AND_ALERT_ENGINE.md) | AQI calculation methodology, pollution threshold logic, and alert generation system | Planned |
-| [POLLUTION_THRESHOLDS_AND_AQI_METHODOLOGY.md](POLLUTION_THRESHOLDS_AND_AQI_METHODOLOGY.md) | Project-defined PM2.5/PM10 thresholds, decision rules, official CPCB AQI review, and future engine interface | READY FOR REVIEW |
+| [POLLUTION_THRESHOLDS_AND_AQI_METHODOLOGY.md](POLLUTION_THRESHOLDS_AND_AQI_METHODOLOGY.md) | Project-defined PM2.5/PM10 thresholds, decision rules, official CPCB AQI review, and future engine interface | Approved Baseline |
+| [POLLUTION_CLASSIFICATION_ENGINE.md](POLLUTION_CLASSIFICATION_ENGINE.md) | Implemented standalone threshold config, deterministic classifier, result structure, and pytest results (`35 passed`) | IMPLEMENTED – TESTED |
 | [DATABASE_DESIGN.md](DATABASE_DESIGN.md) | Schema design, entity relationships, indexing, and data retention policy | Planned |
 | [API_REFERENCE.md](API_REFERENCE.md) | REST API endpoints (`v1` health/ingestion implemented), payload contracts, and error handling | Task 4 Implemented |
 | [BACKEND_API_SENSOR_INTEGRATION.md](BACKEND_API_SENSOR_INTEGRATION.md) | Implemented FastAPI ingestion/health, HTTPX transport, scheduler runner, config, and integration tests (no DB yet) | IMPLEMENTED – TESTED |
@@ -68,7 +69,7 @@ This directory is the single source of truth for all technical documentation of 
 | Phase 2 | Sensor and Component Selection | Audited (`PHASE_TWO_AUDIT_REPORT.md`) | `SENSOR_AND_COMPONENT_SELECTION_CRITERIA.md`, `SELECTED_SENSORS_AND_SPECIFICATIONS.md`, `CONTROLLER_AND_COMMUNICATION_ARCHITECTURE.md`, `SOFTWARE_COMPONENT_SELECTION.md`, `SENSOR_DATA_CONTRACT_AND_COMPATIBILITY.md`, `PHASE_TWO_AUDIT_REPORT.md`, `README.md`, `DOCUMENTATION_INDEX.md`, `EXECUTION_LOG.md` |
 | Phase 3 | Circuit Design and Simulation | Closed / Approved (`PHASE_THREE_AUDIT_REPORT.md`) | `ESP32_BOARD_SELECTION_AND_REQUIREMENTS.md`, `ESP32_GPIO_AND_SENSOR_PIN_MAPPING.md`, `SENSOR_POWER_SUPPLY_AND_ELECTRICAL_CONNECTIONS.md`, `COMPLETE_CIRCUIT_ARCHITECTURE.md`, `CIRCUIT_SIMULATION_AND_VERIFICATION_STRATEGY.md`, `PHASE_THREE_AUDIT_REPORT.md`, `HARDWARE_AND_CIRCUIT_DESIGN.md`, `README.md`, `DOCUMENTATION_INDEX.md`, `EXECUTION_LOG.md` |
 | Phase 4 | Sensor Data Reading | Closed / Approved (`PHASE_FOUR_AUDIT_REPORT.md`) | `VIRTUAL_SENSOR_ACQUISITION_IMPLEMENTATION.md`, `SENSOR_READING_VALIDATION.md`, `SENSOR_SAMPLING_AND_SCHEDULING.md`, `BACKEND_API_SENSOR_INTEGRATION.md`, `PHASE_FOUR_TEST_EXECUTION_REPORT.md`, `PHASE_FOUR_AUDIT_REPORT.md`, `API_REFERENCE.md`, `BACKEND_MODULES.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `README.md`, `DOCUMENTATION_INDEX.md`, `EXECUTION_LOG.md` |
-| Phase 5 | AQI and Pollution Threshold Logic | Task 1 READY FOR REVIEW (Task 2 Not Started) | `POLLUTION_THRESHOLDS_AND_AQI_METHODOLOGY.md`, `README.md`, `DOCUMENTATION_INDEX.md`, `EXECUTION_LOG.md` |
+| Phase 5 | AQI and Pollution Threshold Logic | Task 2 IMPLEMENTED – TESTED (Task 3 Not Started) | `POLLUTION_THRESHOLDS_AND_AQI_METHODOLOGY.md`, `POLLUTION_CLASSIFICATION_ENGINE.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `README.md`, `DOCUMENTATION_INDEX.md`, `EXECUTION_LOG.md` |
 | Phase 6 | Alert Generation | Not Started | Pending |
 | Phase 7 | Dashboard Integration | Not Started | Pending |
 | Phase 8 | Data Logging | Not Started | Pending |
