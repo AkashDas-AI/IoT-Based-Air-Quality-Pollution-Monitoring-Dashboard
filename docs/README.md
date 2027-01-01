@@ -64,6 +64,7 @@ All technical documentation lives exclusively inside `docs/`.
 ### Sensors, Calibration, and Virtual Simulation
 - [SENSOR_AND_COMPONENT_SELECTION_CRITERIA.md](SENSOR_AND_COMPONENT_SELECTION_CRITERIA.md) — Phase 2 selection criteria for sensors, controller/communication, software components, accuracy rules, and evaluation checklist.
 - [SELECTED_SENSORS_AND_SPECIFICATIONS.md](SELECTED_SENSORS_AND_SPECIFICATIONS.md) — Finalized baseline sensor evaluations (PMS5003, MQ-135, MQ-2, DHT22), specs, comparison table, simulation equivalents, and references.
+- [SENSOR_DATA_CONTRACT_AND_COMPATIBILITY.md](SENSOR_DATA_CONTRACT_AND_COMPATIBILITY.md) — Phase 2 unified JSON telemetry contract, field specifications, missing/invalid reading policy, and simulation-to-ESP32 compatibility matrix.
 - [SENSOR_DATA_AND_CALIBRATION.md](SENSOR_DATA_AND_CALIBRATION.md) — Environmental measurement acquisition, signal processing pipeline, calibration procedures, and baseline records register.
 - [VIRTUAL_SENSOR_SIMULATION.md](VIRTUAL_SENSOR_SIMULATION.md) — Software-based virtual sensor simulation, scenario/fault profiles, and configuration controls.
 
