@@ -3,7 +3,7 @@
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
 - **Entry Point:** `docs/README.md`
-- **Current Status:** Phase 6 – Task 4 IMPLEMENTED – TESTED (`167/167` Tests Passed; Task 5 Final Audit Not Started)
+- **Current Status:** Phase 6 READY FOR OWNER REVIEW (All Tasks 1–5 Audited; 167/167 Tests Passed; Phase 7 Not Started)
 - **Last Updated:** 2027-01-01
 
 ---
@@ -110,6 +110,7 @@ All technical documentation lives exclusively inside `docs/`.
 - [PHASE_THREE_AUDIT_REPORT.md](PHASE_THREE_AUDIT_REPORT.md) — Comprehensive Phase 3 hardware, GPIO, power, circuit, simulation-strategy, and Git checkpoint audit report.
 - [PHASE_FOUR_AUDIT_REPORT.md](PHASE_FOUR_AUDIT_REPORT.md) — Comprehensive Phase 4 sensor acquisition, validation, scheduler, HTTPX/FastAPI integration, test (`62 passed`), and Git checkpoint audit report.
 - [PHASE_FIVE_AUDIT_REPORT.md](PHASE_FIVE_AUDIT_REPORT.md) — Comprehensive Phase 5 pollution classification, AQI readiness trust-boundary, API integration, test (`132 passed`), and Git checkpoint audit report.
+- [PHASE_SIX_AUDIT_REPORT.md](PHASE_SIX_AUDIT_REPORT.md) — Comprehensive Phase 6 alert rules, engine lifecycle, FastAPI integration, test (`167 passed`), and Git checkpoint audit report.
 - [DEBUGGING_AND_KNOWN_ISSUES.md](DEBUGGING_AND_KNOWN_ISSUES.md) — Known issues register, hardware constraints watchlist, and debugging session log.
 
 ---
@@ -154,7 +155,7 @@ All technical documentation lives exclusively inside `docs/`.
 
 ## Project Status
 
-- **Current Phase:** Phase 6 – Alert Generation (Task 4 Validation **IMPLEMENTED – TESTED**; `167/167` passed; Task 5 final audit not started)
+- **Current Phase:** Phase 6 – Alert Generation (**READY FOR OWNER REVIEW**; Phase 7 Not Started)
 - **Application Code:** Virtual sensor simulator, validation, scheduler, HTTPX transport, FastAPI `v1` health/ingestion endpoints, project-defined PM2.5/PM10 classifier, and official CPCB AQI data-readiness evaluator implemented & tested (no SQLite persistence, numeric official AQI, alerts, or Streamlit UI yet)
 - **Dependencies Installed:** Baseline Python packages installed in `.venv` from `requirements.txt` (verified)
 - **Hardware / Firmware (Deferred Future Version):** Arduino IDE, ESP32 board core, physical sensors, firmware, and Serial Monitor testing are **deferred** and not installed/verified.
