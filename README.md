@@ -9,6 +9,7 @@
 ![Pytest](https://img.shields.io/badge/Tests-243%20passed-16A34A?logo=pytest&logoColor=white)
 [![Python Tests](https://github.com/AkashDas-AI/IoT-Based-Air-Quality-Pollution-Monitoring-Dashboard/actions/workflows/python-tests.yml/badge.svg)](https://github.com/AkashDas-AI/IoT-Based-Air-Quality-Pollution-Monitoring-Dashboard/actions/workflows/python-tests.yml)
 ![Git](https://img.shields.io/badge/Version%20Control-Git-F05032?logo=git&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![ESP32 Reference](https://img.shields.io/badge/Hardware%20Ref-ESP32--DevKitC%20V4%20(Deferred)-64748B?logo=espressif&logoColor=white)
 
 ## Table of Contents
@@ -34,6 +35,7 @@
 - [Future Improvements](#future-improvements)
 - [Documentation Navigation](#documentation-navigation)
 - [Author Information](#author-information)
+- [License](#license)
 
 ---
 
@@ -461,3 +463,9 @@ Key specialist references:
 - **Author:** Akash Das
 - **GitHub:** https://github.com/AkashDas-AI
 - **Repository:** https://github.com/AkashDas-AI/IoT-Based-Air-Quality-Pollution-Monitoring-Dashboard
+
+---
+
+## License
+
+This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) file for the full license text.
