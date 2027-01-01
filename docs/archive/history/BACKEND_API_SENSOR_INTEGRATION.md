@@ -66,12 +66,12 @@ backend/app/
 
 ## 4. HTTPX Transport & Scheduler Integration
 
-- **[../simulator/transport.py](../simulator/transport.py):** `TransportConfig`, `DeliveryResult`, `HttpTelemetryTransport`.
+- **[../simulator/transport.py](../../../simulator/transport.py):** `TransportConfig`, `DeliveryResult`, `HttpTelemetryTransport`.
   - Uses bounded retries (`max_retries` default `2`, cap `5`) **only** for transient `5xx`, timeouts, and connection/transport errors.
   - **Never retries `4xx`** client/validation errors.
   - Flags non-JSON / non-object `2xx` bodies as `invalid_response`.
   - *Duplicate-delivery note:* Retrying after a dropped/timed-out response can deliver a duplicate record; deduplication belongs to Phase 8 (SQLite schema design).
-- **[../simulator/runner.py](../simulator/runner.py):** `ScheduledApiRunner` & `DeliveryStats`.
+- **[../simulator/runner.py](../../../simulator/runner.py):** `ScheduledApiRunner` & `DeliveryStats`.
   - Connects `SamplingScheduler` → `HttpTelemetryTransport` synchronously (zero overlapping HTTP requests).
   - Separates local emission (`scheduler.stats.records_emitted`) from HTTP delivery (`delivery_stats.delivered`, `failed_http_4xx`, `failed_http_5xx`, `failed_network`, `failed_invalid_response`).
   - Closes the HTTPX client cleanly on shutdown.
@@ -102,7 +102,7 @@ backend/app/
 
 ## 7. Automated Testing & Actual Results
 
-Test suite: [../tests/integration/test_api_and_transport.py](../tests/integration/test_api_and_transport.py)
+Test suite: [../tests/integration/test_api_and_transport.py](../../../tests/integration/test_api_and_transport.py)
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest tests -v

@@ -55,7 +55,7 @@ flowchart TB
 
 ## GPIO Pin Assignment Matrix
 
-> **Updated Cross-Reference:** Detailed board selection, pin allocation, power architecture, consolidated circuit architecture, and simulation/verification strategy are maintained in [ESP32_BOARD_SELECTION_AND_REQUIREMENTS.md](ESP32_BOARD_SELECTION_AND_REQUIREMENTS.md), [ESP32_GPIO_AND_SENSOR_PIN_MAPPING.md](ESP32_GPIO_AND_SENSOR_PIN_MAPPING.md), [SENSOR_POWER_SUPPLY_AND_ELECTRICAL_CONNECTIONS.md](SENSOR_POWER_SUPPLY_AND_ELECTRICAL_CONNECTIONS.md), [COMPLETE_CIRCUIT_ARCHITECTURE.md](COMPLETE_CIRCUIT_ARCHITECTURE.md), and [CIRCUIT_SIMULATION_AND_VERIFICATION_STRATEGY.md](CIRCUIT_SIMULATION_AND_VERIFICATION_STRATEGY.md).
+> **Updated Cross-Reference:** Detailed board selection, pin allocation, power architecture, consolidated circuit architecture, and simulation/verification strategy are maintained in [ESP32_BOARD_SELECTION_AND_REQUIREMENTS.md](ESP32_BOARD_SELECTION_AND_REQUIREMENTS.md), [ESP32_GPIO_AND_SENSOR_PIN_MAPPING.md](ESP32_GPIO_AND_SENSOR_PIN_MAPPING.md), [SENSOR_POWER_SUPPLY_AND_ELECTRICAL_CONNECTIONS.md](SENSOR_POWER_SUPPLY_AND_ELECTRICAL_CONNECTIONS.md), [COMPLETE_CIRCUIT_ARCHITECTURE.md](../../COMPLETE_CIRCUIT_ARCHITECTURE.md), and [CIRCUIT_SIMULATION_AND_VERIFICATION_STRATEGY.md](../../CIRCUIT_SIMULATION_AND_VERIFICATION_STRATEGY.md).
 
 | ESP32 GPIO | Connected Component | Signal / Bus | Direction | Voltage Level / Protection | Status |
 | --- | --- | --- | --- | --- | --- |

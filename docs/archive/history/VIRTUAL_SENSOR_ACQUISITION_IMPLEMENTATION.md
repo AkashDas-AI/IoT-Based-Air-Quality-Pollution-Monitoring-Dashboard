@@ -75,7 +75,7 @@ From the repository root using `.venv`:
 
 ## 5. Automated Testing & Actual Results
 
-Test suite: [../tests/unit/test_virtual_sensor_acquisition.py](../tests/unit/test_virtual_sensor_acquisition.py)
+Test suite: [../tests/unit/test_virtual_sensor_acquisition.py](../../../tests/unit/test_virtual_sensor_acquisition.py)
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest tests/unit/test_virtual_sensor_acquisition.py -v

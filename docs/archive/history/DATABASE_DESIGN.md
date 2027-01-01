@@ -2,7 +2,7 @@
 
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
-- **Status:** Phase 8 – Task 6 End-to-End SQLite Persistence Verified (`223/223` passing; see [SQLITE_DATABASE_ARCHITECTURE.md](SQLITE_DATABASE_ARCHITECTURE.md))
+- **Status:** Phase 8 – Task 6 End-to-End SQLite Persistence Verified (`223/223` passing; see [SQLITE_DATABASE_ARCHITECTURE.md](../../SQLITE_DATABASE_ARCHITECTURE.md))
 - **Last Updated:** 2027-01-01
 
 ---
@@ -11,7 +11,7 @@
 
 This document outlines the conceptual database schema, entity relationships, indexing plan, and data retention strategy for storing device metadata, sensor telemetry, computed AQI snapshots, alerts, calibration records, and generated reports.
 
-> **Concrete Phase 8 Schema:** For the implementation-ready SQLite DDL (`telemetry_readings`, `alerts`, `alert_events`, `schema_migrations`), WAL/FK configuration, and validated partial unique indexes, see [SQLITE_DATABASE_ARCHITECTURE.md](SQLITE_DATABASE_ARCHITECTURE.md).
+> **Concrete Phase 8 Schema:** For the implementation-ready SQLite DDL (`telemetry_readings`, `alerts`, `alert_events`, `schema_migrations`), WAL/FK configuration, and validated partial unique indexes, see [SQLITE_DATABASE_ARCHITECTURE.md](../../SQLITE_DATABASE_ARCHITECTURE.md).
 
 ---
 

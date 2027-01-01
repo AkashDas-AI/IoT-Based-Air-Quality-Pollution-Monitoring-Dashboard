@@ -92,7 +92,7 @@ Preserves all top-level Phase 4 fields (`status`, `persisted: false`, `storage_s
 
 ## 4. Automated Testing & Actual Results
 
-Test suite: [../tests/integration/test_pollution_classification_api.py](../tests/integration/test_pollution_classification_api.py)
+Test suite: [../tests/integration/test_pollution_classification_api.py](../../../tests/integration/test_pollution_classification_api.py)
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest tests/integration/test_pollution_classification_api.py -v

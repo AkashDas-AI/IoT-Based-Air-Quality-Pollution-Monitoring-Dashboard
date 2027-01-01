@@ -10,7 +10,7 @@
 
 ## 1. Purpose
 
-Module: [../backend/app/services/aqi_readiness.py](../backend/app/services/aqi_readiness.py)
+Module: [../backend/app/services/aqi_readiness.py](../../../backend/app/services/aqi_readiness.py)
 
 Standalone, deterministic evaluator that determines **only** whether supplied pollutant averaging windows satisfy documented **CPCB National AQI** prerequisites. **It does NOT calculate, approximate, or return a numeric official AQI value.** The existing project-defined pollution classifier (`pollution_classifier.py`) remains completely separate and unchanged.
 
@@ -61,7 +61,7 @@ Current Phase 4 telemetry supplies instantaneous/5-second `pm2_5` and `pm10` plu
 
 ## 5. Automated Tests & Actual Results
 
-Test suite: [../tests/unit/test_aqi_readiness.py](../tests/unit/test_aqi_readiness.py) *(synthetic test fixtures only)*
+Test suite: [../tests/unit/test_aqi_readiness.py](../../../tests/unit/test_aqi_readiness.py) *(synthetic test fixtures only)*
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest tests/unit/test_aqi_readiness.py -v

@@ -64,7 +64,7 @@ This report records the final comprehensive audit of **Phase 7 – Dashboard Int
 
 ## 6. End-to-End Verification Evidence
 
-- **Task 6 Live Stack (All 5 Scenarios):** Confirmed `normal`, `moderate`, `hazardous`, `smoke_event`, and `temp_humidity_variation` end-to-end against real `uvicorn` (`10` retained records, `aqi_avail=False`, exact KPI match in `AppTest`, `APPTEST_ERRORS=[]`). See [PHASE_SEVEN_TEST_EXECUTION_REPORT.md](PHASE_SEVEN_TEST_EXECUTION_REPORT.md).
+- **Task 6 Live Stack (All 5 Scenarios):** Confirmed `normal`, `moderate`, `hazardous`, `smoke_event`, and `temp_humidity_variation` end-to-end against real `uvicorn` (`10` retained records, `aqi_avail=False`, exact KPI match in `AppTest`, `APPTEST_ERRORS=[]`). See [PHASE_SEVEN_TEST_EXECUTION_REPORT.md](../tests/PHASE_SEVEN_TEST_EXECUTION_REPORT.md).
 - **Task 7 Live Alert Lifecycle Audit** (real `uvicorn` + `simulator.cli` + `DashboardApiClient` + `AppTest`):
   1. `STEP1_CREATED`: `e0bd0412-8c9f-40f1-9fb9-109d60a72f71 critical active` (`hazardous` scenario).
   2. `STEP2_DASHBOARD_SHOWN_ACK_BTN`: `1` (`Acknowledge` button rendered in live `AppTest`).
@@ -76,7 +76,7 @@ This report records the final comprehensive audit of **Phase 7 – Dashboard Int
 
 ## 7. Documentation Audit
 
-- **Stale Status Lines Found & Corrected:** Root [README.md](../README.md), [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md), and [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md) still listed Phase 6 `READY FOR OWNER REVIEW` / Phase 7 `Not Started` and were updated to reflect Phase 6 Closed / Approved and Phase 7 `READY FOR OWNER APPROVAL` (Phase 8 Not Started).
+- **Stale Status Lines Found & Corrected:** Root [README.md](../README.md), [PROJECT_CONTEXT.md](../history/PROJECT_CONTEXT.md), and [PROJECT_OVERVIEW.md](../../PROJECT_OVERVIEW.md) still listed Phase 6 `READY FOR OWNER REVIEW` / Phase 7 `Not Started` and were updated to reflect Phase 6 Closed / Approved and Phase 7 `READY FOR OWNER APPROVAL` (Phase 8 Not Started).
 - **Protected Historical Reports:** `PHASE_TWO`–`PHASE_SIX` audit reports were not modified.
 - **Author & Naming:** Verified **Akash Das** attribution and uppercase naming across all `56` Markdown files in `docs/`.
 
@@ -103,7 +103,7 @@ No functional or architectural defects were found.
 
 ## 10. Requirements-to-Evidence Summary
 
-All 15 automated/live/isolation/documentation requirements in [PHASE_SEVEN_TEST_EXECUTION_REPORT.md](PHASE_SEVEN_TEST_EXECUTION_REPORT.md) are **`PASS`**. Manual browser screenshot capture remains **`NOT TESTED`** (headless environment limitation).
+All 15 automated/live/isolation/documentation requirements in [PHASE_SEVEN_TEST_EXECUTION_REPORT.md](../tests/PHASE_SEVEN_TEST_EXECUTION_REPORT.md) are **`PASS`**. Manual browser screenshot capture remains **`NOT TESTED`** (headless environment limitation).
 
 ---
 

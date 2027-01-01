@@ -112,7 +112,7 @@ Distinguishing test **functions** from parameterized pytest **cases**:
 | `tests/integration/test_phase_six_alert_validation.py` | `8` | `8` | **PASS** |
 | **Phase 6 Total** | **`29`** | **`35`** | **PASS** |
 
-Full traceability matrix covering all Phase 6 requirements and Workflows A–F is documented in [PHASE_SIX_TEST_EXECUTION_REPORT.md](PHASE_SIX_TEST_EXECUTION_REPORT.md). All integration tests properly enter FastAPI `lifespan` via `with TestClient(create_app()) as client:`.
+Full traceability matrix covering all Phase 6 requirements and Workflows A–F is documented in [PHASE_SIX_TEST_EXECUTION_REPORT.md](../tests/PHASE_SIX_TEST_EXECUTION_REPORT.md). All integration tests properly enter FastAPI `lifespan` via `with TestClient(create_app()) as client:`.
 
 ---
 
@@ -132,8 +132,8 @@ Full traceability matrix covering all Phase 6 requirements and Workflows A–F i
 
 ## 11. Documentation Consistency and Link-Check Results
 
-- **Stale Status Lines Found & Corrected:** Root [README.md](../README.md), [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md), and [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md) were still showing Phase 5 `READY FOR OWNER REVIEW` / Phase 6 `Not Started` and were updated to reflect Phase 5 Closed / Approved and Phase 6 `READY FOR OWNER REVIEW` (Phase 7 Not Started).
-- **Navigation Synced:** Added `PHASE_SIX_AUDIT_REPORT.md` to [docs/README.md](README.md) and [DOCUMENTATION_INDEX.md](DOCUMENTATION_INDEX.md); updated [TESTING_AND_VALIDATION_REPORTS.md](TESTING_AND_VALIDATION_REPORTS.md) and [EXECUTION_LOG.md](EXECUTION_LOG.md).
+- **Stale Status Lines Found & Corrected:** Root [README.md](../README.md), [PROJECT_CONTEXT.md](../history/PROJECT_CONTEXT.md), and [PROJECT_OVERVIEW.md](../../PROJECT_OVERVIEW.md) were still showing Phase 5 `READY FOR OWNER REVIEW` / Phase 6 `Not Started` and were updated to reflect Phase 5 Closed / Approved and Phase 6 `READY FOR OWNER REVIEW` (Phase 7 Not Started).
+- **Navigation Synced:** Added `PHASE_SIX_AUDIT_REPORT.md` to [docs/README.md](../../README.md) and [DOCUMENTATION_INDEX.md](../../README.md); updated [TESTING_AND_VALIDATION_REPORTS.md](../../TESTING_AND_VALIDATION_REPORTS.md) and [EXECUTION_LOG.md](../../EXECUTION_LOG.md).
 - **Protected Historical Reports:** `PHASE_TWO_AUDIT_REPORT.md`, `PHASE_THREE_AUDIT_REPORT.md`, `PHASE_FOUR_AUDIT_REPORT.md`, and `PHASE_FIVE_AUDIT_REPORT.md` were not modified.
 - **Author & Naming:** Verified **Akash Das** attribution and uppercase naming across all `49` Markdown files in `docs/`.
 

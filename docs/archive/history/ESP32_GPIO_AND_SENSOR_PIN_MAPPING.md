@@ -123,7 +123,7 @@ No GPIO is assigned to multiple incompatible functions.
 | **ESP32-DevKitC V4 Pin Headers** | Espressif Systems — *ESP32-DevKitC V4 Getting Started Guide* | https://docs.espressif.com/ |
 | **ADC1 / ADC2 & Wi-Fi Coexistence** | Espressif Systems — *ESP-IDF Hardware / ADC Documentation* | https://docs.espressif.com/ |
 | **Board Selection Baseline** | Internal — [ESP32_BOARD_SELECTION_AND_REQUIREMENTS.md](ESP32_BOARD_SELECTION_AND_REQUIREMENTS.md) | Relative link |
-| **Sensor Specifications** | Internal — [SELECTED_SENSORS_AND_SPECIFICATIONS.md](SELECTED_SENSORS_AND_SPECIFICATIONS.md) | Relative link |
+| **Sensor Specifications** | Internal — [SELECTED_SENSORS_AND_SPECIFICATIONS.md](../../SELECTED_SENSORS_AND_SPECIFICATIONS.md) | Relative link |
 
 ---
 

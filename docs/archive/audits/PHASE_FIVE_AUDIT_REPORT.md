@@ -25,7 +25,7 @@ This report records the final comprehensive audit of **Phase 5 – AQI and Pollu
 
 ## 2. Task 1 – Thresholds and AQI Methodology Review
 
-- **Primary Artifact:** [POLLUTION_THRESHOLDS_AND_AQI_METHODOLOGY.md](POLLUTION_THRESHOLDS_AND_AQI_METHODOLOGY.md) (`7b83a8b`, correction `ce55490`).
+- **Primary Artifact:** [POLLUTION_THRESHOLDS_AND_AQI_METHODOLOGY.md](../history/POLLUTION_THRESHOLDS_AND_AQI_METHODOLOGY.md) (`7b83a8b`, correction `ce55490`).
 - **Findings:**
   - Five educational, project-defined particulate categories (`Good`, `Moderate`, `Poor`, `Very Poor`, `Hazardous`) are clearly defined in `µg/m³` with unambiguous half-open/inclusive boundaries.
   - Explicitly distinguishes **project-defined educational classifications** from official CPCB National AQI categories and breakpoints.
@@ -37,7 +37,7 @@ This report records the final comprehensive audit of **Phase 5 – AQI and Pollu
 
 ## 3. Task 2 – Pollution Classification Engine Review
 
-- **Artifacts:** `backend/app/core/thresholds.py`, `backend/app/services/pollution_classifier.py`, `tests/unit/test_pollution_classifier.py`, [POLLUTION_CLASSIFICATION_ENGINE.md](POLLUTION_CLASSIFICATION_ENGINE.md) (`7bb8d23`, `39dce5e`, `df8cbf1`).
+- **Artifacts:** `backend/app/core/thresholds.py`, `backend/app/services/pollution_classifier.py`, `tests/unit/test_pollution_classifier.py`, [POLLUTION_CLASSIFICATION_ENGINE.md](../history/POLLUTION_CLASSIFICATION_ENGINE.md) (`7bb8d23`, `39dce5e`, `df8cbf1`).
 - **Findings:**
   - Thresholds are centralized and immutable (`@dataclass(frozen=True) class ThresholdBand`, `tuple[ThresholdBand, ...]`) matching the approved Task 1 bands exactly (`Good`, `Moderate`, `Poor`, `Very Poor`, `Hazardous` over `[0.0, 1000.0] µg/m³`).
   - `ClassificationResult` is immutable (`frozen=True`) and always sets `classification_type = "project_defined_educational"` and `official_aqi_status = "unavailable"`.
@@ -48,7 +48,7 @@ This report records the final comprehensive audit of **Phase 5 – AQI and Pollu
 
 ## 4. Task 3 – Official AQI Data Readiness Review
 
-- **Artifacts:** `backend/app/services/aqi_readiness.py`, `tests/unit/test_aqi_readiness.py`, [OFFICIAL_AQI_DATA_READINESS.md](OFFICIAL_AQI_DATA_READINESS.md) (`60d673a`, `0cc24ae`, `70bf66b`).
+- **Artifacts:** `backend/app/services/aqi_readiness.py`, `tests/unit/test_aqi_readiness.py`, [OFFICIAL_AQI_DATA_READINESS.md](../history/OFFICIAL_AQI_DATA_READINESS.md) (`60d673a`, `0cc24ae`, `70bf66b`).
 - **Findings:**
   - Enforces the 8 documented CPCB pollutant keys (`pm2_5`, `pm10`, `no2`, `so2`, `nh3`, `pb` at `24h`; `co`, `o3` at `8h`).
   - Explicitly rejects unsupported identifiers (including `mq135_signal` and `mq2_signal`).
@@ -75,7 +75,7 @@ The readiness evaluator accepts **caller-supplied summary window metadata** (`va
 
 ## 6. Task 4 – Backend Integration Review
 
-- **Artifacts:** `backend/app/schemas/telemetry.py`, `backend/app/services/ingestion.py`, `backend/app/api/routes.py`, `tests/integration/test_pollution_classification_api.py`, [POLLUTION_CLASSIFICATION_API_INTEGRATION.md](POLLUTION_CLASSIFICATION_API_INTEGRATION.md) (`a14ccb2`, `47b080b`, `8a693a9`).
+- **Artifacts:** `backend/app/schemas/telemetry.py`, `backend/app/services/ingestion.py`, `backend/app/api/routes.py`, `tests/integration/test_pollution_classification_api.py`, [POLLUTION_CLASSIFICATION_API_INTEGRATION.md](../history/POLLUTION_CLASSIFICATION_API_INTEGRATION.md) (`a14ccb2`, `47b080b`, `8a693a9`).
 - **Findings:**
   - `POST /api/v1/readings` reuses `simulator.validation.validate_record` unchanged, rejects malformed JSON / non-finite constants (`400`) and invalid telemetry (`422`) **without** invoking classification or readiness evaluation.
   - Valid telemetry returns `202 Accepted`, `persisted: false`, `storage_status: "not_persisted_in_memory_only"`, the original validated 10-field `data` payload, `pollution_classification`, and `official_aqi_readiness`.
@@ -86,7 +86,7 @@ The readiness evaluator accepts **caller-supplied summary window metadata** (`va
 
 ## 7. Task 5 – Comprehensive Validation Review
 
-- **Artifacts:** `tests/integration/test_phase_five_end_to_end.py`, [PHASE_FIVE_TEST_EXECUTION_REPORT.md](PHASE_FIVE_TEST_EXECUTION_REPORT.md) (`faa3969`, `6911981`).
+- **Artifacts:** `tests/integration/test_phase_five_end_to_end.py`, [PHASE_FIVE_TEST_EXECUTION_REPORT.md](../tests/PHASE_FIVE_TEST_EXECUTION_REPORT.md) (`faa3969`, `6911981`).
 - **Findings:**
   - Covers all 5 simulation scenarios end-to-end, `FrozenInstanceError` immutability checks on thresholds and results, worst-of-two regressions, absence of forbidden numeric AQI keys (`official_aqi`, `aqi_value`, `cpcb_aqi`, `numeric_aqi`), and full invalid-payload rejection matrix.
 
@@ -120,10 +120,10 @@ The readiness evaluator accepts **caller-supplied summary window metadata** (`va
 
 - **Stale Status Lines Found & Corrected in Task 6:**
   - Root [README.md](../README.md): Updated from `Phase 4 ... READY FOR OWNER REVIEW; Phase 5 Not Started` to `Phase 5 (AQI and Pollution Threshold Logic — READY FOR OWNER REVIEW; Phase 6 Not Started)`.
-  - [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md): Updated Phase 4 to Closed / Approved (`PHASE_FOUR_AUDIT_REPORT.md`) and Phase 5 to `READY FOR OWNER REVIEW`.
-  - [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md): Updated status banner and roadmap table to Phase 4 Closed / Approved and Phase 5 `READY FOR OWNER REVIEW`, and refreshed the stale Phase 2 "Current Baseline" note.
-  - [README.md](README.md) & [DOCUMENTATION_INDEX.md](DOCUMENTATION_INDEX.md): Added `PHASE_FIVE_AUDIT_REPORT.md` and synchronized Phase 5 status to `READY FOR OWNER REVIEW`.
-  - [TESTING_AND_VALIDATION_REPORTS.md](TESTING_AND_VALIDATION_REPORTS.md) & [EXECUTION_LOG.md](EXECUTION_LOG.md): Recorded Task 6 test run (`132 passed, 15 warnings in 2.59s`) and audit entry.
+  - [PROJECT_CONTEXT.md](../history/PROJECT_CONTEXT.md): Updated Phase 4 to Closed / Approved (`PHASE_FOUR_AUDIT_REPORT.md`) and Phase 5 to `READY FOR OWNER REVIEW`.
+  - [PROJECT_OVERVIEW.md](../../PROJECT_OVERVIEW.md): Updated status banner and roadmap table to Phase 4 Closed / Approved and Phase 5 `READY FOR OWNER REVIEW`, and refreshed the stale Phase 2 "Current Baseline" note.
+  - [README.md](../../README.md) & [DOCUMENTATION_INDEX.md](../../README.md): Added `PHASE_FIVE_AUDIT_REPORT.md` and synchronized Phase 5 status to `READY FOR OWNER REVIEW`.
+  - [TESTING_AND_VALIDATION_REPORTS.md](../../TESTING_AND_VALIDATION_REPORTS.md) & [EXECUTION_LOG.md](../../EXECUTION_LOG.md): Recorded Task 6 test run (`132 passed, 15 warnings in 2.59s`) and audit entry.
 - **Protected Historical Reports:** `PHASE_THREE_AUDIT_REPORT.md` and `PHASE_FOUR_AUDIT_REPORT.md` were **not** modified.
 - **Author Attribution & Naming:** Verified **Akash Das** attribution and `FULL_CAPITAL_LETTERS.md` naming (except `README.md`) across all `44` Markdown files in `docs/`.
 

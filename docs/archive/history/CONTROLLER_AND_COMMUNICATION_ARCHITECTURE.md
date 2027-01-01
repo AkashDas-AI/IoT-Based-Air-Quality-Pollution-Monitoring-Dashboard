@@ -163,7 +163,7 @@ Future Mode:   ESP32 Sensor Node         (source_type: "esp32")     ──┘
 | **Primary Transport** | HTTP REST (JSON over HTTP POST) | Selected (Task 3) |
 | **Future Hardware Network** | Local 2.4 GHz Wi-Fi | Planned (deferred hardware) |
 | **Alternatives (MQTT / WS)** | Deferred optional future enhancements | Not in initial baseline |
-| **Exact GPIO Pins & Wiring** | Proposed in Phase 3 ([COMPLETE_CIRCUIT_ARCHITECTURE.md](COMPLETE_CIRCUIT_ARCHITECTURE.md)) | Pending physical bench verification |
+| **Exact GPIO Pins & Wiring** | Proposed in Phase 3 ([COMPLETE_CIRCUIT_ARCHITECTURE.md](../../COMPLETE_CIRCUIT_ARCHITECTURE.md)) | Pending physical bench verification |
 | **Exact Pydantic Schemas & Endpoints** | Deferred to **Phase 4** | Not started |
 | **Auth / TLS / Cloud Hosting** | Deferred future enhancements | Not implemented |
 

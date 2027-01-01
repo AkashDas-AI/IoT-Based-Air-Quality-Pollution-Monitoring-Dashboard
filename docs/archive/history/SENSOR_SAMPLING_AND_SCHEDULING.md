@@ -10,7 +10,7 @@
 
 ## 1. Scheduler Architecture
 
-Module: [../simulator/scheduler.py](../simulator/scheduler.py)
+Module: [../simulator/scheduler.py](../../../simulator/scheduler.py)
 
 Coordinates repeated virtual sensor acquisition via `TelemetryAssembler` and validates every record through `simulator.validation.validate_record` before invoking `on_record`. Completely independent of HTTP, FastAPI, SQLite, and Streamlit.
 
@@ -54,7 +54,7 @@ The software scheduler emits synchronized virtual snapshots at one configurable 
 
 ## 5. CLI Usage
 
-Module: [../simulator/cli.py](../simulator/cli.py) (preserves all Task 1 batch flags unchanged):
+Module: [../simulator/cli.py](../../../simulator/cli.py) (preserves all Task 1 batch flags unchanged):
 
 ```powershell
 # Task 1 compatible instant batch mode (unchanged)
@@ -74,7 +74,7 @@ Module: [../simulator/cli.py](../simulator/cli.py) (preserves all Task 1 batch f
 
 ## 6. Automated Testing & Actual Results
 
-Test suite: [../tests/unit/test_sensor_scheduler.py](../tests/unit/test_sensor_scheduler.py)
+Test suite: [../tests/unit/test_sensor_scheduler.py](../../../tests/unit/test_sensor_scheduler.py)
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest tests/unit -v

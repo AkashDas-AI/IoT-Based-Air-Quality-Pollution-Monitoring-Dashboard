@@ -10,7 +10,7 @@
 
 ## 1. Overview & Architecture
 
-Module: [../simulator/validation.py](../simulator/validation.py)
+Module: [../simulator/validation.py](../../../simulator/validation.py)
 
 Validates telemetry records independently of sensor generation against the approved flat 10-field contract (`device_id`, `source_type`, `timestamp`, `pm1_0`, `pm2_5`, `pm10`, `mq135_signal`, `mq2_signal`, `temperature`, `humidity`).
 
@@ -65,7 +65,7 @@ Validates telemetry records independently of sensor generation against the appro
 
 ## 4. Automated Testing & Actual Results
 
-Test suite: [../tests/unit/test_sensor_validation.py](../tests/unit/test_sensor_validation.py)
+Test suite: [../tests/unit/test_sensor_validation.py](../../../tests/unit/test_sensor_validation.py)
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest tests/unit -v

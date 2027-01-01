@@ -12,8 +12,8 @@
 
 Implements the pure, deterministic, **project-defined / educational** particulate pollution classifier specified in [POLLUTION_THRESHOLDS_AND_AQI_METHODOLOGY.md](POLLUTION_THRESHOLDS_AND_AQI_METHODOLOGY.md).
 
-- **Centralized Thresholds:** [../backend/app/core/thresholds.py](../backend/app/core/thresholds.py) (`ThresholdBand`, `PM2_5_THRESHOLDS`, `PM10_THRESHOLDS`)
-- **Classifier Service:** [../backend/app/services/pollution_classifier.py](../backend/app/services/pollution_classifier.py) (`ClassificationResult`, `classify_pollution`)
+- **Centralized Thresholds:** [../backend/app/core/thresholds.py](../../../backend/app/core/thresholds.py) (`ThresholdBand`, `PM2_5_THRESHOLDS`, `PM10_THRESHOLDS`)
+- **Classifier Service:** [../backend/app/services/pollution_classifier.py](../../../backend/app/services/pollution_classifier.py) (`ClassificationResult`, `classify_pollution`)
 
 Zero circular dependencies and **no** integration with FastAPI routes, SQLite, alerts, dashboard UI, or official CPCB AQI calculations.
 
@@ -69,7 +69,7 @@ This engine **never** calculates official CPCB AQI, never treats MQ-135/MQ-2 sig
 
 ## 6. Automated Tests & Actual Results
 
-Test suite: [../tests/unit/test_pollution_classifier.py](../tests/unit/test_pollution_classifier.py)
+Test suite: [../tests/unit/test_pollution_classifier.py](../../../tests/unit/test_pollution_classifier.py)
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest tests/unit/test_pollution_classifier.py -v

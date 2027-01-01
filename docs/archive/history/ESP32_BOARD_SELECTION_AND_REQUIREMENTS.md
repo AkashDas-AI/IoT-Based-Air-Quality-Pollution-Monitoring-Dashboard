@@ -120,7 +120,7 @@ This document selects and specifies the baseline **ESP32 development board** and
 | **ESP32-DevKitC V4** | Espressif Systems — *ESP32-DevKitC V4 Getting Started Guide* | https://docs.espressif.com/ | Board layout, USB-to-UART bridge (CP2102N, 3 Mbps), Micro-USB, headers, ESP32-WROOM-32E option |
 | **ESP32-WROOM-32E Module** | Espressif Systems — *ESP32-WROOM-32E & ESP32-WROOM-32UE Datasheet* | https://www.espressif.com/ | `ESP32-D0WD-V3`, 4/8/16 MB flash options, `VDD33` (3.0–3.6V), `I_VDD` (≥ 500 mA), UART/ADC specs |
 | **ESP32-S3-DevKitC-1 (Alt)** | Espressif Systems — *ESP32-S3-DevKitC-1 User Guide* | https://docs.espressif.com/ | Alternative comparison: 20 ADC channels, 3 UARTs, dual Micro-USB (UART + native USB 1.1 OTG/JTAG) |
-| **Project Sensor Specs** | Internal — [SELECTED_SENSORS_AND_SPECIFICATIONS.md](SELECTED_SENSORS_AND_SPECIFICATIONS.md) | Relative link | PMS5003, MQ-135, MQ-2, and DHT22 power/interface specs |
+| **Project Sensor Specs** | Internal — [SELECTED_SENSORS_AND_SPECIFICATIONS.md](../../SELECTED_SENSORS_AND_SPECIFICATIONS.md) | Relative link | PMS5003, MQ-135, MQ-2, and DHT22 power/interface specs |
 
 > *Traceability Note:* Search returned grounded domain redirects rather than raw downloadable PDF links; no PDF URLs have been invented. Exact board-revision schematic/datasheet PDFs should be archived prior to physical procurement.
 
