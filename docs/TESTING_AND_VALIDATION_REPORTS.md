@@ -2,7 +2,7 @@
 
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
-- **Status:** Active (Phase 7 – Task 3 Dashboard Client & Formatting Executed: `191 passed, 15 warnings`)
+- **Status:** Active (Phase 7 – Task 4 Streamlit Dashboard Foundation Executed: `197 passed, 15 warnings`)
 - **Last Updated:** 2027-01-01
 
 ---
@@ -58,6 +58,7 @@
 | 2027-01-01 | Phase 6 – Task 5 | Final Phase 6 audit suite re-run (`pytest tests -v`) | PASS | `167 passed, 15 warnings in 3.04s` (`0 failed`, `0 skipped`, 15 upstream `StarletteDeprecationWarning` warnings) — see [PHASE_SIX_AUDIT_REPORT.md](PHASE_SIX_AUDIT_REPORT.md) |
 | 2027-01-01 | Phase 7 – Task 2 | In-memory telemetry store & query APIs (`pytest tests -v`) | PASS | Unit: `5 passed in 0.07s`; API integration: `5 passed, 1 warning in 0.78s`; Full suite: `177 passed, 15 warnings in 3.25s` (`0 failed`, `0 skipped`) — see [TELEMETRY_QUERY_API_AND_IN_MEMORY_STORE.md](TELEMETRY_QUERY_API_AND_IN_MEMORY_STORE.md) |
 | 2027-01-01 | Phase 7 – Task 3 | Dashboard config, formatting & HTTPX client (`pytest`) | PASS | Config: `8 passed in 0.05s`; Formatting: `3 passed in 0.09s`; API client: `3 passed in 0.12s`; Full suite: `191 passed, 15 warnings in 3.12s` (`0 failed`, `0 skipped`) — see [DASHBOARD_API_CLIENT_AND_FORMATTING.md](DASHBOARD_API_CLIENT_AND_FORMATTING.md) |
+| 2027-01-01 | Phase 7 – Task 4 | Streamlit dashboard foundation & `AppTest` (`pytest`) | PASS | Focused: `6 passed in 1.83s`; Full suite: `197 passed, 15 warnings in 4.76s` (`0 failed`, `0 skipped`; no browser visual capture in sandbox) — see [DASHBOARD_OVERVIEW_AND_LIVE_METRICS.md](DASHBOARD_OVERVIEW_AND_LIVE_METRICS.md) |
 | 2026-12-31 | Phase 1 | Directory structure & `.gitkeep` check | PASS | 18 organizational leaf directories created with `.gitkeep`; zero application source code created |
 
 ---
