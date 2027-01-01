@@ -119,7 +119,7 @@ The readiness evaluator accepts **caller-supplied summary window metadata** (`va
 ## 10. Documentation Consistency Results
 
 - **Stale Status Lines Found & Corrected in Task 6:**
-  - Root [README.md](../README.md): Updated from `Phase 4 ... READY FOR OWNER REVIEW; Phase 5 Not Started` to `Phase 5 (AQI and Pollution Threshold Logic — READY FOR OWNER REVIEW; Phase 6 Not Started)`.
+  - Root [README.md](../../../README.md): Updated from `Phase 4 ... READY FOR OWNER REVIEW; Phase 5 Not Started` to `Phase 5 (AQI and Pollution Threshold Logic — READY FOR OWNER REVIEW; Phase 6 Not Started)`.
   - [PROJECT_CONTEXT.md](../history/PROJECT_CONTEXT.md): Updated Phase 4 to Closed / Approved (`PHASE_FOUR_AUDIT_REPORT.md`) and Phase 5 to `READY FOR OWNER REVIEW`.
   - [PROJECT_OVERVIEW.md](../../PROJECT_OVERVIEW.md): Updated status banner and roadmap table to Phase 4 Closed / Approved and Phase 5 `READY FOR OWNER REVIEW`, and refreshed the stale Phase 2 "Current Baseline" note.
   - [README.md](../../README.md) & [docs/README.md](../../README.md): Added `PHASE_FIVE_AUDIT_REPORT.md` and synchronized Phase 5 status to `READY FOR OWNER REVIEW`.
