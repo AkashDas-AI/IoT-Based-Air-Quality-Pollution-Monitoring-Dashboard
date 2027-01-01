@@ -1,7 +1,7 @@
 # IoT-Based Air Quality & Pollution Monitoring Dashboard
 
 **Author:** Akash Das  
-**Status:** Under Development — Phase 8 (Data Logging — Task 1 SQLite Architecture READY FOR REVIEW; No DB Code Implemented Yet)  
+**Status:** Under Development — Phase 8 (Data Logging — Tasks 1–7 Complete; **READY FOR OWNER APPROVAL**, `223 passed`)  
 **Repository Mode:** Local Git Repository (`main` branch; not yet published to GitHub)
 
 ---
@@ -10,7 +10,7 @@
 
 The **IoT-Based Air Quality & Pollution Monitoring Dashboard** is a modular Internet of Things (IoT) platform designed to collect environmental measurements through either physical ESP32-connected sensors or a Python virtual sensor simulator, process and validate readings through a FastAPI backend, evaluate configured pollution thresholds and alerts, store historical telemetry in SQLite, and present live insights, trends, and downloadable reports through a local Streamlit + Plotly dashboard.
 
-> **Current Status:** This application is currently **under development**. Phases 1–6 are complete/closed, and **Phase 7 (Dashboard Integration — Streamlit overview, 7 KPI cards, pollution panel, alert panel + acknowledgement, retained in-memory Plotly charts, and `/api/v1/readings/{latest,recent}` APIs) is implemented, tested (`203 passed`), and READY FOR OWNER APPROVAL**. SQLite persistence (Phase 8), official numeric AQI calculation, external notifications, and physical ESP32 firmware have **not** been implemented yet.
+> **Current Status:** Phases 1–7 are complete, and **Phase 8 (Data Logging — SQLite connection/migrations, persistent telemetry & alert lifecycle, atomic rollback/resync, restart recovery, `GET /api/v1/readings/history`, dashboard SQLite label alignment, and E2E verification) is implemented, tested (`223 passed, 15 warnings`), and READY FOR OWNER APPROVAL** — see [docs/PHASE_EIGHT_AUDIT_REPORT.md](docs/PHASE_EIGHT_AUDIT_REPORT.md). Official numeric CPCB AQI calculation, CSV/TXT report generation (Phase 9), external notifications, and physical ESP32 firmware have **not** been implemented yet.
 
 ---
 
