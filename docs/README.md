@@ -3,7 +3,7 @@
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
 - **Entry Point:** `docs/README.md`
-- **Current Status:** Phase 2 READY FOR OWNER REVIEW (All Tasks 1–6 Audited; Phase 3 Not Started)
+- **Current Status:** Phase 3 READY FOR OWNER REVIEW (All Tasks 1–6 Audited; Phase 4 Not Started)
 - **Last Updated:** 2027-01-01
 
 ---
@@ -93,6 +93,7 @@ All technical documentation lives exclusively inside `docs/`.
 - [EXECUTION_LOG.md](EXECUTION_LOG.md) — Chronological audit log of project actions and phase updates.
 - [TESTING_AND_VALIDATION_REPORTS.md](TESTING_AND_VALIDATION_REPORTS.md) — Test strategy, validation logs, and report template.
 - [PHASE_TWO_AUDIT_REPORT.md](PHASE_TWO_AUDIT_REPORT.md) — Comprehensive Phase 2 technical, consistency, telemetry-contract, and documentation integrity audit report.
+- [PHASE_THREE_AUDIT_REPORT.md](PHASE_THREE_AUDIT_REPORT.md) — Comprehensive Phase 3 hardware, GPIO, power, circuit, simulation-strategy, and Git checkpoint audit report.
 - [DEBUGGING_AND_KNOWN_ISSUES.md](DEBUGGING_AND_KNOWN_ISSUES.md) — Known issues register, hardware constraints watchlist, and debugging session log.
 
 ---
@@ -137,7 +138,7 @@ All technical documentation lives exclusively inside `docs/`.
 
 ## Project Status
 
-- **Current Phase:** Phase 2 – Sensor and Component Selection (**READY FOR OWNER REVIEW**; Phase 3 Not Started)
+- **Current Phase:** Phase 3 – Circuit Design and Simulation (**READY FOR OWNER REVIEW**; Phase 4 Not Started)
 - **Application Code:** Not created (organizational directories with `.gitkeep` only)
 - **Dependencies Installed:** Baseline Python packages installed in `.venv` from `requirements.txt` (verified)
 - **Hardware / Firmware (Deferred Future Version):** Arduino IDE, ESP32 board core, physical sensors, firmware, and Serial Monitor testing are **deferred** and not installed/verified.
