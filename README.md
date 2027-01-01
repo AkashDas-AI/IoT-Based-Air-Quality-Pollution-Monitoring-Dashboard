@@ -7,6 +7,7 @@
 ![Plotly](https://img.shields.io/badge/Plotly-5.22+-3F4F75?logo=plotly&logoColor=white)
 ![REST API](https://img.shields.io/badge/API-HTTP%20REST-2563EB)
 ![Pytest](https://img.shields.io/badge/Tests-243%20passed-16A34A?logo=pytest&logoColor=white)
+[![Python Tests](https://github.com/AkashDas-AI/IoT-Based-Air-Quality-Pollution-Monitoring-Dashboard/actions/workflows/python-tests.yml/badge.svg)](https://github.com/AkashDas-AI/IoT-Based-Air-Quality-Pollution-Monitoring-Dashboard/actions/workflows/python-tests.yml)
 ![Git](https://img.shields.io/badge/Version%20Control-Git-F05032?logo=git&logoColor=white)
 ![ESP32 Reference](https://img.shields.io/badge/Hardware%20Ref-ESP32--DevKitC%20V4%20(Deferred)-64748B?logo=espressif&logoColor=white)
 
@@ -406,6 +407,10 @@ Verified baseline recorded in project testing documentation:
 
 See [docs/TESTING_AND_VALIDATION_REPORTS.md](docs/TESTING_AND_VALIDATION_REPORTS.md).
 
+### Continuous Integration (GitHub Actions)
+
+The repository includes [.github/workflows/python-tests.yml](.github/workflows/python-tests.yml), which runs `pytest tests -q` on `ubuntu-latest` with Python `3.11` for pushes to `main` and pull requests targeting `main`. It installs dependencies from `requirements.txt` with pip caching, uses read-only `contents: read` permissions, requires no hardware or secrets, and relies on isolated temporary/in-memory SQLite test databases. First remote execution occurs once the repository is pushed to GitHub.
+
 ---
 
 ## Known Limitations
@@ -423,7 +428,6 @@ See [docs/TESTING_AND_VALIDATION_REPORTS.md](docs/TESTING_AND_VALIDATION_REPORTS
 
 - Physical `ESP32-DevKitC V4` firmware and sensor calibration bench testing.
 - `GET /api/v1/devices` registry endpoint and measurement-time range filtering index.
-- Automated GitHub Actions CI workflow running `pytest` on pull requests.
 - Optional MQTT ingestion, WebSocket live push, external alert notifications, and PDF report generation.
 - Authentication/TLS hardening and optional containerized or cloud deployment.
 
