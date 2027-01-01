@@ -3,7 +3,7 @@
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author / Project Owner:** Akash Das
 - **Phase / Task:** Phase 9 – Task 1 (Report Generation Architecture & Requirements)
-- **Status:** **Task 2 CSV, Task 3 TXT & Task 4 FastAPI Report Endpoints IMPLEMENTED – TESTED** (Streamlit dashboard download controls pending Task 5)
+- **Status:** **Tasks 2–5 IMPLEMENTED – TESTED** (CSV, TXT, FastAPI report endpoints & Streamlit dashboard download controls complete; Task 6 E2E report verification pending)
 - **Last Updated:** 2027-01-01
 
 ---

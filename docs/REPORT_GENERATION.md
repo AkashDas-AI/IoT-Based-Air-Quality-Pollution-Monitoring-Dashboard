@@ -2,7 +2,7 @@
 
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
-- **Status:** Phase 9 – Task 4 FastAPI Report Download Endpoints **IMPLEMENTED – TESTED** (Streamlit download controls pending Task 5)
+- **Status:** Phase 9 – Task 5 Dashboard Report Download Integration **IMPLEMENTED – TESTED** (PDF export deferred; Task 6 E2E verification pending)
 - **Last Updated:** 2027-01-01
 
 ---
@@ -57,7 +57,21 @@ Every air-quality report record must support the following fields:
   - `tests/unit/test_txt_report_generator.py` — `5` unit test functions covering empty datasets, NULL/`N/A` stats, provenance derivation, alert filtering without double-counting, `MAX_REPORT_ROWS`, and DB error handling.
   - `backend/app/api/routes.py` — `GET /api/v1/reports/telemetry.csv` (`StreamingResponse`, `text/csv; charset=utf-8`) and `GET /api/v1/reports/summary.txt` (`text/plain; charset=utf-8`), with centralized `422` / `413` / safe `500` mapping and `Content-Disposition`, `X-Content-Type-Options: nosniff`, `X-Report-Time-Field: received_at`, `X-Report-Record-Count` headers.
   - `tests/integration/test_report_api.py` — `3` integration test functions covering empty/populated CSV & TXT downloads, headers, formula protection over HTTP, filename sanitization, `422` / `413` / safe `500`, and existing API compatibility.
-- **Not Yet Implemented:** Streamlit dashboard report download controls (Phase 9 – Task 5) and optional PDF export.
+  - `dashboard/services/api_client.py` — `ReportDownload`, `extract_safe_filename()`, `download_telemetry_csv()`, and `download_summary_txt()` (strict HTTP REST; zero backend imports).
+  - `dashboard/components/report_panel.py` — `render_report_panel()` with device filter (`All devices` + observed IDs), optional inclusive UTC date range (`received_at`), on-demand CSV/TXT generation & `st.download_button` controls, stale-cache guard on filter changes, record-count metadata, empty-data notes, and `413`/`422`/`500`/connection/timeout error messages.
+  - `tests/integration/test_dashboard_report_panel.py` — `4` unit & `AppTest` integration tests + AST backend-import isolation check.
+- **Not Yet Implemented:** Optional PDF export and cloud deployment. Manual browser verification has not been performed in this sandbox.
+
+### Manual Browser Verification Steps (For Project Owner)
+
+1. Start FastAPI backend: `.\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000`
+2. Start Streamlit dashboard: `.\.venv\Scripts\python.exe -m streamlit run dashboard/app.py`
+3. Scroll to **Reports & Exports** below Historical Telemetry Charts.
+4. Choose **All devices** or an observed device ID, optionally enable **Filter by UTC date range**.
+5. Click **Generate CSV Report** → **Download Telemetry CSV** (`text/csv`).
+6. Click **Generate TXT Report** → **Download Summary Report** (`text/plain`).
+7. Inspect both downloaded files for exact headers, timestamps, statistics, and alert totals.
+8. Stop the backend or test empty filters to confirm clear error/empty-data feedback.
 
 ---
 

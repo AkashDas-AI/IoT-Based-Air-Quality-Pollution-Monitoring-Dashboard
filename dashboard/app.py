@@ -21,6 +21,7 @@ from dashboard.components.alert_panel import render_alert_panel
 from dashboard.components.charts import render_historical_charts
 from dashboard.components.metric_cards import render_metric_cards
 from dashboard.components.pollution_panel import render_pollution_panel
+from dashboard.components.report_panel import render_report_panel
 from dashboard.components.status_panel import (
     evaluate_backend_status,
     evaluate_telemetry_freshness,
@@ -112,6 +113,12 @@ def _render_overview_body(
         recent_error=data["recent_error"],
         limit=recent_limit,
     )
+    st.divider()
+    render_report_panel(
+        client=client,
+        recent_payload=data["recent"],
+        latest_payload=data["latest"],
+    )
 
 
 def main() -> None:
@@ -123,7 +130,7 @@ def main() -> None:
     st.title("IoT Air Quality & Pollution Monitoring Dashboard")
     st.caption(
         "Simulation-first local monitoring dashboard · Author: Akash Das · "
-        "In-memory backend storage (SQLite persistence planned for Phase 8)"
+        "SQLite-backed FastAPI persistence"
     )
 
     try:
@@ -146,7 +153,7 @@ def main() -> None:
             max_value=100,
             value=50,
             step=10,
-            help="Bounded in-memory records requested from GET /api/v1/readings/recent (max 100).",
+            help="Bounded recent records requested from GET /api/v1/readings/recent (max 100).",
         )
         if st.button("Refresh Now", width="stretch"):
             st.rerun()
@@ -168,7 +175,7 @@ def main() -> None:
 
     st.divider()
     st.caption(
-        "Phase 7 Task 5 dashboard · In-memory backend storage only (SQLite persistence planned for Phase 8) · "
+        "Phase 9 dashboard · SQLite-backed FastAPI persistence & CSV/TXT reports · "
         "External notifications and physical ESP32 hardware are not implemented."
     )
 
