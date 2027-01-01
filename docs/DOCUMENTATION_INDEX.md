@@ -4,7 +4,7 @@
 - **Author:** Akash Das
 - **Documentation Directory:** `docs/`
 - **Main Entry Point:** [README.md](README.md)
-- **Current Status:** Phase 6 – READY FOR OWNER REVIEW (All Tasks 1–5 Audited; 167/167 Passing; Phase 7 Not Started)
+- **Current Status:** Phase 7 – Task 1 READY FOR REVIEW (Dashboard Architecture & UI Specification Defined; No UI Code Implemented)
 - **Last Updated:** 2027-01-01
 
 ---
@@ -52,7 +52,8 @@ This directory is the single source of truth for all technical documentation of 
 | [API_REFERENCE.md](API_REFERENCE.md) | REST API endpoints (`v1` health/ingestion implemented), payload contracts, and error handling | Task 4 Implemented |
 | [BACKEND_API_SENSOR_INTEGRATION.md](BACKEND_API_SENSOR_INTEGRATION.md) | Implemented FastAPI ingestion/health, HTTPX transport, scheduler runner, config, and integration tests (no DB yet) | IMPLEMENTED – TESTED |
 | [BACKEND_MODULES.md](BACKEND_MODULES.md) | Backend service modules, internal workflows, and inter-module dependencies | Planned |
-| [FRONTEND_DASHBOARD.md](FRONTEND_DASHBOARD.md) | Local Streamlit + Plotly dashboard fields, graphs, alert widget, cloud clarification, and screenshot evidence | Planned |
+| [FRONTEND_DASHBOARD.md](FRONTEND_DASHBOARD.md) | Local Streamlit + Plotly dashboard fields, graphs, alert widget, cloud clarification, and screenshot evidence | Baseline / Spec Linked |
+| [DASHBOARD_ARCHITECTURE_AND_UI_SPECIFICATION.md](DASHBOARD_ARCHITECTURE_AND_UI_SPECIFICATION.md) | Phase 7 architecture (`dashboard/`), UI layout, API mapping, latest-reading gap, freshness, config, and task breakdown | READY FOR REVIEW |
 | [REPORT_GENERATION.md](REPORT_GENERATION.md) | Planned CSV and TXT report generation (PDF optional), required fields, missing-data handling, and evidence | Planned |
 | [CONFIGURATION_AND_DEPENDENCIES.md](CONFIGURATION_AND_DEPENDENCIES.md) | Dependencies inventory, runtime configuration, environment variables, and version tracking | Baseline Ready |
 | [GIT_WORKFLOW.md](GIT_WORKFLOW.md) | Local Git workflow, commit message convention, hygiene rules, and Phase 10 publishing procedure | Active |
@@ -79,8 +80,8 @@ This directory is the single source of truth for all technical documentation of 
 | Phase 3 | Circuit Design and Simulation | Closed / Approved (`PHASE_THREE_AUDIT_REPORT.md`) | `ESP32_BOARD_SELECTION_AND_REQUIREMENTS.md`, `ESP32_GPIO_AND_SENSOR_PIN_MAPPING.md`, `SENSOR_POWER_SUPPLY_AND_ELECTRICAL_CONNECTIONS.md`, `COMPLETE_CIRCUIT_ARCHITECTURE.md`, `CIRCUIT_SIMULATION_AND_VERIFICATION_STRATEGY.md`, `PHASE_THREE_AUDIT_REPORT.md`, `HARDWARE_AND_CIRCUIT_DESIGN.md`, `README.md`, `DOCUMENTATION_INDEX.md`, `EXECUTION_LOG.md` |
 | Phase 4 | Sensor Data Reading | Closed / Approved (`PHASE_FOUR_AUDIT_REPORT.md`) | `VIRTUAL_SENSOR_ACQUISITION_IMPLEMENTATION.md`, `SENSOR_READING_VALIDATION.md`, `SENSOR_SAMPLING_AND_SCHEDULING.md`, `BACKEND_API_SENSOR_INTEGRATION.md`, `PHASE_FOUR_TEST_EXECUTION_REPORT.md`, `PHASE_FOUR_AUDIT_REPORT.md`, `API_REFERENCE.md`, `BACKEND_MODULES.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `README.md`, `DOCUMENTATION_INDEX.md`, `EXECUTION_LOG.md` |
 | Phase 5 | AQI and Pollution Threshold Logic | READY FOR OWNER REVIEW (`PHASE_FIVE_AUDIT_REPORT.md`) | `POLLUTION_THRESHOLDS_AND_AQI_METHODOLOGY.md`, `POLLUTION_CLASSIFICATION_ENGINE.md`, `OFFICIAL_AQI_DATA_READINESS.md`, `POLLUTION_CLASSIFICATION_API_INTEGRATION.md`, `PHASE_FIVE_TEST_EXECUTION_REPORT.md`, `PHASE_FIVE_AUDIT_REPORT.md`, `API_REFERENCE.md`, `BACKEND_MODULES.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `README.md`, `DOCUMENTATION_INDEX.md`, `EXECUTION_LOG.md` |
-| Phase 6 | Alert Generation | READY FOR OWNER REVIEW (`PHASE_SIX_AUDIT_REPORT.md`) | `ALERT_RULES_AND_LIFECYCLE.md`, `POLLUTION_ALERT_ENGINE.md`, `ALERT_API_INTEGRATION.md`, `PHASE_SIX_TEST_EXECUTION_REPORT.md`, `PHASE_SIX_AUDIT_REPORT.md`, `API_REFERENCE.md`, `BACKEND_MODULES.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `README.md`, `DOCUMENTATION_INDEX.md`, `EXECUTION_LOG.md` |
-| Phase 7 | Dashboard Integration | Not Started | Pending |
+| Phase 6 | Alert Generation | Closed / Approved (`PHASE_SIX_AUDIT_REPORT.md`) | `ALERT_RULES_AND_LIFECYCLE.md`, `POLLUTION_ALERT_ENGINE.md`, `ALERT_API_INTEGRATION.md`, `PHASE_SIX_TEST_EXECUTION_REPORT.md`, `PHASE_SIX_AUDIT_REPORT.md`, `API_REFERENCE.md`, `BACKEND_MODULES.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `README.md`, `DOCUMENTATION_INDEX.md`, `EXECUTION_LOG.md` |
+| Phase 7 | Dashboard Integration | Task 1 Design READY FOR REVIEW | `DASHBOARD_ARCHITECTURE_AND_UI_SPECIFICATION.md`, `FRONTEND_DASHBOARD.md`, `README.md`, `DOCUMENTATION_INDEX.md`, `EXECUTION_LOG.md` |
 | Phase 8 | Data Logging | Not Started | Pending |
 | Phase 9 | Visualization and Report Generation | Not Started | Pending |
 | Phase 10 | GitHub Upload | Not Started | Pending |

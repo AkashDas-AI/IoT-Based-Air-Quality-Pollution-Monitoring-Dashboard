@@ -2,8 +2,8 @@
 
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
-- **Status:** Planned (No UI Implemented or Tested Yet)
-- **Last Updated:** 2026-12-31
+- **Status:** Architecture Specified in Phase 7 – Task 1 (See [DASHBOARD_ARCHITECTURE_AND_UI_SPECIFICATION.md](DASHBOARD_ARCHITECTURE_AND_UI_SPECIFICATION.md); No UI Code Implemented Yet)
+- **Last Updated:** 2027-01-01
 
 ---
 
@@ -25,7 +25,7 @@ This document describes the architecture of the **Streamlit + Plotly** monitorin
 
 - **HTTP REST Client:** Fetches dashboard state, device registry, historical time-series data, alert history, calibration records, and report exports from the FastAPI backend.
 - **Live Updates:** Uses periodic auto-refresh over HTTP REST within Streamlit. *(Optional future enhancement: WebSocket push streaming is not part of the initial baseline.)*
-- **Source Clarity:** Clearly labels `hardware` (ESP32) vs. `simulated` (virtual) readings across KPIs, charts, tables, and exported reports.
+- **Source Clarity:** Clearly labels `esp32` (physical hardware) vs. `simulated` (virtual) readings across KPIs, charts, tables, and exported reports.
 - **Resilience:** Displays connection health indicators, loading states, stale-data warnings, and graceful error banners on API loss.
 
 ---
@@ -41,7 +41,7 @@ This document describes the architecture of the **Streamlit + Plotly** monitorin
 | 5 | Relative humidity | %RH | Relative humidity (DHT22 or simulated) |
 | 6 | Pollution category / status | Label (e.g., Normal, Warning, High, Hazardous) | Clearly distinguish educational threshold bands from official AQI categories |
 | 7 | Alert status | Active / None + Severity | Indicates current triggered rule and severity |
-| 8 | Device or data-source status | Online/Offline + `hardware` / `simulated` | Separates physical ESP32 nodes from virtual simulation |
+| 8 | Device or data-source status | Online/Offline + `esp32` / `simulated` | Separates physical ESP32 nodes from virtual simulation |
 | 9 | Latest measurement timestamp | ISO 8601 / readable local time | Identifies freshness of the displayed reading |
 
 ---

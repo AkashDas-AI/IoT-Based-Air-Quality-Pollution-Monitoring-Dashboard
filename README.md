@@ -1,7 +1,7 @@
 # IoT-Based Air Quality & Pollution Monitoring Dashboard
 
 **Author:** Akash Das  
-**Status:** Under Development — Phase 6 (Alert Generation — READY FOR OWNER REVIEW; Phase 7 Not Started)  
+**Status:** Under Development — Phase 7 (Dashboard Integration — Task 1 Architecture READY FOR REVIEW; no UI code implemented)  
 **Repository Mode:** Local Git Repository (`main` branch; not yet published to GitHub)
 
 ---
