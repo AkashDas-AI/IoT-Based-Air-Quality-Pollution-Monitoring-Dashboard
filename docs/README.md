@@ -3,7 +3,7 @@
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
 - **Entry Point:** `docs/README.md`
-- **Current Status:** Phase 3 READY FOR OWNER REVIEW (All Tasks 1–6 Audited; Phase 4 Not Started)
+- **Current Status:** Phase 4 – Task 1 IMPLEMENTED – TESTED (Virtual Sensor Acquisition; Task 2 Not Started)
 - **Last Updated:** 2027-01-01
 
 ---
@@ -72,6 +72,7 @@ All technical documentation lives exclusively inside `docs/`.
 - [SENSOR_DATA_CONTRACT_AND_COMPATIBILITY.md](SENSOR_DATA_CONTRACT_AND_COMPATIBILITY.md) — Phase 2 unified JSON telemetry contract, field specifications, missing/invalid reading policy, and simulation-to-ESP32 compatibility matrix.
 - [SENSOR_DATA_AND_CALIBRATION.md](SENSOR_DATA_AND_CALIBRATION.md) — Environmental measurement acquisition, signal processing pipeline, calibration procedures, and baseline records register.
 - [VIRTUAL_SENSOR_SIMULATION.md](VIRTUAL_SENSOR_SIMULATION.md) — Software-based virtual sensor simulation, scenario/fault profiles, and configuration controls.
+- [VIRTUAL_SENSOR_ACQUISITION_IMPLEMENTATION.md](VIRTUAL_SENSOR_ACQUISITION_IMPLEMENTATION.md) — Phase 4 implemented Python virtual sensor acquisition package, CLI usage, example JSON record, and pytest results.
 
 ### AQI and Alert Engine
 - [AQI_AND_ALERT_ENGINE.md](AQI_AND_ALERT_ENGINE.md) — AQI sub-index interpolation formula, severity bands, alert lifecycle, deduplication/cooldown logic, and planned notification channels.
@@ -138,8 +139,8 @@ All technical documentation lives exclusively inside `docs/`.
 
 ## Project Status
 
-- **Current Phase:** Phase 3 – Circuit Design and Simulation (**READY FOR OWNER REVIEW**; Phase 4 Not Started)
-- **Application Code:** Not created (organizational directories with `.gitkeep` only)
+- **Current Phase:** Phase 4 – Sensor Data Reading (**Task 1 IMPLEMENTED – TESTED**; Task 2 Not Started)
+- **Application Code:** Standalone virtual sensor acquisition module implemented in `simulator/` (unit-tested); backend/DB/UI not started yet
 - **Dependencies Installed:** Baseline Python packages installed in `.venv` from `requirements.txt` (verified)
 - **Hardware / Firmware (Deferred Future Version):** Arduino IDE, ESP32 board core, physical sensors, firmware, and Serial Monitor testing are **deferred** and not installed/verified.
 - **Backend / Database / Frontend:** Planned only (local Streamlit + Plotly, FastAPI, SQLite; cloud hosting optional later — not implemented or tested)

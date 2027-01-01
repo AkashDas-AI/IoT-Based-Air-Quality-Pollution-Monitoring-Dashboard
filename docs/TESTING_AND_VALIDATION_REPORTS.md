@@ -2,8 +2,8 @@
 
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
-- **Status:** Active (No Application Tests Executed Yet)
-- **Last Updated:** 2026-12-31
+- **Status:** Active (Phase 4 – Task 1 Unit Tests Executed)
+- **Last Updated:** 2027-01-01
 
 ---
 
@@ -41,6 +41,7 @@
 | 2026-12-31 | Phase 1 | Baseline package import verification | PASS | Imported `fastapi 0.170.8`, `uvicorn 0.58.0`, `streamlit 1.69.0`, `plotly 6.9.0`, `pandas 2.3.3`, `pydantic 2.14.4`, `python-dotenv 1.2.5`, `pytest 9.2.0`, `httpx 0.29.0` |
 | 2026-12-31 | Phase 1 | Git & VS Code verification | PASS | `git 2.56.1.windows.2` on `main` (local only); VS Code `1.151.1` with Python/Pylance/Debugpy/PlatformIO extensions |
 | 2026-12-31 | Phase 1 | Arduino IDE & ESP32 board package check *(Deferred)* | DEFERRED (NOT INSTALLED) | Confirmed outside sandbox: Arduino IDE exe missing and `packages\esp32\hardware` missing. Under the simulation-first Phase 1 policy, hardware/firmware tools are deferred and do not block Phase 1. |
+| 2027-01-01 | Phase 4 – Task 1 | Virtual sensor acquisition unit tests (`pytest`) | PASS | `7 passed in 0.11s` — verified 10-field flat contract, UTC timestamps, bounds, PM ordering, 5 scenarios, deterministic seeding, `None`/`null` missing values, invalid inputs, and CLI output |
 | 2026-12-31 | Phase 1 | Directory structure & `.gitkeep` check | PASS | 18 organizational leaf directories created with `.gitkeep`; zero application source code created |
 
 ---

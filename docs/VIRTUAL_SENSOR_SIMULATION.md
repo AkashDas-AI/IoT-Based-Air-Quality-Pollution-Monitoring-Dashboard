@@ -2,14 +2,16 @@
 
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
-- **Status:** Planned (Not Implemented or Tested Yet)
-- **Last Updated:** 2026-12-31
+- **Status:** Phase 4 – Task 1 Implemented & Tested (Standalone Acquisition Only; Backend/UI Pending)
+- **Last Updated:** 2027-01-01
 
 ---
 
 ## Purpose
 
 The Python virtual sensor simulator enables full end-to-end development, testing, dashboard validation, threshold verification, and report testing **without requiring physical ESP32 hardware**. It sends telemetry over **HTTP REST** to the **FastAPI** backend using the exact same data contract as physical ESP32 nodes.
+
+> **Implementation Status (Phase 4 – Task 1):** Standalone virtual sensor acquisition is now **implemented and unit-tested** (`simulator/`, CLI JSON Lines output). See [VIRTUAL_SENSOR_ACQUISITION_IMPLEMENTATION.md](VIRTUAL_SENSOR_ACQUISITION_IMPLEMENTATION.md). HTTP transmission to FastAPI, SQLite persistence, alerts, and dashboard integration remain pending subsequent tasks/phases.
 
 ---
 
