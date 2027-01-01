@@ -71,7 +71,8 @@ Verified on `main`:
   - `0` private key headers, tokens, API keys, bearer headers, or hardcoded passwords/secrets.
   - `0` sensitive paths in history (`.env`, `*.db`, `*.sqlite`, `*.log`, `*.pem`, `*.key`, `interview-preparation`, `__pycache__`, `.venv/`).
   - `0` local Windows user or project paths in tracked files (sanitized `ENV-001` in `02dc241`).
-  - `0` emails inside tracked files.
+  - `0` email addresses inside **tracked repository file contents**.
+  - **Git commit metadata:** Standard author/committer email metadata is present in existing commit objects and is publicly visible on GitHub (normal for Git repositories; actual address omitted here and history intentionally not rewritten).
 - **Excluded local-only items confirmed absent on GitHub:** `docs/interview-preparation/` (6 private study guides), `data/runtime/air_quality.db`, `.venv/`, `.pytest_cache/`, `__pycache__/`.
 - **Scan limitation:** `gitleaks`, `trufflehog`, and `detect-secrets` are not installed locally; scanning relied on custom regex rules rather than entropy-based commercial/OSS scanners.
 
@@ -83,15 +84,13 @@ Verified on `main`:
 - **Run history during audit:**
   1. Run `53159147981` (`fead2a2`): **Failed** — bare `pytest tests -q` did not add repository root to `sys.path` (`ModuleNotFoundError: No module named 'backend'`). Fixed in `e802c54` (`python -m pytest tests -q`).
   2. Run `53159381563` (`e802c54`): **Failed** (`242 passed, 1 failed`) — `tests/unit/test_database_infrastructure.py:29` hardcoded Windows path `Path("C:/temp/test_air.db")`, which is relative on Linux. Fixed in `2d67fa5` using `(tmp_path / "test_air.db").resolve()`.
-  3. **Final passing run:**
-     - **Run ID:** `53159610819`
-     - **Run URL:** https://github.com/AkashDas-AI/IoT-Based-Air-Quality-Pollution-Monitoring-Dashboard/actions/runs/53159610819
-     - **Trigger event:** `push`
-     - **Branch:** `main`
-     - **Commit SHA:** `2d67fa5180916d6fd0f5ed27f84466bd97d7bd34`
-     - **Duration:** `32s`
+  3. **Run `53159610819` (`2d67fa5`):** **`success`** (`32s`, `243 passed, 15 warnings in 4.28s`) — verified cross-platform test fix.
+  4. **Run `53159846311` (`c35075182516f90c0352b57a82410ac2d2b56b82`):**
+     - **Run URL:** https://github.com/AkashDas-AI/IoT-Based-Air-Quality-Pollution-Monitoring-Dashboard/actions/runs/53159846311
+     - **Trigger event / Branch:** `push` / `main`
      - **Conclusion:** **`success`**
-     - **Test summary from log:** **`243 passed, 15 warnings in 4.28s`**
+     - **Test summary from log:** **`243 passed, 15 warnings in 6.06s`**
+     - *(Note: Pushing this final documentation reconciliation commit triggers a subsequent `push` CI run on `main`, which is reported directly in the Task 7 final verification briefing.)*
 
 *(Non-blocking annotation noted from GitHub runners: Node.js 20 deprecation notice for `actions/checkout@v4` and `actions/setup-python@v5`.)*
 
@@ -144,7 +143,7 @@ Added directly to [docs/GIT_WORKFLOW.md](../../GIT_WORKFLOW.md) covering: openin
 - **Simulation-first:** Physical `ESP32-DevKitC V4` assembly, firmware, Arduino IDE/core, Wokwi simulation, and buzzer/LED hardware remain deferred.
 - **GitHub Actions deprecation notice:** `actions/checkout@v4` and `actions/setup-python@v5` emit a non-blocking Node.js 20 deprecation annotation on GitHub runners (can be bumped in a future maintenance commit).
 - **Local secret scanner:** Gitleaks/TruffleHog not installed locally; regex scanning used.
-- **GitHub commit author email:** Standard personal email in commit metadata is publicly visible on GitHub.
+- **Git commit author metadata:** Standard author/committer email is present in public Git commit metadata (expected for personal GitHub repositories; not present inside tracked repository files).
 
 ---
 
