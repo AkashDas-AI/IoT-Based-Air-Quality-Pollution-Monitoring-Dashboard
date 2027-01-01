@@ -1,7 +1,7 @@
 # IoT-Based Air Quality & Pollution Monitoring Dashboard
 
 **Author:** Akash Das  
-**Status:** Under Development — Phase 9 (Visualization & Report Generation — Task 1 Architecture **READY FOR REVIEW**; Phase 8 Closed, `223 passed`)  
+**Status:** Under Development — Phase 9 (Visualization & Report Generation — Tasks 1–7 Complete; **READY FOR OWNER APPROVAL**, `243 passed`)  
 **Repository Mode:** Local Git Repository (`main` branch; not yet published to GitHub)
 
 ---
@@ -10,7 +10,7 @@
 
 The **IoT-Based Air Quality & Pollution Monitoring Dashboard** is a modular Internet of Things (IoT) platform designed to collect environmental measurements through either physical ESP32-connected sensors or a Python virtual sensor simulator, process and validate readings through a FastAPI backend, evaluate configured pollution thresholds and alerts, store historical telemetry in SQLite, and present live insights, trends, and downloadable reports through a local Streamlit + Plotly dashboard.
 
-> **Current Status:** Phases 1–7 are complete, and **Phase 8 (Data Logging — SQLite connection/migrations, persistent telemetry & alert lifecycle, atomic rollback/resync, restart recovery, `GET /api/v1/readings/history`, dashboard SQLite label alignment, and E2E verification) is implemented, tested (`223 passed, 15 warnings`), and READY FOR OWNER APPROVAL** — see [docs/PHASE_EIGHT_AUDIT_REPORT.md](docs/PHASE_EIGHT_AUDIT_REPORT.md). Official numeric CPCB AQI calculation, CSV/TXT report generation (Phase 9), external notifications, and physical ESP32 firmware have **not** been implemented yet.
+> **Current Status:** Phases 1–8 are complete/closed, and **Phase 9 (Visualization & Report Generation — SQLite-backed CSV/TXT report services, `/api/v1/reports/{telemetry.csv,summary.txt}` download endpoints, Streamlit `Reports & Exports` panel, and E2E verification) is implemented, tested (`243 passed, 15 warnings`), and READY FOR OWNER APPROVAL** — see [docs/PHASE_NINE_AUDIT_REPORT.md](docs/PHASE_NINE_AUDIT_REPORT.md). Official numeric CPCB AQI calculation, optional PDF export, external notifications, physical ESP32 firmware, cloud deployment, and GitHub publishing (Phase 10) have **not** been implemented yet.
 
 ---
 
