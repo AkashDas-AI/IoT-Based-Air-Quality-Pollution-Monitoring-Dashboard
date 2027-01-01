@@ -4,7 +4,7 @@
 - **Author:** Akash Das
 - **Documentation Directory:** `docs/`
 - **Main Entry Point:** [README.md](README.md)
-- **Current Status:** Phase 3 – Task 1 READY FOR REVIEW (ESP32 Board Baseline Selected; Task 2 Not Started)
+- **Current Status:** Phase 3 – Task 2 READY FOR REVIEW (GPIO & Interface Mapping Defined; Task 3 Not Started)
 - **Last Updated:** 2027-01-01
 
 ---
@@ -27,6 +27,7 @@ This directory is the single source of truth for all technical documentation of 
 | [SOFTWARE_COMPONENT_SELECTION.md](SOFTWARE_COMPONENT_SELECTION.md) | Finalized simulation and software component responsibilities, integration flow, scenarios, and config requirements | READY FOR REVIEW |
 | [HARDWARE_AND_CIRCUIT_DESIGN.md](HARDWARE_AND_CIRCUIT_DESIGN.md) | ESP32 and sensor specs, circuit design, GPIO pin assignments, power, and hardware limitations | Planned |
 | [ESP32_BOARD_SELECTION_AND_REQUIREMENTS.md](ESP32_BOARD_SELECTION_AND_REQUIREMENTS.md) | Selected `ESP32-DevKitC V4` (`ESP32-WROOM-32E-N4`) baseline, candidate comparison, sensor interface and power requirements | READY FOR REVIEW |
+| [ESP32_GPIO_AND_SENSOR_PIN_MAPPING.md](ESP32_GPIO_AND_SENSOR_PIN_MAPPING.md) | Proposed GPIO, `UART2`, `ADC1`, and digital pin allocation with reserved/avoided pins and alternatives | READY FOR REVIEW |
 | [SENSOR_AND_COMPONENT_SELECTION_CRITERIA.md](SENSOR_AND_COMPONENT_SELECTION_CRITERIA.md) | Phase 2 sensor, controller, communication, and software selection criteria with evaluation checklist | READY FOR REVIEW |
 | [SELECTED_SENSORS_AND_SPECIFICATIONS.md](SELECTED_SENSORS_AND_SPECIFICATIONS.md) | Finalized sensor evaluations (PMS5003, MQ-135, MQ-2, DHT22), specs, comparison, simulation equivalents, and references | READY FOR REVIEW |
 | [SENSOR_DATA_CONTRACT_AND_COMPATIBILITY.md](SENSOR_DATA_CONTRACT_AND_COMPATIBILITY.md) | Unified JSON telemetry contract, field specs, missing/invalid policy, and simulation-to-ESP32 compatibility matrix | READY FOR REVIEW |
@@ -54,7 +55,7 @@ This directory is the single source of truth for all technical documentation of 
 | --- | --- | --- | --- |
 | Phase 1 | Environment Setup | READY FOR REVIEW (Simulation-First) | `CONFIGURATION_AND_DEPENDENCIES.md`, `EXECUTION_LOG.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `DEBUGGING_AND_KNOWN_ISSUES.md`, `PROJECT_CONTEXT.md`, `PROJECT_OVERVIEW.md`, `README.md`, `GIT_WORKFLOW.md` |
 | Phase 2 | Sensor and Component Selection | READY FOR OWNER REVIEW (Tasks 1–6 Audited) | `SENSOR_AND_COMPONENT_SELECTION_CRITERIA.md`, `SELECTED_SENSORS_AND_SPECIFICATIONS.md`, `CONTROLLER_AND_COMMUNICATION_ARCHITECTURE.md`, `SOFTWARE_COMPONENT_SELECTION.md`, `SENSOR_DATA_CONTRACT_AND_COMPATIBILITY.md`, `PHASE_TWO_AUDIT_REPORT.md`, `README.md`, `DOCUMENTATION_INDEX.md`, `EXECUTION_LOG.md` |
-| Phase 3 | Circuit Design and Simulation | Task 1 READY FOR REVIEW (Task 2 Not Started) | `ESP32_BOARD_SELECTION_AND_REQUIREMENTS.md`, `README.md`, `DOCUMENTATION_INDEX.md`, `EXECUTION_LOG.md` |
+| Phase 3 | Circuit Design and Simulation | Task 2 READY FOR REVIEW (Task 3 Not Started) | `ESP32_BOARD_SELECTION_AND_REQUIREMENTS.md`, `ESP32_GPIO_AND_SENSOR_PIN_MAPPING.md`, `README.md`, `DOCUMENTATION_INDEX.md`, `EXECUTION_LOG.md` |
 | Phase 4 | Sensor Data Reading | Not Started | Pending |
 | Phase 5 | AQI and Pollution Threshold Logic | Not Started | Pending |
 | Phase 6 | Alert Generation | Not Started | Pending |
