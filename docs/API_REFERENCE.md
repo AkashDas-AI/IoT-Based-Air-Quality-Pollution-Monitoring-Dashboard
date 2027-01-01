@@ -45,6 +45,22 @@ This document defines the planned **FastAPI HTTP REST** API surface connecting p
 
 ---
 
+## Historical Timestamp Semantics (`GET /api/v1/readings/history`)
+
+The telemetry schema stores two distinct UTC timestamps:
+
+- **`timestamp` (`sensor_timestamp`):** Sensor measurement time sent by the simulator or future ESP32, preserved verbatim (`Z` or `+00:00`, optional fractional seconds).
+- **`received_at`:** Server ingestion time, always normalized to whole-second UTC (`YYYY-MM-DDTHH:MM:SSZ`).
+
+`GET /api/v1/readings/history` intentionally filters and orders by **`received_at`** (explicitly surfaced as `"time_field": "received_at"` in the response):
+
+- Matches existing SQLite indexes (`idx_telemetry_received_id`, `idx_telemetry_device_received_id`).
+- Guarantees reliable lexicographical range filtering and sorting (mixed `+00:00`, `.sss`, and `Z` strings in `sensor_timestamp` can misorder under raw SQLite text comparisons).
+- Query parameters `start_time` / `end_time` accept UTC `Z` or `+00:00` and are normalized to whole-second UTC before inclusive comparison against `received_at`.
+- **Known limitation:** `dashboard/components/charts.py` plots `data["timestamp"]` (falling back to `received_at`) and currently displays the legacy subtitle `"Retained In-Memory Window"` even though the backend uses SQLite. Measurement-time filtering requires a normalized indexed `sensor_timestamp` column (deferred).
+
+---
+
 ## Planned Telemetry Payload Format (Aligned Logical Contract)
 
 > Illustrative proposed contract only — not implemented yet. See [SENSOR_DATA_CONTRACT_AND_COMPATIBILITY.md](SENSOR_DATA_CONTRACT_AND_COMPATIBILITY.md).

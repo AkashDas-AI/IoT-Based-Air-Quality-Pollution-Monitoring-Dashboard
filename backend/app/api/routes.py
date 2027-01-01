@@ -144,7 +144,7 @@ def health_check(request: Request) -> HealthResponse:
     },
 )
 async def ingest_reading(request: Request) -> JSONResponse:
-    """Validate and acknowledge a flat telemetry JSON record (no DB write yet)."""
+    """Validate and atomically persist a flat telemetry JSON record (with alert evaluation) in SQLite."""
     raw_body = await request.body()
     if not raw_body:
         err = ValidationErrorResponse(

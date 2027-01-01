@@ -156,3 +156,79 @@ def test_history_api_pagination_validation_and_db_error(tmp_path: Path) -> None:
             r_err = client.get("/api/v1/readings/history")
         assert r_err.status_code == 500
         assert "secret sql error" not in r_err.text
+
+
+def test_ingestion_validation_rejects_bad_payloads_without_persisting(tmp_path: Path) -> None:
+    """Verify API ingestion rejects invalid/non-finite telemetry before SQLite write."""
+    app = create_app(database_path=tmp_path / "val_audit.db")
+    with TestClient(app) as client:
+        # 1. Non-finite JSON constants rejected with 400 before validation
+        for bad_const in ("NaN", "Infinity", "-Infinity"):
+            raw = (
+                '{"device_id":"sim-v","source_type":"simulated",'
+                '"timestamp":"2027-01-01T08:00:00Z","pm2_5":' + bad_const + "}"
+            )
+            resp = client.post(
+                "/api/v1/readings",
+                content=raw,
+                headers={"Content-Type": "application/json"},
+            )
+            assert resp.status_code == 400, bad_const
+
+        base = {
+            "device_id": "sim-v",
+            "source_type": "simulated",
+            "timestamp": "2027-01-01T08:00:00Z",
+            "pm1_0": 10.0,
+            "pm2_5": 15.0,
+            "pm10": 25.0,
+            "mq135_signal": 120.0,
+            "mq2_signal": 80.0,
+            "temperature": 24.0,
+            "humidity": 50.0,
+        }
+        invalid_cases = [
+            {"pm2_5": "bad-number"},
+            {"temperature": True},
+            {"pm1_0": -0.1},
+            {"pm2_5": -1.0},
+            {"pm10": -5.0},
+            {"mq135_signal": -1.0},
+            {"mq2_signal": -0.5},
+            {"temperature": -40.1},
+            {"temperature": 80.1},
+            {"humidity": -0.1},
+            {"humidity": 100.0},
+            {"timestamp": "2027-01-01T08:00:00"},
+            {"timestamp": "2027-01-01T13:30:00+05:30"},
+            {"timestamp": "not-a-timestamp"},
+            {"source_type": "mqtt"},
+        ]
+        for patch_fields in invalid_cases:
+            payload = {**base, **patch_fields}
+            resp = client.post("/api/v1/readings", json=payload)
+            assert resp.status_code == 422, patch_fields
+
+        # Zero rows persisted after all rejected payloads
+        assert app.state.telemetry_repository.count() == 0
+
+        # Valid payload with omitted/NULL optional measurements persists cleanly
+        nullable_payload = {
+            "device_id": "sim-v",
+            "source_type": "simulated",
+            "timestamp": "2027-01-01T08:00:00Z",
+            "pm2_5": None,
+            "temperature": None,
+        }
+        ok = client.post("/api/v1/readings", json=nullable_payload)
+        assert ok.status_code == 202
+        hist = client.get("/api/v1/readings/history").json()
+        assert hist["total"] == 1
+        row = hist["items"][0]["data"]
+        assert row["pm1_0"] is None
+        assert row["pm2_5"] is None
+        assert row["pm10"] is None
+        assert row["mq135_signal"] is None
+        assert row["mq2_signal"] is None
+        assert row["temperature"] is None
+        assert row["humidity"] is None

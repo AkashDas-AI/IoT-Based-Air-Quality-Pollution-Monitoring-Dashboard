@@ -1,10 +1,8 @@
-"""SQLite repository for persistent telemetry readings (Phase 8 - Task 3).
+"""SQLite repository for persistent telemetry readings (Phase 8 - Task 3/5).
 
 Uses parameterized SQL exclusively via ``DatabaseManager``. Preserves SQL NULL
 for missing sensor measurements and never enforces uniqueness on
 ``(device_id, sensor_timestamp)``.
-
-Note: Alert persistence is NOT implemented yet (deferred to Phase 8 - Task 4).
 
 Project Author: Akash Das
 """
