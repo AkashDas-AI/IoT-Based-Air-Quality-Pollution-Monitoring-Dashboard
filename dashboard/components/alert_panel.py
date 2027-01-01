@@ -168,7 +168,7 @@ def render_alert_panel(
         else:
             table_data = [
                 {
-                    "Alert ID": r["alert_id"],
+                    "ID": f"{r['alert_id'][:8]}…" if len(r["alert_id"]) > 10 else r["alert_id"],
                     "Device": r["device_id"],
                     "Severity": r["severity"],
                     "Category": r["pollution_category"],
@@ -176,6 +176,7 @@ def render_alert_panel(
                     "Triggered": r["triggered_at"],
                     "Resolved": r["resolved_at"],
                     "Status": r["status"],
+                    "Full Alert ID": r["alert_id"],
                     "Notification": r["notification_status"],
                 }
                 for r in hist_rows

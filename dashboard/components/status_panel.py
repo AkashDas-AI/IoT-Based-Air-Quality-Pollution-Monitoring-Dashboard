@@ -197,32 +197,40 @@ def render_status_panel(
     col_api, col_tel, col_dev = st.columns(3)
 
     with col_api:
-        st.markdown("**Backend Connection**")
-        if backend_status.state == "online":
-            st.success(f"{backend_status.label} (v{backend_status.version})")
-        elif backend_status.state == "degraded":
-            st.warning(backend_status.label)
-        else:
-            st.error(backend_status.label)
-        st.caption(backend_status.detail)
+        with st.container(border=True):
+            st.markdown("**Backend Connection**")
+            if backend_status.state == "online":
+                st.success(f"{backend_status.label} (v{backend_status.version})")
+            elif backend_status.state == "degraded":
+                st.warning(backend_status.label)
+            else:
+                st.error(backend_status.label)
+            db_note = (
+                f" · DB: `{backend_status.database_status}`"
+                if backend_status.database_status != NOT_AVAILABLE
+                else ""
+            )
+            st.caption(f"{backend_status.detail}{db_note}")
 
     with col_tel:
-        st.markdown("**Telemetry Freshness**")
-        if telemetry_status.state == "fresh":
-            st.success(telemetry_status.label)
-        elif telemetry_status.state == "stale":
-            st.warning(telemetry_status.label)
-        elif telemetry_status.state == "no_data":
-            st.info(telemetry_status.label)
-        else:
-            st.error(telemetry_status.label)
-        st.caption(telemetry_status.detail)
+        with st.container(border=True):
+            st.markdown("**Telemetry Freshness**")
+            if telemetry_status.state == "fresh":
+                st.success(telemetry_status.label)
+            elif telemetry_status.state == "stale":
+                st.warning(telemetry_status.label)
+            elif telemetry_status.state == "no_data":
+                st.info(telemetry_status.label)
+            else:
+                st.error(telemetry_status.label)
+            st.caption(telemetry_status.detail)
 
     with col_dev:
-        st.markdown("**Device & Source**")
-        st.write(f"**Device ID:** `{telemetry_status.device_id}`")
-        st.write(f"**Source:** {telemetry_status.source_type}")
-        st.caption(
-            f"Sensor: {telemetry_status.sensor_timestamp} | "
-            f"Received: {telemetry_status.received_at}"
-        )
+        with st.container(border=True):
+            st.markdown("**Device & Source**")
+            st.write(f"**Device ID:** `{telemetry_status.device_id}`")
+            st.write(f"**Source:** {telemetry_status.source_type}")
+            st.caption(
+                f"Sensor: {telemetry_status.sensor_timestamp} | "
+                f"Received: {telemetry_status.received_at}"
+            )

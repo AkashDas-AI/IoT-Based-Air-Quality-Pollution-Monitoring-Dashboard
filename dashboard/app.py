@@ -126,6 +126,26 @@ def main() -> None:
         page_title="IoT Air Quality & Pollution Monitoring Dashboard",
         layout="wide",
     )
+    st.markdown(
+        """
+        <style>
+        .block-container {
+            padding-top: 1.5rem;
+            padding-bottom: 2rem;
+            max-width: 1400px;
+        }
+        div[data-testid="stMetricValue"] {
+            font-size: 1.65rem;
+            font-weight: 600;
+        }
+        div[data-testid="stMetricLabel"] {
+            font-size: 0.85rem;
+            opacity: 0.85;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
 
     st.title("IoT Air Quality & Pollution Monitoring Dashboard")
     st.caption(

@@ -129,6 +129,8 @@ def build_metric_figure(
                 mode="lines+markers" if valid_count > 1 else "markers",
                 connectgaps=False,
                 name=title,
+                line=dict(color="#2DD4BF", width=2.2),
+                marker=dict(size=6, color="#2DD4BF"),
                 customdata=devices,
                 hovertemplate=(
                     "%{x|%Y-%m-%d %H:%M:%S UTC}<br>"
@@ -139,12 +141,18 @@ def build_metric_figure(
         ]
     )
     fig.update_layout(
+        template="plotly_dark",
         title=f"{title} ({unit}) — Persisted Telemetry History",
         xaxis_title="Measurement Timestamp (UTC)",
         yaxis_title=f"{title} ({unit})",
         hovermode="x unified",
-        margin=dict(l=40, r=20, t=50, b=40),
-        height=320,
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        font=dict(color="#E6EDF3"),
+        margin=dict(l=48, r=24, t=54, b=48),
+        height=340,
+        xaxis=dict(gridcolor="rgba(255,255,255,0.08)", showline=True, linecolor="rgba(255,255,255,0.16)"),
+        yaxis=dict(gridcolor="rgba(255,255,255,0.08)", showline=True, linecolor="rgba(255,255,255,0.16)"),
     )
     return fig
 
@@ -171,12 +179,25 @@ def build_classification_figure(series: list[dict[str, Any]]) -> go.Figure | Non
         ]
     )
     fig.update_layout(
+        template="plotly_dark",
         title="Pollution Classification History (Project-Defined Educational)",
         xaxis_title="Measurement Timestamp (UTC)",
         yaxis_title="Category Rank (1=Good .. 5=Hazardous)",
-        yaxis=dict(tickmode="array", tickvals=[1, 2, 3, 4, 5], ticktext=["Good", "Moderate", "Poor", "Very Poor", "Hazardous"]),
-        margin=dict(l=40, r=20, t=50, b=40),
-        height=320,
+        hovermode="x unified",
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        font=dict(color="#E6EDF3"),
+        xaxis=dict(gridcolor="rgba(255,255,255,0.08)", showline=True, linecolor="rgba(255,255,255,0.16)"),
+        yaxis=dict(
+            gridcolor="rgba(255,255,255,0.08)",
+            showline=True,
+            linecolor="rgba(255,255,255,0.16)",
+            tickmode="array",
+            tickvals=[1, 2, 3, 4, 5],
+            ticktext=["Good", "Moderate", "Poor", "Very Poor", "Hazardous"],
+        ),
+        margin=dict(l=48, r=24, t=54, b=48),
+        height=340,
     )
     return fig
 

@@ -173,47 +173,53 @@ def render_report_panel(
 
     col_csv, col_txt = st.columns(2)
     with col_csv:
-        if st.button("Generate CSV Report", key="btn_generate_csv", width="stretch"):
-            try:
-                with st.spinner("Requesting telemetry CSV from backend..."):
-                    csv_report = client.download_telemetry_csv(
-                        device_id=device_param,
-                        start_time=start_iso,
-                        end_time=end_iso,
-                    )
-                st.session_state[_CSV_STATE_KEY] = (current_key, csv_report)
-            except DashboardApiError as exc:
-                st.session_state.pop(_CSV_STATE_KEY, None)
-                st.error(format_report_error(exc))
+        with st.container(border=True):
+            st.markdown("**CSV Telemetry Export**")
+            st.caption("17-column UTF-8 table (`text/csv`) with formula-injection protection.")
+            if st.button("Generate CSV Report", key="btn_generate_csv", width="stretch"):
+                try:
+                    with st.spinner("Requesting telemetry CSV from backend..."):
+                        csv_report = client.download_telemetry_csv(
+                            device_id=device_param,
+                            start_time=start_iso,
+                            end_time=end_iso,
+                        )
+                    st.session_state[_CSV_STATE_KEY] = (current_key, csv_report)
+                except DashboardApiError as exc:
+                    st.session_state.pop(_CSV_STATE_KEY, None)
+                    st.error(format_report_error(exc))
 
-        _render_download_result(
-            st,
-            st.session_state.get(_CSV_STATE_KEY),
-            current_key,
-            download_label="Download Telemetry CSV",
-            mime_type="text/csv",
-            widget_key="dl_telemetry_csv",
-        )
+            _render_download_result(
+                st,
+                st.session_state.get(_CSV_STATE_KEY),
+                current_key,
+                download_label="Download Telemetry CSV",
+                mime_type="text/csv",
+                widget_key="dl_telemetry_csv",
+            )
 
     with col_txt:
-        if st.button("Generate TXT Report", key="btn_generate_txt", width="stretch"):
-            try:
-                with st.spinner("Requesting summary TXT report from backend..."):
-                    txt_report = client.download_summary_txt(
-                        device_id=device_param,
-                        start_time=start_iso,
-                        end_time=end_iso,
-                    )
-                st.session_state[_TXT_STATE_KEY] = (current_key, txt_report)
-            except DashboardApiError as exc:
-                st.session_state.pop(_TXT_STATE_KEY, None)
-                st.error(format_report_error(exc))
+        with st.container(border=True):
+            st.markdown("**Plain-Text Summary Report**")
+            st.caption("6-section UTF-8 report (`text/plain`) with stats, classification & alerts.")
+            if st.button("Generate TXT Report", key="btn_generate_txt", width="stretch"):
+                try:
+                    with st.spinner("Requesting summary TXT report from backend..."):
+                        txt_report = client.download_summary_txt(
+                            device_id=device_param,
+                            start_time=start_iso,
+                            end_time=end_iso,
+                        )
+                    st.session_state[_TXT_STATE_KEY] = (current_key, txt_report)
+                except DashboardApiError as exc:
+                    st.session_state.pop(_TXT_STATE_KEY, None)
+                    st.error(format_report_error(exc))
 
-        _render_download_result(
-            st,
-            st.session_state.get(_TXT_STATE_KEY),
-            current_key,
-            download_label="Download Summary Report",
-            mime_type="text/plain",
-            widget_key="dl_summary_txt",
-        )
+            _render_download_result(
+                st,
+                st.session_state.get(_TXT_STATE_KEY),
+                current_key,
+                download_label="Download Summary Report",
+                mime_type="text/plain",
+                widget_key="dl_summary_txt",
+            )

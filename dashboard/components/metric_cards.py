@@ -38,8 +38,8 @@ def build_metric_cards(snapshot: Mapping[str, Any] | None) -> list[MetricCard]:
             MetricCard("PM1.0", NOT_AVAILABLE, "Particulate matter ≤ 1.0 µm (µg/m³)"),
             MetricCard("Temperature", NOT_AVAILABLE, "Ambient temperature (°C)"),
             MetricCard("Relative Humidity", NOT_AVAILABLE, "Relative humidity (%)"),
-            MetricCard("Pollution Classification", NOT_AVAILABLE, "Project-defined educational classification"),
-            MetricCard("Alert Status", NOT_AVAILABLE, "Full alert panel added in Phase 7 Task 5"),
+            MetricCard("Pollution Classification", NOT_AVAILABLE, "Project-defined educational classification (not official CPCB AQI)"),
+            MetricCard("Alert Status", NOT_AVAILABLE, "Summary status from latest classification; see Active Alerts below"),
         ]
 
     data = snapshot["data"]
@@ -67,7 +67,7 @@ def build_metric_cards(snapshot: Mapping[str, Any] | None) -> list[MetricCard]:
         MetricCard("Temperature", format_temperature(data.get("temperature")), "Ambient temperature (°C)"),
         MetricCard("Relative Humidity", format_humidity(data.get("humidity")), "Relative humidity (%)"),
         MetricCard("Pollution Classification", cls_display, "Project-defined educational classification (not official CPCB AQI)"),
-        MetricCard("Alert Status", alert_summary, "Summary from latest classification (full alert widget added in Task 5)"),
+        MetricCard("Alert Status", alert_summary, "Summary status from latest classification; see Active Alerts below"),
     ]
 
 
@@ -80,9 +80,11 @@ def render_metric_cards(snapshot: Mapping[str, Any] | None) -> None:
     row_1 = st.columns(5)
     for col, card in zip(row_1, cards[:5]):
         with col:
-            st.metric(label=card.label, value=card.value, help=card.help_text)
+            with st.container(border=True):
+                st.metric(label=card.label, value=card.value, help=card.help_text)
 
     row_2 = st.columns(2)
     for col, card in zip(row_2, cards[5:]):
         with col:
-            st.metric(label=card.label, value=card.value, help=card.help_text)
+            with st.container(border=True):
+                st.metric(label=card.label, value=card.value, help=card.help_text)

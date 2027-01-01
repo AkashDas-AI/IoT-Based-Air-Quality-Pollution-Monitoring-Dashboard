@@ -91,8 +91,12 @@ def render_pollution_panel(snapshot: Mapping[str, Any] | None) -> None:
     with st.container(border=True):
         c1, c2 = st.columns([2, 1])
         with c1:
-            st.markdown(f"**Category:** {summary.category} &nbsp;·&nbsp; **Severity Rank:** {summary.severity_rank}")
-            st.caption(f"**Basis:** {summary.classification_type} &nbsp;|&nbsp; **Status:** `{summary.status}`")
+            st.markdown(f"#### {summary.category}")
+            st.caption(
+                f"**{summary.classification_type}** · "
+                f"Severity Rank: **{summary.severity_rank}** · "
+                f"Status: `{summary.status}`"
+            )
             st.write(summary.message)
         with c2:
             st.info(summary.official_aqi_label)
