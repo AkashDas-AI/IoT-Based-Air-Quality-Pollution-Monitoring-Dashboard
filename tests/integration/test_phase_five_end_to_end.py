@@ -29,27 +29,24 @@ FORBIDDEN_AQI_KEYS = {"official_aqi", "aqi_value", "cpcb_aqi", "numeric_aqi"}
 
 def _stream_scenario(scenario: str, count: int = 5, seed: int = 42) -> tuple[Any, Any, list[dict[str, Any]]]:
     responses: list[dict[str, Any]] = []
-    client = TestClient(create_app())
-    transport = HttpTelemetryTransport(
-        config=TransportConfig(
-            endpoint_url="http://testserver/api/v1/readings",
-            max_retries=1,
-            retry_backoff_seconds=0.0,
-        ),
-        client=client,
-    )
-    runner = ScheduledApiRunner(
-        assembler=TelemetryAssembler(
-            SimulatorConfig(device_id=f"sim-p5-{scenario}", scenario=scenario, seed=seed)
-        ),
-        scheduler_config=SchedulerConfig(interval_seconds=0.005, enforce_dht22_min_interval=False),
-        transport=transport,
-        on_delivery=lambda r: responses.append(r.response_data) if r.ok and r.response_data else None,
-    )
-    try:
+    with TestClient(create_app()) as client:
+        transport = HttpTelemetryTransport(
+            config=TransportConfig(
+                endpoint_url="http://testserver/api/v1/readings",
+                max_retries=1,
+                retry_backoff_seconds=0.0,
+            ),
+            client=client,
+        )
+        runner = ScheduledApiRunner(
+            assembler=TelemetryAssembler(
+                SimulatorConfig(device_id=f"sim-p5-{scenario}", scenario=scenario, seed=seed)
+            ),
+            scheduler_config=SchedulerConfig(interval_seconds=0.005, enforce_dht22_min_interval=False),
+            transport=transport,
+            on_delivery=lambda r: responses.append(r.response_data) if r.ok and r.response_data else None,
+        )
         sched_stats, deliv_stats = runner.run_sync(max_samples=count)
-    finally:
-        client.close()
     return sched_stats, deliv_stats, responses
 
 

@@ -49,36 +49,33 @@ def _run_scenario_e2e(
     missing_rate: float = 0.0,
 ) -> tuple[Any, Any, list[dict[str, Any]]]:
     accepted_bodies: list[dict[str, Any]] = []
-    client = TestClient(create_app())
-    transport = HttpTelemetryTransport(
-        config=TransportConfig(
-            endpoint_url="http://testserver/api/v1/readings",
-            max_retries=1,
-            retry_backoff_seconds=0.0,
-        ),
-        client=client,
-    )
-    assembler = TelemetryAssembler(
-        SimulatorConfig(
-            device_id=f"sim-{scenario}",
-            scenario=scenario,
-            seed=seed,
-            missing_probability=missing_rate,
+    with TestClient(create_app()) as client:
+        transport = HttpTelemetryTransport(
+            config=TransportConfig(
+                endpoint_url="http://testserver/api/v1/readings",
+                max_retries=1,
+                retry_backoff_seconds=0.0,
+            ),
+            client=client,
         )
-    )
-    runner = ScheduledApiRunner(
-        assembler=assembler,
-        scheduler_config=SchedulerConfig(
-            interval_seconds=0.005,
-            enforce_dht22_min_interval=False,
-        ),
-        transport=transport,
-        on_delivery=lambda r: accepted_bodies.append(r.response_data) if r.ok and r.response_data else None,
-    )
-    try:
+        assembler = TelemetryAssembler(
+            SimulatorConfig(
+                device_id=f"sim-{scenario}",
+                scenario=scenario,
+                seed=seed,
+                missing_probability=missing_rate,
+            )
+        )
+        runner = ScheduledApiRunner(
+            assembler=assembler,
+            scheduler_config=SchedulerConfig(
+                interval_seconds=0.005,
+                enforce_dht22_min_interval=False,
+            ),
+            transport=transport,
+            on_delivery=lambda r: accepted_bodies.append(r.response_data) if r.ok and r.response_data else None,
+        )
         sched_stats, deliv_stats = runner.run_sync(max_samples=count)
-    finally:
-        client.close()
     return sched_stats, deliv_stats, accepted_bodies
 
 

@@ -219,22 +219,19 @@ def test_transport_timeout_connection_and_invalid_body() -> None:
 
 def test_end_to_end_simulator_scheduler_httpx_fastapi() -> None:
     deliveries = []
-    client = _make_asgi_client()
-    transport = HttpTelemetryTransport(
-        config=TransportConfig(endpoint_url="http://testserver/api/v1/readings", max_retries=1, retry_backoff_seconds=0.0),
-        client=client,
-    )
-    assembler = TelemetryAssembler(SimulatorConfig(scenario="smoke_event", seed=42))
-    runner = ScheduledApiRunner(
-        assembler=assembler,
-        scheduler_config=SchedulerConfig(interval_seconds=0.01, enforce_dht22_min_interval=False),
-        transport=transport,
-        on_delivery=deliveries.append,
-    )
-    try:
+    with _make_asgi_client() as client:
+        transport = HttpTelemetryTransport(
+            config=TransportConfig(endpoint_url="http://testserver/api/v1/readings", max_retries=1, retry_backoff_seconds=0.0),
+            client=client,
+        )
+        assembler = TelemetryAssembler(SimulatorConfig(scenario="smoke_event", seed=42))
+        runner = ScheduledApiRunner(
+            assembler=assembler,
+            scheduler_config=SchedulerConfig(interval_seconds=0.01, enforce_dht22_min_interval=False),
+            transport=transport,
+            on_delivery=deliveries.append,
+        )
         sched_stats, deliv_stats = runner.run_sync(max_samples=3)
-    finally:
-        client.close()
 
     assert sched_stats.records_emitted == 3
     assert deliv_stats.attempted == 3
