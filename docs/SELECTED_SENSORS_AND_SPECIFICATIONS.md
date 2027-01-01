@@ -64,6 +64,7 @@ All four candidate sensors meet the project's technical, simulation-first, and f
 - **Primary Purpose:** Broad-response air-quality gas/smoke change detection (trend/indicator only).
 - **Manufacturer Specs (Winsen MQ-135):**
   - Sensing material: Tin dioxide (SnO₂) semiconductor.
+  - Stated detection range: **10–1000 ppm** *(applies specifically to Winsen's stated test gases — e.g., ammonia, toluene, hydrogen, smoke — under manufacturer test conditions; **not** a universal range for all gases/pollutants and **not** a calibrated CO₂ measurement)*.
   - Heater voltage ($V_H$): **5.0V ± 0.1V** (AC or DC).
   - Heater resistance ($R_H$): **29 Ω ± 3 Ω** (at room temperature).
   - Heater power consumption ($P_H$): **≤ 950 mW** (~170 mA typical at 5V).
@@ -71,7 +72,7 @@ All four candidate sensors meet the project's technical, simulation-first, and f
   - Load resistance ($R_L$): **Adjustable** (module potentiometers vary by breakout board).
   - Preheat / aging time: **Over 48 hours** initial burn-in for new or long-stored sensors.
 - **Typical Characteristics & Limitations:**
-  - **Not a selective or calibrated CO₂ sensor.** Responds broadly to multiple gases, VOCs, smoke, and ambient air changes.
+  - **Not a selective or calibrated CO₂ sensor.** Responds broadly to multiple gases (ammonia, sulfide, benzene series vapor, toluene, hydrogen, smoke, etc.). Do **not** apply the 10–1000 ppm test-gas range indiscriminately to arbitrary pollutants.
   - **Raw ADC readings must NOT be presented as validated ppm concentrations** without a proper, verified calibration method.
   - Day-to-day operation typically needs several minutes of warm-up (5–20 min) before readings stabilize.
   - Strongly influenced by temperature, humidity, heater aging, and breakout-board resistor tolerances.
@@ -86,7 +87,7 @@ All four candidate sensors meet the project's technical, simulation-first, and f
 - **Primary Purpose:** Broad-response combustible-gas and smoke spike detection *(secondary / optional physical sensor)*.
 - **Manufacturer Specs (Winsen MQ-2):**
   - Target gases: Combustible/flammable gases (e.g., LPG, propane, butane, methane, hydrogen, alcohol) and smoke.
-  - Datasheet detection range (flammable gases): **300 to 10,000 ppm** (note: applies only under controlled calibration conditions; not guaranteed from uncalibrated breakout readings).
+  - Datasheet detection range (**flammable gas only**): **300 to 10,000 ppm** *(manufacturer standard test conditions: `20°C ± 2°C`, `55% ± 5% RH`; **do not apply this ppm range to smoke** — smoke response is treated strictly as a broad-response indication unless a separately validated measurement method is established)*.
   - Sensing material: Tin dioxide (SnO₂) semiconductor.
   - Heater voltage ($V_H$): **5.0V ± 0.1V** (AC or DC).
   - Heater resistance ($R_H$): **29 Ω ± 3 Ω** or **30 Ω ± 3 Ω** (minor variant difference across datasheet revisions).
@@ -110,7 +111,8 @@ All four candidate sensors meet the project's technical, simulation-first, and f
 - **Manufacturer Specs (Aosong DHT22 / AM2302):**
   - Operating voltage: **3.3V to 5.5V DC** (some datasheet revisions list up to 6.0V max).
   - Temperature range: **-40°C to +80°C**; resolution: **0.1°C**; accuracy: **±0.5°C (max)**; repeatability: **±0.2°C**.
-  - Humidity range: **0% to 100% RH**; resolution: **0.1% RH**; accuracy: **±2% RH (typical)**, **±5% RH (max)**; repeatability: **±1% RH**; hysteresis: **±0.3% RH**; long-term stability: **±0.5% RH/year**.
+  - Humidity **normal working scope:** **0–80% RH**; **extended measuring range:** up to **99.9% RH** (sometimes listed as 0–100% RH in distributor summaries). *Extended measuring range does **not** imply the same accuracy or recommended operating conditions across the full range; prolonged exposure above 80% RH may cause drift or deviation.*
+  - Humidity resolution: **0.1% RH**; accuracy: **±2% RH (typical)**, **±5% RH (max)**; repeatability: **±1% RH**; hysteresis: **±0.3% RH**; long-term stability: **±0.5% RH/year**.
   - Interface: Digital single-bus (proprietary 1-wire protocol).
   - Minimum sampling period: **≥ 2 seconds** between reads.
   - Power-up delay: **1 second** before sending commands.
@@ -132,7 +134,7 @@ All four candidate sensors meet the project's technical, simulation-first, and f
 | **Role** | Primary (PM) | Primary (Gas Index) | Secondary / Optional | Primary (Temp / RH) |
 | **Parameters** | PM1.0, PM2.5, PM10 | Broad-response gases/smoke | Combustible gases/smoke | Temp, Relative Humidity |
 | **Units** | µg/m³ | Uncalibrated index / raw-equiv | Uncalibrated index / raw-equiv | °C, %RH |
-| **Range (Mfr Spec)** | 0–500 µg/m³ (max 1000) | Broad response (uncalibrated) | 300–10,000 ppm (calibrated ref) | -40 to +80°C; 0–100% RH |
+| **Range (Mfr Spec)** | 0–500 µg/m³ (max 1000) | 10–1000 ppm *(specified test gases only; uncalibrated)* | 300–10,000 ppm *(flammable gas only; smoke uncalibrated)* | -40 to +80°C; 0–80% RH normal (up to 99.9% RH ext.) |
 | **Resolution / Accuracy** | 1 µg/m³ (estimate) | Non-selective / uncalibrated | Non-selective / uncalibrated | 0.1°C (±0.5°C); 0.1% (±2–5% RH) |
 | **Interface** | UART (9600 bps, 8N1) | Analog (voltage) | Analog (voltage) | Digital single-bus |
 | **Logic Level** | 3.3V TTL | Depends on $V_C$ (scale to ≤ 3.3V) | Depends on $V_C$ (scale to ≤ 3.3V) | 3.3V compatible |
@@ -164,7 +166,7 @@ All four candidate sensors meet the project's technical, simulation-first, and f
 > **Electrical Safety Rule (Project Assumption):** **ESP32 GPIO pins are 3.3V logic and are NOT 5V tolerant.**
 
 - **PMS5003 UART:** Supply **5V** power to the sensor; UART TX/RX use **3.3V TTL** logic and map to an ESP32 hardware UART peripheral.
-- **MQ-135 & MQ-2 Analog Outputs:** Because breakout modules are typically powered at **5V**, their analog outputs can exceed **3.3V**. Do **not** connect them directly to an ESP32 ADC pin without checking voltage range and adding resistive voltage dividers / conditioning to clamp input **≤ 3.3V**. Use **ADC1** channels only (ADC2 conflicts with Wi-Fi).
+- **MQ-135 & MQ-2 Analog Outputs:** **ESP32 GPIO is NOT 5V tolerant.** MQ sensor modules and breakout-board output circuits vary significantly by vendor—do **not** assume every module produces the same analog output voltage. Before connecting any MQ module, verify its exact schematic and **measure its actual output voltage**. Apply appropriate voltage conditioning (e.g., resistive divider) so the input remains strictly within the selected ESP32 chip variant's permitted ADC input range. Use **ADC1** channels only (ADC2 conflicts with Wi-Fi). *Note: The exact ESP32 variant and ADC attenuation/configuration remain future decisions (Phase 3 / hardware phase).*
 - **DHT22 Digital Interface:** Power from **3.3V** for safe direct GPIO connection; respect the **≥ 2 s** polling interval and verify pull-up resistor presence on the specific module.
 - **Common Ground & Power Budget:** Maintain shared `GND` across ESP32, 5V regulated supply, and all sensors. Account for combined load: Wi-Fi peaks + PMS5003 (~100 mA) + MQ-135 (~170 mA) + MQ-2 (~170 mA if attached).
 - **Shared Telemetry Contract:** Future ESP32 firmware must emit the same JSON payload fields used by the Python simulator, tagging records `source_type: "hardware"`.
@@ -188,18 +190,24 @@ The **PMS5003 + MQ-135 + MQ-2 (optional/secondary) + DHT22** set balances educat
 
 ## 9. Research References
 
-| Sensor | Source / Document Title | Reference URL |
-| --- | --- | --- |
-| **PMS5003** | Adafruit / Plantower PMS5003 Product & Datasheet Summary | https://www.adafruit.com/ (via retrieved search) |
-| **PMS5003** | Mouser / Plantower PMS5003 Technical Reference | https://www.mouser.com/ (via retrieved search) |
-| **PMS5003** | Alselectro PMS5003 Specifications Summary | https://alselectro.in/ (via retrieved search) |
-| **MQ-135** | Zhengzhou Winsen Electronics — *MQ-135 Gas Sensor Datasheet* | https://www.winsen-sensor.com/ (via retrieved search) |
-| **MQ-2** | Zhengzhou Winsen Electronics — *MQ-2 Semiconductor Gas Sensor Datasheet* | https://www.winsen-sensor.com/ (via retrieved search) |
-| **MQ-2** | Pololu / Mouser — *MQ-2 Gas Sensor Technical Reference* | https://www.pololu.com/ , https://www.mouser.com/ (via retrieved search) |
-| **DHT22** | SparkFun / Aosong — *DHT22 (AM2302) Datasheet* | https://www.sparkfun.com/ (via retrieved search) |
-| **DHT22** | Adafruit — *AM2302 / DHT22 Digital Humidity & Temperature Sensor Datasheet* | https://www.adafruit.com/ (via retrieved search) |
+### Primary Manufacturer & Authoritative Technical Sources
 
-> *Note:* Web search returned Google Vertex grounding redirect URLs resolving to the manufacturer/distributor domains listed above. Direct PDF links will be verified if physical procurement occurs in a future hardware phase.
+| Sensor | Source Organization | Document / Page Title | URL | Supported Specifications |
+| --- | --- | --- | --- | --- |
+| **PMS5003** | Plantower *(via AQMD evaluation / archived manual ref)* | *Plantower PMS5003 Data Manual (V2.3)* | https://www.aqmd.gov/ | 0–500 µg/m³ effective, ≥ 1000 µg/m³ max, 1 µg/m³ res, 5V DC (≤ 100 mA), 3.3V TTL UART (9600 bps, 8N1), counting efficiency, response time |
+| **MQ-135** | Zhengzhou Winsen Electronics Technology | *MQ-135 Gas Sensor Datasheet / Technical Manual* | https://www.winsen-sensor.com/ | 10–1000 ppm (specified test gases), SnO₂, `V_H` 5.0V ± 0.1V, `R_H` 29 Ω ± 3 Ω, `P_H` ≤ 950 mW, `V_C` ≤ 24V DC, adjustable `R_L`, > 48 h preheat |
+| **MQ-2** | Zhengzhou Winsen Electronics Technology | *MQ-2 Semiconductor Sensor for Flammable Gas / Smoke Datasheet* | https://www.winsen-sensor.com/ | 300–10,000 ppm (flammable gas), SnO₂, `V_H` 5.0V ± 0.1V, `R_H` 29–30 Ω ± 3 Ω, `P_H` ≤ 950 mW, `V_C` ≤ 24V DC, standard test env (20°C ± 2°C, 55% ± 5% RH) |
+| **DHT22 (AM2302)** | Aosong / ASAIR | *AM2302 / DHT22 Technical Manual* | https://www.aosong.com/ | 0–80% RH normal working scope, up to 99.9% RH extended range, -40°C to +80°C, accuracy/stability notes |
+
+### Secondary Distributor / Technical References
+
+| Sensor | Source Organization | Document / Page Title | URL | Role |
+| --- | --- | --- | --- | --- |
+| **PMS5003** | Adafruit / Mouser / Alselectro | Product & datasheet summaries | https://www.adafruit.com/ , https://www.mouser.com/ , https://alselectro.in/ | Secondary cross-check |
+| **MQ-2** | Pololu / Mouser / AllDatasheet | Technical summaries & datasheet mirrors | https://www.pololu.com/ , https://www.mouser.com/ , https://www.alldatasheet.com/ | Secondary cross-check |
+| **DHT22 (AM2302)** | SparkFun / Adafruit / LCSC | *DHT22 (AM2302) Datasheet* summaries | https://www.sparkfun.com/ , https://www.adafruit.com/ , https://www.lcsc.com/ | Secondary cross-check (3.3–5.5V, ±0.5°C, ±2–5% RH, ≥ 2 s interval) |
+
+> **Traceability Limitation:** Web search returned grounded domain redirect links rather than verified direct deep links to raw manufacturer PDFs (e.g., Plantower `plantower-pms5003-manual_v2-3.pdf`). No PDF URLs have been invented. Direct downloadable manufacturer PDFs should be verified and archived if physical procurement occurs in a future hardware phase.
 
 ---
 
