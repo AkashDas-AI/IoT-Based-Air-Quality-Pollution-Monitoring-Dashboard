@@ -4,7 +4,7 @@
 - **Author:** Akash Das
 - **Documentation Directory:** `docs/`
 - **Main Entry Point:** [README.md](README.md)
-- **Current Status:** Phase 6 – Task 1 READY FOR REVIEW (Alert Rules & Lifecycle Designed; No Alert Code Implemented)
+- **Current Status:** Phase 6 – Task 2 IMPLEMENTED – TESTED (`149/149` Passing; NOT integrated into FastAPI yet)
 - **Last Updated:** 2027-01-01
 
 ---
@@ -41,7 +41,8 @@ This directory is the single source of truth for all technical documentation of 
 | [SENSOR_READING_VALIDATION.md](SENSOR_READING_VALIDATION.md) | Implemented standalone telemetry validation module, rules, error structures, batch validation, and pytest results | IMPLEMENTED – TESTED |
 | [SENSOR_SAMPLING_AND_SCHEDULING.md](SENSOR_SAMPLING_AND_SCHEDULING.md) | Implemented monotonic sampling scheduler, DHT22 2 s policy, CLI scheduled mode, and pytest results | IMPLEMENTED – TESTED |
 | [AQI_AND_ALERT_ENGINE.md](AQI_AND_ALERT_ENGINE.md) | AQI calculation methodology, pollution threshold logic, and alert generation system | Planned |
-| [ALERT_RULES_AND_LIFECYCLE.md](ALERT_RULES_AND_LIFECYCLE.md) | Phase 6 pollution alert severities, triggering rules, payload schema, lifecycle, cooldown, and in-memory history design | READY FOR REVIEW |
+| [ALERT_RULES_AND_LIFECYCLE.md](ALERT_RULES_AND_LIFECYCLE.md) | Phase 6 pollution alert severities, triggering rules, payload schema, lifecycle, cooldown, and in-memory history design | Approved Baseline |
+| [POLLUTION_ALERT_ENGINE.md](POLLUTION_ALERT_ENGINE.md) | Standalone thread-safe in-memory pollution alert engine, config, lifecycle, eviction, and unit tests (`17 passed`) | IMPLEMENTED – TESTED |
 | [POLLUTION_THRESHOLDS_AND_AQI_METHODOLOGY.md](POLLUTION_THRESHOLDS_AND_AQI_METHODOLOGY.md) | Project-defined PM2.5/PM10 thresholds, decision rules, official CPCB AQI review, and future engine interface | Approved Baseline |
 | [POLLUTION_CLASSIFICATION_ENGINE.md](POLLUTION_CLASSIFICATION_ENGINE.md) | Implemented standalone threshold config, deterministic classifier, result structure, and pytest results (`35 passed`) | IMPLEMENTED – TESTED |
 | [OFFICIAL_AQI_DATA_READINESS.md](OFFICIAL_AQI_DATA_READINESS.md) | Standalone official CPCB AQI data-sufficiency & readiness evaluator (no AQI calculated; `15 passed`) | IMPLEMENTED – TESTED |
@@ -75,7 +76,7 @@ This directory is the single source of truth for all technical documentation of 
 | Phase 3 | Circuit Design and Simulation | Closed / Approved (`PHASE_THREE_AUDIT_REPORT.md`) | `ESP32_BOARD_SELECTION_AND_REQUIREMENTS.md`, `ESP32_GPIO_AND_SENSOR_PIN_MAPPING.md`, `SENSOR_POWER_SUPPLY_AND_ELECTRICAL_CONNECTIONS.md`, `COMPLETE_CIRCUIT_ARCHITECTURE.md`, `CIRCUIT_SIMULATION_AND_VERIFICATION_STRATEGY.md`, `PHASE_THREE_AUDIT_REPORT.md`, `HARDWARE_AND_CIRCUIT_DESIGN.md`, `README.md`, `DOCUMENTATION_INDEX.md`, `EXECUTION_LOG.md` |
 | Phase 4 | Sensor Data Reading | Closed / Approved (`PHASE_FOUR_AUDIT_REPORT.md`) | `VIRTUAL_SENSOR_ACQUISITION_IMPLEMENTATION.md`, `SENSOR_READING_VALIDATION.md`, `SENSOR_SAMPLING_AND_SCHEDULING.md`, `BACKEND_API_SENSOR_INTEGRATION.md`, `PHASE_FOUR_TEST_EXECUTION_REPORT.md`, `PHASE_FOUR_AUDIT_REPORT.md`, `API_REFERENCE.md`, `BACKEND_MODULES.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `README.md`, `DOCUMENTATION_INDEX.md`, `EXECUTION_LOG.md` |
 | Phase 5 | AQI and Pollution Threshold Logic | READY FOR OWNER REVIEW (`PHASE_FIVE_AUDIT_REPORT.md`) | `POLLUTION_THRESHOLDS_AND_AQI_METHODOLOGY.md`, `POLLUTION_CLASSIFICATION_ENGINE.md`, `OFFICIAL_AQI_DATA_READINESS.md`, `POLLUTION_CLASSIFICATION_API_INTEGRATION.md`, `PHASE_FIVE_TEST_EXECUTION_REPORT.md`, `PHASE_FIVE_AUDIT_REPORT.md`, `API_REFERENCE.md`, `BACKEND_MODULES.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `README.md`, `DOCUMENTATION_INDEX.md`, `EXECUTION_LOG.md` |
-| Phase 6 | Alert Generation | Task 1 Design READY FOR REVIEW | `ALERT_RULES_AND_LIFECYCLE.md`, `README.md`, `DOCUMENTATION_INDEX.md`, `EXECUTION_LOG.md` |
+| Phase 6 | Alert Generation | Task 2 IMPLEMENTED – TESTED | `ALERT_RULES_AND_LIFECYCLE.md`, `POLLUTION_ALERT_ENGINE.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `README.md`, `DOCUMENTATION_INDEX.md`, `EXECUTION_LOG.md` |
 | Phase 7 | Dashboard Integration | Not Started | Pending |
 | Phase 8 | Data Logging | Not Started | Pending |
 | Phase 9 | Visualization and Report Generation | Not Started | Pending |

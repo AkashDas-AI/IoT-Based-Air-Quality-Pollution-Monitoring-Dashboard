@@ -3,7 +3,7 @@
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
 - **Entry Point:** `docs/README.md`
-- **Current Status:** Phase 6 – Task 1 READY FOR REVIEW (Alert Rules & Lifecycle Designed; No Alert Code Implemented)
+- **Current Status:** Phase 6 – Task 2 IMPLEMENTED – TESTED (`17` new unit tests; `149/149` passing; NOT integrated into FastAPI yet)
 - **Last Updated:** 2027-01-01
 
 ---
@@ -83,6 +83,7 @@ All technical documentation lives exclusively inside `docs/`.
 - [POLLUTION_CLASSIFICATION_API_INTEGRATION.md](POLLUTION_CLASSIFICATION_API_INTEGRATION.md) — Phase 5 FastAPI integration adding `pollution_classification` and `official_aqi_readiness` to `POST /api/v1/readings` (`persisted: false`).
 - [AQI_AND_ALERT_ENGINE.md](AQI_AND_ALERT_ENGINE.md) — AQI sub-index interpolation formula, severity bands, alert lifecycle, deduplication/cooldown logic, and planned notification channels.
 - [ALERT_RULES_AND_LIFECYCLE.md](ALERT_RULES_AND_LIFECYCLE.md) — Phase 6 technical design for project-defined pollution alert severities, triggering rules, payload schema, lifecycle transitions, deduplication/cooldown, missing-data policy, and in-memory history.
+- [POLLUTION_ALERT_ENGINE.md](POLLUTION_ALERT_ENGINE.md) — Phase 6 standalone, thread-safe in-memory pollution alert engine implementation, configuration, lifecycle, bounded history, and unit test results (`17 passed`).
 
 ### Backend, APIs, and Database
 - [BACKEND_MODULES.md](BACKEND_MODULES.md) — Planned backend service modules, responsibilities, and inter-module dependency flow.
@@ -151,7 +152,7 @@ All technical documentation lives exclusively inside `docs/`.
 
 ## Project Status
 
-- **Current Phase:** Phase 6 – Alert Generation (Task 1 Design **READY FOR REVIEW**; no alert code implemented yet)
+- **Current Phase:** Phase 6 – Alert Generation (Task 2 Standalone Engine **IMPLEMENTED – TESTED**; not integrated into FastAPI yet)
 - **Application Code:** Virtual sensor simulator, validation, scheduler, HTTPX transport, FastAPI `v1` health/ingestion endpoints, project-defined PM2.5/PM10 classifier, and official CPCB AQI data-readiness evaluator implemented & tested (no SQLite persistence, numeric official AQI, alerts, or Streamlit UI yet)
 - **Dependencies Installed:** Baseline Python packages installed in `.venv` from `requirements.txt` (verified)
 - **Hardware / Firmware (Deferred Future Version):** Arduino IDE, ESP32 board core, physical sensors, firmware, and Serial Monitor testing are **deferred** and not installed/verified.
