@@ -2,8 +2,8 @@
 
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
-- **Status:** **Phases 1–9 Completed and Approved** · Phase 10 Not Authorized / Not Started
-- **Test Baseline:** `243 passed, 15 warnings in 11.85s` (`0 failed`, `0 skipped`)
+- **Status:** **Phases 1–10 Completed** · Ready for Formal Phase 10 Closure Approval
+- **Test Baseline:** `243 passed, 15 warnings` (local Windows `11.16s`; GitHub Actions Ubuntu `4.28s`, run `53159610819`)
 - **Last Updated:** 2027-01-01
 
 This is the single navigation hub for all **20 active public technical documents** in `docs/`. Historical phase audit reports, test execution reports, and superseded task snapshots are preserved verbatim in [archive/README.md](archive/README.md).
@@ -57,7 +57,7 @@ This is the single navigation hub for all **20 active public technical documents
 | Phase 7 | Dashboard Integration | **Completed and Approved** | [PHASE_SEVEN_AUDIT_REPORT.md](archive/audits/PHASE_SEVEN_AUDIT_REPORT.md) |
 | Phase 8 | Data Logging | **Completed and Approved** | [PHASE_EIGHT_AUDIT_REPORT.md](archive/audits/PHASE_EIGHT_AUDIT_REPORT.md) |
 | Phase 9 | Visualization and Report Generation | **Completed and Approved** | [PHASE_NINE_AUDIT_REPORT.md](archive/audits/PHASE_NINE_AUDIT_REPORT.md) |
-| Phase 10 | GitHub Upload and Publishing | **Not Authorized / Not Started** | — |
+| Phase 10 | GitHub Upload and Publishing | **Completed (Ready for Owner Approval)** | [PHASE_TEN_AUDIT_REPORT.md](archive/audits/PHASE_TEN_AUDIT_REPORT.md) |
 
 ---
 

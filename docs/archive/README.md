@@ -9,6 +9,6 @@ For current, authoritative technical documentation, see [../README.md](../README
 
 ## Archive Layout
 
-- **`audits/` (`8` files):** Phase 2 through Phase 9 final audit reports.
+- **`audits/` (`9` files):** Phase 2 through Phase 10 final audit reports.
 - **`tests/` (`4` files):** Phase 4 through Phase 7 test execution reports.
 - **`history/` (`30` files):** Superseded early design specifications and task-level implementation snapshots whose unique technical details have been consolidated into the active top-level documents under `docs/`.
