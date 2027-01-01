@@ -19,6 +19,7 @@ from dataclasses import dataclass
 import math
 import time
 from typing import Any
+from urllib.parse import urlparse, urlunparse
 
 import httpx
 
@@ -27,6 +28,34 @@ DEFAULT_INGEST_PATH = "/api/v1/readings"
 DEFAULT_HTTP_TIMEOUT_SECONDS = 5.0
 DEFAULT_MAX_RETRIES = 2
 MAX_ALLOWED_RETRIES = 5
+
+
+def normalize_ingestion_url(url: str) -> str:
+    """Normalize a base URL or full ingestion endpoint URL to ``.../api/v1/readings``.
+
+    - ``http://127.0.0.1:8000`` -> ``http://127.0.0.1:8000/api/v1/readings``
+    - ``http://127.0.0.1:8000/`` -> ``http://127.0.0.1:8000/api/v1/readings``
+    - ``http://127.0.0.1:8000/api/v1/readings`` -> unchanged (never duplicated)
+    - ``http://127.0.0.1:8000/api/v1/readings/`` -> trailing slash stripped
+    """
+    if not isinstance(url, str) or not url.strip():
+        raise ValueError("endpoint_url must be a non-empty string.")
+    cleaned = url.strip()
+    if not cleaned.startswith(("http://", "https://")):
+        raise ValueError("endpoint_url must start with http:// or https://.")
+    parsed = urlparse(cleaned)
+    if not parsed.hostname:
+        raise ValueError(f"endpoint_url must include a valid hostname (got {cleaned!r}).")
+
+    path = parsed.path.rstrip("/")
+    if not path:
+        normalized_path = DEFAULT_INGEST_PATH
+    elif path.endswith(DEFAULT_INGEST_PATH):
+        normalized_path = path
+    else:
+        normalized_path = path
+
+    return urlunparse(parsed._replace(path=normalized_path, params="", query="", fragment=""))
 
 
 @dataclass(frozen=True)
@@ -39,10 +68,8 @@ class TransportConfig:
     retry_backoff_seconds: float = 0.25
 
     def __post_init__(self) -> None:
-        if not isinstance(self.endpoint_url, str) or not self.endpoint_url.strip():
-            raise ValueError("endpoint_url must be a non-empty string.")
-        if not self.endpoint_url.startswith(("http://", "https://")):
-            raise ValueError("endpoint_url must start with http:// or https://.")
+        normalized_url = normalize_ingestion_url(self.endpoint_url)
+        object.__setattr__(self, "endpoint_url", normalized_url)
         if (
             isinstance(self.timeout_seconds, bool)
             or not isinstance(self.timeout_seconds, (int, float))

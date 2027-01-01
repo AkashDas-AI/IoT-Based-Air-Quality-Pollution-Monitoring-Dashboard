@@ -90,7 +90,10 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--api-url",
         default=None,
-        help="Optional FastAPI ingestion endpoint URL (e.g., http://127.0.0.1:8000/api/v1/readings).",
+        help=(
+            "Optional FastAPI base URL or full ingestion URL "
+            "(e.g., http://127.0.0.1:8000; /api/v1/readings is appended automatically if omitted)."
+        ),
     )
     parser.add_argument(
         "--timeout",

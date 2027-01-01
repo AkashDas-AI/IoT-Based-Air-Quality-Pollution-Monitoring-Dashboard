@@ -92,7 +92,10 @@ backend/app/
 .\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
 
 # Terminal 2: Stream scheduled simulated readings to FastAPI
-.\.venv\Scripts\python.exe -m simulator.cli --scenario smoke_event --interval 2 --count 5 --api-url http://127.0.0.1:8000/api/v1/readings
+# Accepts either a base URL (http://127.0.0.1:8000) or the full ingestion URL
+# (http://127.0.0.1:8000/api/v1/readings); normalize_ingestion_url() appends
+# /api/v1/readings once when omitted and never duplicates the path.
+.\.venv\Scripts\python.exe -m simulator.cli --scenario smoke_event --interval 2 --count 5 --api-url http://127.0.0.1:8000
 ```
 
 ---

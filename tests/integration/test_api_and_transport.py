@@ -135,9 +135,63 @@ def test_transport_config_validation() -> None:
     with pytest.raises(ValueError):
         TransportConfig(endpoint_url="ftp://invalid")
     with pytest.raises(ValueError):
+        TransportConfig(endpoint_url="http://")
+    with pytest.raises(ValueError):
         TransportConfig(timeout_seconds=0.0)
     with pytest.raises(ValueError):
         TransportConfig(max_retries=99)
+
+    # Base URL normalization (never posts to '/' and never duplicates path)
+    assert (
+        TransportConfig(endpoint_url="http://127.0.0.1:8000").endpoint_url
+        == "http://127.0.0.1:8000/api/v1/readings"
+    )
+    assert (
+        TransportConfig(endpoint_url="http://127.0.0.1:8000/").endpoint_url
+        == "http://127.0.0.1:8000/api/v1/readings"
+    )
+    assert (
+        TransportConfig(endpoint_url="http://127.0.0.1:8000/api/v1/readings").endpoint_url
+        == "http://127.0.0.1:8000/api/v1/readings"
+    )
+    assert (
+        TransportConfig(endpoint_url="http://127.0.0.1:8000/api/v1/readings/").endpoint_url
+        == "http://127.0.0.1:8000/api/v1/readings"
+    )
+
+
+def test_transport_posts_base_url_to_readings_and_no_retry_on_404() -> None:
+    seen_paths: list[str] = []
+
+    def handler_ok(req: httpx.Request) -> httpx.Response:
+        seen_paths.append(req.url.path)
+        return httpx.Response(202, json={"status": "accepted", "persisted": False})
+
+    with HttpTelemetryTransport(
+        TransportConfig(endpoint_url="http://127.0.0.1:8000", max_retries=2, retry_backoff_seconds=0.0),
+        transport=httpx.MockTransport(handler_ok),
+    ) as tr:
+        res_ok = tr.send(_valid_payload())
+    assert res_ok.ok is True
+    assert res_ok.status_code == 202
+    assert seen_paths == ["/api/v1/readings"]
+
+    calls_404 = [0]
+
+    def handler_404(req: httpx.Request) -> httpx.Response:
+        calls_404[0] += 1
+        return httpx.Response(404, json={"detail": "Not Found"})
+
+    with HttpTelemetryTransport(
+        TransportConfig(endpoint_url="http://127.0.0.1:8000", max_retries=2, retry_backoff_seconds=0.0),
+        transport=httpx.MockTransport(handler_404),
+    ) as tr:
+        res_404 = tr.send(_valid_payload())
+    assert res_404.ok is False
+    assert res_404.error_type == "http_4xx"
+    assert res_404.status_code == 404
+    assert res_404.attempts == 1
+    assert calls_404[0] == 1
 
 
 def test_transport_success_4xx_no_retry_and_5xx_retry() -> None:
