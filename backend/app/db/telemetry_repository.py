@@ -9,7 +9,7 @@ Project Author: Akash Das
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Iterator, Mapping
 import copy
 import sqlite3
 from typing import Any
@@ -277,3 +277,97 @@ class TelemetryRepository:
             total = int(conn.execute(count_sql, tuple(params)).fetchone()[0])
             rows = conn.execute(data_sql, tuple(params) + (limit, offset)).fetchall()
         return [_row_to_snapshot(r) for r in rows], total
+
+    def _build_export_where(
+        self,
+        *,
+        device_id: str | None = None,
+        start_time: str | None = None,
+        end_time: str | None = None,
+    ) -> tuple[str, tuple[Any, ...]]:
+        clauses: list[str] = []
+        params: list[Any] = []
+        if device_id is not None:
+            clauses.append("device_id = ?")
+            params.append(device_id)
+        if start_time is not None:
+            clauses.append("received_at >= ?")
+            params.append(start_time)
+        if end_time is not None:
+            clauses.append("received_at <= ?")
+            params.append(end_time)
+        where_sql = f" WHERE {' AND '.join(clauses)}" if clauses else ""
+        return where_sql, tuple(params)
+
+    def count_for_export(
+        self,
+        *,
+        device_id: str | None = None,
+        start_time: str | None = None,
+        end_time: str | None = None,
+    ) -> int:
+        """Return total row count matching inclusive ``received_at`` export filters."""
+        where_sql, params = self._build_export_where(
+            device_id=device_id,
+            start_time=start_time,
+            end_time=end_time,
+        )
+        with self._db.connect() as conn:
+            return int(conn.execute(f"SELECT COUNT(*) FROM telemetry_readings{where_sql}", params).fetchone()[0])
+
+    def iter_for_export(
+        self,
+        *,
+        device_id: str | None = None,
+        start_time: str | None = None,
+        end_time: str | None = None,
+        batch_size: int = 500,
+    ) -> Iterator[dict[str, Any]]:
+        """Stream raw telemetry rows deterministically without loading full tables in memory.
+
+        Orders by ``received_at ASC, id ASC``, uses parameterized SQL exclusively,
+        and preserves SQL ``NULL`` values and exact stored column values.
+        """
+        if isinstance(batch_size, bool) or not isinstance(batch_size, int) or batch_size <= 0:
+            raise ValueError(f"batch_size must be a positive integer (got {batch_size!r}).")
+
+        where_sql, params = self._build_export_where(
+            device_id=device_id,
+            start_time=start_time,
+            end_time=end_time,
+        )
+        sql = (
+            "SELECT "
+            "  id, device_id, source_type, sensor_timestamp, received_at, "
+            "  pm1_0, pm2_5, pm10, mq135_signal, mq2_signal, temperature, humidity, "
+            "  classification_status, classification_category, classification_severity_rank, "
+            "  official_aqi_available, official_aqi_status "
+            f"FROM telemetry_readings{where_sql} "
+            "ORDER BY received_at ASC, id ASC"
+        )
+        with self._db.connect() as conn:
+            cursor = conn.execute(sql, params)
+            while True:
+                batch = cursor.fetchmany(batch_size)
+                if not batch:
+                    break
+                for row in batch:
+                    yield {
+                        "id": int(row["id"]),
+                        "device_id": row["device_id"],
+                        "source_type": row["source_type"],
+                        "sensor_timestamp": row["sensor_timestamp"],
+                        "received_at": row["received_at"],
+                        "pm1_0": row["pm1_0"],
+                        "pm2_5": row["pm2_5"],
+                        "pm10": row["pm10"],
+                        "mq135_signal": row["mq135_signal"],
+                        "mq2_signal": row["mq2_signal"],
+                        "temperature": row["temperature"],
+                        "humidity": row["humidity"],
+                        "classification_status": row["classification_status"],
+                        "classification_category": row["classification_category"],
+                        "classification_severity_rank": row["classification_severity_rank"],
+                        "official_aqi_available": row["official_aqi_available"],
+                        "official_aqi_status": row["official_aqi_status"],
+                    }

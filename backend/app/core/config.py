@@ -48,6 +48,7 @@ class Settings:
     database_busy_timeout_ms: int = 5000
     database_wal_enabled: bool = True
     database_foreign_keys: bool = True
+    max_report_rows: int = 50_000
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -77,6 +78,14 @@ class Settings:
         if not db_path:
             raise ValueError("DATABASE_PATH must not be empty.")
 
+        max_report_raw = os.getenv("MAX_REPORT_ROWS", str(cls.max_report_rows))
+        try:
+            max_report_rows = int(max_report_raw)
+        except ValueError as exc:
+            raise ValueError(f"Invalid MAX_REPORT_ROWS value: {max_report_raw!r}") from exc
+        if max_report_rows <= 0:
+            raise ValueError("MAX_REPORT_ROWS must be a positive integer.")
+
         return cls(
             app_name=os.getenv("APP_NAME", cls.app_name),
             app_version=os.getenv("APP_VERSION", cls.app_version),
@@ -91,4 +100,5 @@ class Settings:
             database_foreign_keys=_parse_bool_env(
                 "DATABASE_FOREIGN_KEYS", os.getenv("DATABASE_FOREIGN_KEYS", "true")
             ),
+            max_report_rows=max_report_rows,
         )

@@ -2,8 +2,8 @@
 
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
-- **Status:** Planned (Not Implemented or Tested)
-- **Last Updated:** 2026-12-31
+- **Status:** Phase 9 – Task 2 CSV Export Service **IMPLEMENTED – TESTED** (TXT reports, API routes & dashboard controls not implemented yet)
+- **Last Updated:** 2027-01-01
 
 ---
 
@@ -41,6 +41,17 @@ Every air-quality report record must support the following fields:
 
 ### Optional Future Enhancement
 - **PDF (`.pdf`):** Printable formatted report combining summary tables and optional chart snapshots. Not required for the initial baseline.
+
+---
+
+## Implementation Status (Phase 9 – Task 2)
+
+- **Implemented & Tested:**
+  - `backend/app/core/config.py` — `MAX_REPORT_ROWS` setting (default `50,000`, positive int validation).
+  - `backend/app/db/telemetry_repository.py` — read-only `count_for_export()` and batched streaming `iter_for_export()` (parameterized SQL, `received_at` inclusive bounds, `ORDER BY received_at ASC, id ASC`).
+  - `backend/app/services/report_generator.py` — exact 17-column UTF-8 CSV generator (`CSV_COLUMNS`), `""` for SQL `NULL`, lowercase `true`/`false`, formula-injection protection on text fields (`'` prefix for `=`, `+`, `-`, `@`, `\t`, `\r` without altering numeric columns), upfront `ReportSizeLimitExceededError` overflow rejection (no silent truncation), Windows-safe filename builder, and Phase 5 `classify_pollution()` fallback when classification fields are absent.
+  - `tests/unit/test_csv_report_generator.py` — `7` unit test functions covering all 20 required verification scenarios.
+- **Not Yet Implemented:** TXT summary report generation (future task), FastAPI `/api/v1/reports/*` endpoints, Streamlit download buttons, and optional PDF export.
 
 ---
 
