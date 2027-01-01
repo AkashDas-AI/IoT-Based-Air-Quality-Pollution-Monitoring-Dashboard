@@ -18,7 +18,7 @@ This document defines the planned **FastAPI HTTP REST** API surface connecting p
 | Category | Method | Route (Planned) | Purpose | Status |
 | --- | --- | --- | --- | --- |
 | **Health (v1)** | `GET` | `/api/v1/health` | Service availability (`persistence_implemented: false`) | **Implemented & Tested** |
-| **Ingestion (v1)** | `POST` | `/api/v1/readings` | Validate & acknowledge flat telemetry JSON (`202`, `persisted: false`) | **Implemented & Tested** |
+| **Ingestion (v1)** | `POST` | `/api/v1/readings` | Validate flat telemetry JSON; return `202`, `persisted: false`, `pollution_classification`, and `official_aqi_readiness` (see [POLLUTION_CLASSIFICATION_API_INTEGRATION.md](POLLUTION_CLASSIFICATION_API_INTEGRATION.md)) | **Implemented & Tested** |
 | **Health** | `GET` | `/api/health` | Legacy planned alias | Planned |
 | **Ingestion** | `POST` | `/api/telemetry` | Ingest telemetry payload from ESP32 or virtual simulator | Planned |
 | **Telemetry** | `GET` | `/api/telemetry/latest` | Fetch latest readings across devices or by `device_id` | Planned |
