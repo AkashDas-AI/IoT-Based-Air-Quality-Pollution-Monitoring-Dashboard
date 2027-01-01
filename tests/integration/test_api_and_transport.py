@@ -38,7 +38,7 @@ def _make_asgi_client() -> httpx.Client:
     """Create synchronous FastAPI TestClient (in-process ASGI, no live server)."""
     from fastapi.testclient import TestClient
 
-    return TestClient(create_app())
+    return TestClient(create_app(database_path=":memory:"))
 
 
 # --- Backend API tests ---
@@ -50,8 +50,8 @@ def test_health_endpoint_honest_persistence_status() -> None:
     assert resp.status_code == 200
     body = resp.json()
     assert body["status"] == "ok"
-    assert body["persistence_implemented"] is False
-    assert body["database_status"] == "not_implemented"
+    assert body["persistence_implemented"] is True
+    assert body["database_status"] == "sqlite_telemetry_operational_alerts_in_memory"
 
 
 @pytest.mark.parametrize("source_type", ["simulated", "esp32"])
@@ -61,8 +61,8 @@ def test_ingest_valid_telemetry_both_sources(source_type: str) -> None:
     assert resp.status_code == 202
     body = resp.json()
     assert body["status"] == "accepted"
-    assert body["persisted"] is False
-    assert body["storage_status"] == "not_persisted_in_memory_only"
+    assert body["persisted"] is True
+    assert body["storage_status"] == "persisted_sqlite"
     assert body["data"]["source_type"] == source_type
 
 
@@ -293,4 +293,4 @@ def test_end_to_end_simulator_scheduler_httpx_fastapi() -> None:
     assert deliv_stats.failed_http_4xx == 0
     assert deliv_stats.failed_http_5xx == 0
     assert deliv_stats.failed_network == 0
-    assert all(d.ok and d.status_code == 202 and d.response_data["persisted"] is False for d in deliveries)
+    assert all(d.ok and d.status_code == 202 and d.response_data["persisted"] is True for d in deliveries)

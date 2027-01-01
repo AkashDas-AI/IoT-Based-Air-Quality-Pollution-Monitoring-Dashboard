@@ -29,7 +29,7 @@ FORBIDDEN_AQI_KEYS = {"official_aqi", "aqi_value", "cpcb_aqi", "numeric_aqi"}
 
 def _stream_scenario(scenario: str, count: int = 5, seed: int = 42) -> tuple[Any, Any, list[dict[str, Any]]]:
     responses: list[dict[str, Any]] = []
-    with TestClient(create_app()) as client:
+    with TestClient(create_app(database_path=":memory:")) as client:
         transport = HttpTelemetryTransport(
             config=TransportConfig(
                 endpoint_url="http://testserver/api/v1/readings",
@@ -69,8 +69,8 @@ def test_all_scenarios_full_pipeline_classification_and_readiness() -> None:
         for body in bodies:
             # Top-level contract & persistence honesty
             assert body["status"] == "accepted"
-            assert body["persisted"] is False
-            assert body["storage_status"] == "not_persisted_in_memory_only"
+            assert body["persisted"] is True
+            assert body["storage_status"] == "persisted_sqlite"
             assert FORBIDDEN_AQI_KEYS.isdisjoint(body.keys())
             assert FORBIDDEN_AQI_KEYS.isdisjoint(body["pollution_classification"].keys())
             assert FORBIDDEN_AQI_KEYS.isdisjoint(body["official_aqi_readiness"].keys())
@@ -123,7 +123,7 @@ def test_api_worst_category_selection_regression(
         # Respect validation PM ordering when testing PM2.5-driven case
         payload["pm10"] = pm2_5
 
-    with TestClient(create_app()) as client:
+    with TestClient(create_app(database_path=":memory:")) as client:
         resp = client.post("/api/v1/readings", json=payload)
 
     assert resp.status_code == 202
@@ -147,7 +147,7 @@ def test_api_worst_category_selection_regression(
 def test_invalid_telemetry_never_produces_classification_via_api(override: dict[str, Any]) -> None:
     payload = TelemetryAssembler(SimulatorConfig(scenario="normal", seed=3)).next_record().to_dict()
     payload.update(override)
-    with TestClient(create_app()) as client:
+    with TestClient(create_app(database_path=":memory:")) as client:
         resp = client.post("/api/v1/readings", json=payload)
     assert resp.status_code == 422
     body = resp.json()

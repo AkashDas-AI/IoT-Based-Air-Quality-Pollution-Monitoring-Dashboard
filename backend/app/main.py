@@ -20,8 +20,8 @@ from .core.alert_config import AlertConfig
 from .core.config import Settings
 from .db.database import DatabaseConfig, DatabaseManager
 from .db.migrations import apply_migrations
+from .db.telemetry_repository import TelemetryRepository
 from .services.alert_engine import PollutionAlertEngine
-from .services.telemetry_store import InMemoryTelemetryStore
 
 
 def create_app(
@@ -31,11 +31,7 @@ def create_app(
     database_path: str | Path | None = None,
 ) -> FastAPI:
     settings = Settings.from_env()
-    store_capacity = (
-        telemetry_max_records
-        if telemetry_max_records is not None
-        else settings.telemetry_max_records
-    )
+    _ = telemetry_max_records  # Retained for signature backward compatibility
     db_config = DatabaseConfig(
         database_path=database_path if database_path is not None else settings.database_path,
         busy_timeout_ms=settings.database_busy_timeout_ms,
@@ -48,12 +44,10 @@ def create_app(
         db_manager = DatabaseManager(config=db_config)
         apply_migrations(db_manager)
         application.state.database = db_manager
+        application.state.telemetry_repository = TelemetryRepository(db_manager)
         application.state.alert_engine = PollutionAlertEngine(
             config=alert_config,
             clock=alert_clock,
-        )
-        application.state.telemetry_store = InMemoryTelemetryStore(
-            max_records=store_capacity,
         )
         try:
             yield
@@ -65,9 +59,8 @@ def create_app(
         version=settings.app_version,
         description=(
             "Simulation-first HTTP REST API for the IoT-Based Air Quality & "
-            "Pollution Monitoring Dashboard. Note: SQLite connection & schema "
-            "infrastructure are initialized, but telemetry/alert CRUD persistence "
-            "is not implemented yet (in-memory only)."
+            "Pollution Monitoring Dashboard. Telemetry readings persist in SQLite. "
+            "Alert state and alert history remain in-memory only until Phase 8 - Task 4."
         ),
         lifespan=lifespan,
     )

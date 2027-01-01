@@ -2,7 +2,7 @@
 
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
-- **Status:** Phase 7 – Task 2 Implemented (`v1` health, readings, latest, recent, alerts, history, acknowledge; persistent history Planned)
+- **Status:** Phase 8 – Task 3 Implemented (SQLite Telemetry Persistence Operational; Alerts In-Memory Until Task 4)
 - **Last Updated:** 2027-01-01
 
 ---
@@ -17,10 +17,10 @@ This document defines the planned **FastAPI HTTP REST** API surface connecting p
 
 | Category | Method | Route (Planned) | Purpose | Status |
 | --- | --- | --- | --- | --- |
-| **Health (v1)** | `GET` | `/api/v1/health` | Service availability (`persistence_implemented: false`) | **Implemented & Tested** |
-| **Ingestion (v1)** | `POST` | `/api/v1/readings` | Validate flat telemetry JSON; return `202`, `persisted: false`, `pollution_classification`, `official_aqi_readiness`, and `alert_evaluation` (also stores accepted snapshot in memory; see [TELEMETRY_QUERY_API_AND_IN_MEMORY_STORE.md](TELEMETRY_QUERY_API_AND_IN_MEMORY_STORE.md)) | **Implemented & Tested** |
-| **Telemetry Latest (v1)** | `GET` | `/api/v1/readings/latest` | Return latest accepted in-memory telemetry snapshot (`200`, `found: true/false`, optional `?device_id=`) | **Implemented & Tested** |
-| **Telemetry Recent (v1)** | `GET` | `/api/v1/readings/recent` | Return newest `limit` (`1..100`, default `50`) in-memory snapshots ordered `oldest_to_newest` (optional `?device_id=`) | **Implemented & Tested** |
+| **Health (v1)** | `GET` | `/api/v1/health` | Service & SQLite availability (`persistence_implemented: true`, `database_status: "sqlite_telemetry_operational_alerts_in_memory"`) | **Implemented & Tested** |
+| **Ingestion (v1)** | `POST` | `/api/v1/readings` | Validate flat telemetry JSON; persist atomically in SQLite (`202`, `persisted: true`, `storage_status: "persisted_sqlite"`); evaluate classification, readiness & in-memory alerts | **Implemented & Tested** |
+| **Telemetry Latest (v1)** | `GET` | `/api/v1/readings/latest` | Return latest persisted SQLite telemetry snapshot (`200`, `storage_mode: "sqlite"`, `found: true/false`, optional `?device_id=`) | **Implemented & Tested** |
+| **Telemetry Recent (v1)** | `GET` | `/api/v1/readings/recent` | Return newest `limit` (`1..100`, default `50`) SQLite snapshots ordered `oldest_to_newest` (optional `?device_id=`) | **Implemented & Tested** |
 | **Alerts (v1)** | `GET` | `/api/v1/alerts` | List open (`active` & `acknowledged`) in-memory pollution alerts (optional `?device_id=`) | **Implemented & Tested** |
 | **Alerts (v1)** | `GET` | `/api/v1/alerts/history` | List bounded in-memory resolved alerts (`oldest_to_newest`, optional `?device_id=`) | **Implemented & Tested** |
 | **Alerts (v1)** | `POST` | `/api/v1/alerts/{alert_id}/acknowledge` | Acknowledge active alert (`200`/`400`/`404`/`409`) | **Implemented & Tested** |

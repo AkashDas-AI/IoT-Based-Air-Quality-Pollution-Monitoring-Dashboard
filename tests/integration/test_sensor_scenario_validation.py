@@ -49,7 +49,7 @@ def _run_scenario_e2e(
     missing_rate: float = 0.0,
 ) -> tuple[Any, Any, list[dict[str, Any]]]:
     accepted_bodies: list[dict[str, Any]] = []
-    with TestClient(create_app()) as client:
+    with TestClient(create_app(database_path=":memory:")) as client:
         transport = HttpTelemetryTransport(
             config=TransportConfig(
                 endpoint_url="http://testserver/api/v1/readings",
@@ -94,8 +94,8 @@ def test_all_five_scenarios_end_to_end_ingestion() -> None:
 
         for body in bodies:
             assert body["status"] == "accepted"
-            assert body["persisted"] is False
-            assert body["storage_status"] == "not_persisted_in_memory_only"
+            assert body["persisted"] is True
+            assert body["storage_status"] == "persisted_sqlite"
             data = body["data"]
             assert set(data.keys()) == EXPECTED_KEYS
             assert data["source_type"] == "simulated"
@@ -141,12 +141,12 @@ def test_missing_measurements_accepted_as_null_end_to_end(missing_fields: tuple[
     for field in missing_fields:
         payload[field] = None
 
-    with TestClient(create_app()) as client:
+    with TestClient(create_app(database_path=":memory:")) as client:
         resp = client.post("/api/v1/readings", json=payload)
 
     assert resp.status_code == 202
     body = resp.json()
-    assert body["persisted"] is False
+    assert body["persisted"] is True
     for field in missing_fields:
         assert body["data"][field] is None
 
@@ -162,7 +162,7 @@ def test_mixed_batch_preserves_valid_records_during_api_ingestion() -> None:
     assert len(batch.valid_records) == 2
     assert len(batch.invalid_records) == 3
 
-    with TestClient(create_app()) as client:
+    with TestClient(create_app(database_path=":memory:")) as client:
         for rec in batch.valid_records:
             assert client.post("/api/v1/readings", json=rec).status_code == 202
         for _, bad in batch.invalid_records:

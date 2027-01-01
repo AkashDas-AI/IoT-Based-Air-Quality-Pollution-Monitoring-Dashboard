@@ -47,8 +47,8 @@ def test_scenarios_return_expected_project_classification(
     assert resp.status_code == 202
     body = resp.json()
     assert body["status"] == "accepted"
-    assert body["persisted"] is False
-    assert body["storage_status"] == "not_persisted_in_memory_only"
+    assert body["persisted"] is True
+    assert body["storage_status"] == "persisted_sqlite"
 
     cls = body["pollution_classification"]
     assert cls["status"] == "classified"
@@ -133,7 +133,7 @@ def test_health_and_json_null_utc_serialization() -> None:
     with TestClient(create_app()) as client:
         health = client.get("/api/v1/health")
         assert health.status_code == 200
-        assert health.json()["persistence_implemented"] is False
+        assert health.json()["persistence_implemented"] is True
 
         resp = client.post("/api/v1/readings", json=_sample_record(pm1_0=None))
     assert resp.status_code == 202

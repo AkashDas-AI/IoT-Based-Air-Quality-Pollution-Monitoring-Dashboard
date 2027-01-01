@@ -75,7 +75,7 @@ def _assert_no_forbidden_keys(obj: Any) -> None:
 
 def test_workflow_a_new_alert_via_api() -> None:
     clock = FakeClock()
-    with TestClient(create_app(alert_clock=clock)) as client:
+    with TestClient(create_app(alert_clock=clock, database_path=":memory:")) as client:
         r = client.post(
             "/api/v1/readings",
             json=_payload(device_id="wf-a", source_type="esp32", pm2_5=45.0, pm10=60.0),
@@ -83,7 +83,7 @@ def test_workflow_a_new_alert_via_api() -> None:
         assert r.status_code == 202
         body = r.json()
         _assert_no_forbidden_keys(body)
-        assert body["persisted"] is False
+        assert body["persisted"] is True
         assert body["alert_evaluation"]["action"] == "created"
         assert body["alert_evaluation"]["alert"]["severity"] == "low"
         assert body["alert_evaluation"]["alert"]["device_id"] == "wf-a"
@@ -96,7 +96,7 @@ def test_workflow_a_new_alert_via_api() -> None:
 
 def test_workflow_b_escalation_clears_ack_and_preserves_triggered_at() -> None:
     clock = FakeClock()
-    with TestClient(create_app(alert_clock=clock)) as client:
+    with TestClient(create_app(alert_clock=clock, database_path=":memory:")) as client:
         r1 = client.post("/api/v1/readings", json=_payload(device_id="wf-b", pm2_5=45.0, pm10=60.0))
         a1 = r1.json()["alert_evaluation"]["alert"]
         aid = a1["alert_id"]
@@ -121,7 +121,7 @@ def test_workflow_b_escalation_clears_ack_and_preserves_triggered_at() -> None:
 
 def test_workflow_c_recovery_moves_alert_to_history() -> None:
     clock = FakeClock()
-    with TestClient(create_app(alert_clock=clock)) as client:
+    with TestClient(create_app(alert_clock=clock, database_path=":memory:")) as client:
         r1 = client.post("/api/v1/readings", json=_payload(device_id="wf-c", pm2_5=110.0, pm10=140.0))
         aid = r1.json()["alert_evaluation"]["alert"]["alert_id"]
 
@@ -142,7 +142,7 @@ def test_workflow_c_recovery_moves_alert_to_history() -> None:
 
 def test_workflow_d_missing_and_invalid_readings_preserve_active_alert() -> None:
     clock = FakeClock()
-    with TestClient(create_app(alert_clock=clock)) as client:
+    with TestClient(create_app(alert_clock=clock, database_path=":memory:")) as client:
         r1 = client.post("/api/v1/readings", json=_payload(device_id="wf-d", pm2_5=150.0, pm10=180.0))
         aid = r1.json()["alert_evaluation"]["alert"]["alert_id"]
 
@@ -163,7 +163,7 @@ def test_workflow_d_missing_and_invalid_readings_preserve_active_alert() -> None
 
 def test_workflow_e_multiple_devices_strictly_isolated() -> None:
     clock = FakeClock()
-    with TestClient(create_app(alert_clock=clock)) as client:
+    with TestClient(create_app(alert_clock=clock, database_path=":memory:")) as client:
         r_a = client.post("/api/v1/readings", json=_payload(device_id="dev-1", pm2_5=100.0, pm10=120.0))
         r_b = client.post("/api/v1/readings", json=_payload(device_id="dev-2", pm2_5=150.0, pm10=190.0))
         id_a = r_a.json()["alert_evaluation"]["alert"]["alert_id"]
@@ -184,7 +184,7 @@ def test_workflow_e_multiple_devices_strictly_isolated() -> None:
 
 def test_workflow_f_acknowledgement_error_statuses_and_state() -> None:
     clock = FakeClock()
-    with TestClient(create_app(alert_clock=clock)) as client:
+    with TestClient(create_app(alert_clock=clock, database_path=":memory:")) as client:
         # Unknown ID
         assert client.post("/api/v1/alerts/no-such-id/acknowledge").status_code == 404
         # Blank-like whitespace ID

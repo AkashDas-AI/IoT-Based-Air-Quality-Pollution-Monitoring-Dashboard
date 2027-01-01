@@ -41,12 +41,12 @@ def _payload(
 
 
 def test_empty_store_latest_and_recent_return_200() -> None:
-    with TestClient(create_app()) as client:
+    with TestClient(create_app(database_path=":memory:")) as client:
         lat = client.get("/api/v1/readings/latest")
         assert lat.status_code == 200
         assert lat.json() == {
             "found": False,
-            "storage_mode": "in_memory_only",
+            "storage_mode": "sqlite",
             "data": None,
         }
 
@@ -56,13 +56,13 @@ def test_empty_store_latest_and_recent_return_200() -> None:
             "items": [],
             "count": 0,
             "limit": 50,
-            "storage_mode": "in_memory_only",
+            "storage_mode": "sqlite",
             "ordering": "oldest_to_newest",
         }
 
 
 def test_ingestion_stores_accepted_records_and_rejects_invalid() -> None:
-    with TestClient(create_app()) as client:
+    with TestClient(create_app(database_path=":memory:")) as client:
         # Invalid telemetry and malformed JSON must NOT enter storage
         assert client.post("/api/v1/readings", json=_payload(pm2_5=-5.0)).status_code == 422
         assert client.post("/api/v1/readings", content=b"{bad-json").status_code == 400
@@ -72,12 +72,12 @@ def test_ingestion_stores_accepted_records_and_rejects_invalid() -> None:
         r = client.post("/api/v1/readings", json=_payload(device_id="sim-1", pm2_5=45.0, pm10=60.0))
         assert r.status_code == 202
         body = r.json()
-        assert body["persisted"] is False
+        assert body["persisted"] is True
         assert body["alert_evaluation"]["action"] == "created"
 
         lat = client.get("/api/v1/readings/latest").json()
         assert lat["found"] is True
-        assert lat["storage_mode"] == "in_memory_only"
+        assert lat["storage_mode"] == "sqlite"
         assert lat["data"]["data"] == body["data"]
         assert lat["data"]["received_at"] == body["received_at"]
         assert lat["data"]["pollution_classification"] == body["pollution_classification"]
@@ -85,7 +85,7 @@ def test_ingestion_stores_accepted_records_and_rejects_invalid() -> None:
 
 
 def test_device_filtering_nullable_values_and_alert_recovery() -> None:
-    with TestClient(create_app()) as client:
+    with TestClient(create_app(database_path=":memory:")) as client:
         # Create active alert on dev-1
         client.post("/api/v1/readings", json=_payload(device_id="dev-1", pm2_5=150.0, pm10=180.0))
         # Valid reading on dev-2
@@ -105,7 +105,7 @@ def test_device_filtering_nullable_values_and_alert_recovery() -> None:
         assert client.get("/api/v1/alerts", params={"device_id": "dev-1"}).json()["count"] == 1
 
         lat_missing = client.get("/api/v1/readings/latest", params={"device_id": "unknown"}).json()
-        assert lat_missing == {"found": False, "storage_mode": "in_memory_only", "data": None}
+        assert lat_missing == {"found": False, "storage_mode": "sqlite", "data": None}
 
         # Good recovery still resolves alert
         client.post("/api/v1/readings", json=_payload(device_id="dev-1", pm1_0=5.0, pm2_5=10.0, pm10=15.0))
@@ -113,7 +113,7 @@ def test_device_filtering_nullable_values_and_alert_recovery() -> None:
 
 
 def test_recent_limit_validation_ordering_and_newest_window() -> None:
-    with TestClient(create_app(telemetry_max_records=100)) as client:
+    with TestClient(create_app(telemetry_max_records=100, database_path=":memory:")) as client:
         for i in range(6):
             client.post(
                 "/api/v1/readings",
@@ -139,10 +139,10 @@ def test_recent_limit_validation_ordering_and_newest_window() -> None:
 
 
 def test_separate_apps_isolate_telemetry_and_alerts_and_all_scenarios_work() -> None:
-    app_a = create_app(telemetry_max_records=20)
-    app_b = create_app(telemetry_max_records=20)
+    app_a = create_app(telemetry_max_records=20, database_path=":memory:")
+    app_b = create_app(telemetry_max_records=20, database_path=":memory:")
     with TestClient(app_a) as client_a, TestClient(app_b) as client_b:
-        assert app_a.state.telemetry_store is not app_b.state.telemetry_store
+        assert app_a.state.telemetry_repository is not app_b.state.telemetry_repository
         assert app_a.state.alert_engine is not app_b.state.alert_engine
 
         for scenario in list_scenarios():
@@ -154,4 +154,4 @@ def test_separate_apps_isolate_telemetry_and_alerts_and_all_scenarios_work() -> 
 
         health = client_a.get("/api/v1/health")
         assert health.status_code == 200
-        assert health.json()["persistence_implemented"] is False
+        assert health.json()["persistence_implemented"] is True

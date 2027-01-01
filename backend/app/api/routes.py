@@ -6,12 +6,19 @@ Project Author: Akash Das
 from __future__ import annotations
 
 import json
+import logging
+import sqlite3
 from typing import Any
 
 from fastapi import APIRouter, Query, Request, status
 from fastapi.responses import JSONResponse
 
 from ..core.config import Settings
+from ..db.telemetry_repository import (
+    STORAGE_MODE_SQLITE,
+    STORAGE_STATUS_PERSISTED_SQLITE,
+    TelemetryRepository,
+)
 from ..schemas.telemetry import (
     AlertAcknowledgementApiResponse,
     AlertEvaluationApiResponse,
@@ -35,8 +42,8 @@ from ..services.ingestion import (
     evaluate_ingested_telemetry,
     process_telemetry_payload,
 )
-from ..services.telemetry_store import InMemoryTelemetryStore, STORAGE_MODE_IN_MEMORY
 
+logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/v1", tags=["telemetry"])
 
 
@@ -50,14 +57,14 @@ def _get_alert_engine(request: Request) -> PollutionAlertEngine:
     return engine
 
 
-def _get_telemetry_store(request: Request) -> InMemoryTelemetryStore:
-    store = getattr(request.app.state, "telemetry_store", None)
-    if not isinstance(store, InMemoryTelemetryStore):
+def _get_telemetry_repository(request: Request) -> TelemetryRepository:
+    repo = getattr(request.app.state, "telemetry_repository", None)
+    if not isinstance(repo, TelemetryRepository):
         raise RuntimeError(
-            "InMemoryTelemetryStore is not initialized on application state. "
+            "TelemetryRepository is not initialized on application state. "
             "Ensure the FastAPI lifespan context has started."
         )
-    return store
+    return repo
 
 
 def _reject_non_finite_constant(token: str) -> Any:
@@ -65,15 +72,25 @@ def _reject_non_finite_constant(token: str) -> Any:
 
 
 @router.get("/health", response_model=HealthResponse)
-def health_check() -> HealthResponse:
-    """Report API availability honestly (persistence not implemented yet)."""
+def health_check(request: Request) -> HealthResponse:
+    """Report API & SQLite telemetry availability honestly (alerts still in-memory)."""
     settings = Settings.from_env()
+    repo = getattr(request.app.state, "telemetry_repository", None)
+    if isinstance(repo, TelemetryRepository) and repo.ping():
+        return HealthResponse(
+            status="ok",
+            service=settings.app_name,
+            version=settings.app_version,
+            persistence_implemented=True,
+            database_status="sqlite_telemetry_operational_alerts_in_memory",
+            timestamp=current_utc_timestamp(),
+        )
     return HealthResponse(
-        status="ok",
+        status="degraded",
         service=settings.app_name,
         version=settings.app_version,
-        persistence_implemented=False,
-        database_status="not_implemented",
+        persistence_implemented=True,
+        database_status="unavailable",
         timestamp=current_utc_timestamp(),
     )
 
@@ -149,24 +166,37 @@ async def ingest_reading(request: Request) -> JSONResponse:
         )
 
     alert_engine = _get_alert_engine(request)
-    telemetry_store = _get_telemetry_store(request)
+    telemetry_repo = _get_telemetry_repository(request)
     classification, readiness = evaluate_ingested_telemetry(result.data, received_at)
+
+    try:
+        telemetry_repo.insert(
+            data=result.data,
+            received_at=received_at,
+            pollution_classification=classification.to_dict(),
+            official_aqi_readiness=readiness.to_dict(),
+        )
+    except sqlite3.Error:
+        logger.exception("Failed to persist telemetry reading to SQLite.")
+        return JSONResponse(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            content={
+                "status": "error",
+                "persisted": False,
+                "detail": "Failed to persist telemetry reading.",
+            },
+        )
+
     alert_eval = evaluate_ingested_alerts(result.data, classification, received_at, alert_engine)
     accepted = IngestionAcceptedResponse(
         status="accepted",
-        persisted=False,
-        storage_status="not_persisted_in_memory_only",
+        persisted=True,
+        storage_status=STORAGE_STATUS_PERSISTED_SQLITE,
         received_at=received_at,
         data=result.data,
         pollution_classification=PollutionClassificationResponse(**classification.to_dict()),
         official_aqi_readiness=OfficialAqiReadinessResponse(**readiness.to_dict()),
         alert_evaluation=AlertEvaluationApiResponse(**alert_eval.to_dict()),
-    )
-    telemetry_store.add(
-        data=result.data,
-        received_at=received_at,
-        pollution_classification=classification.to_dict(),
-        official_aqi_readiness=readiness.to_dict(),
     )
     return JSONResponse(status_code=status.HTTP_202_ACCEPTED, content=accepted.model_dump())
 
@@ -176,19 +206,19 @@ def get_latest_reading(
     request: Request,
     device_id: str | None = Query(default=None),
 ) -> LatestTelemetryResponse:
-    """Return the most recently accepted in-memory telemetry snapshot."""
-    store = _get_telemetry_store(request)
-    record = store.get_latest(device_id=device_id)
+    """Return the most recently persisted SQLite telemetry snapshot."""
+    repo = _get_telemetry_repository(request)
+    record = repo.get_latest(device_id=device_id)
     if record is None:
         return LatestTelemetryResponse(
             found=False,
-            storage_mode=STORAGE_MODE_IN_MEMORY,
+            storage_mode=STORAGE_MODE_SQLITE,
             data=None,
         )
     snapshot = TelemetryRecordSnapshot(**record.to_dict())
     return LatestTelemetryResponse(
         found=True,
-        storage_mode=STORAGE_MODE_IN_MEMORY,
+        storage_mode=STORAGE_MODE_SQLITE,
         data=snapshot,
     )
 
@@ -199,15 +229,15 @@ def get_recent_readings(
     limit: int = Query(default=50, ge=1, le=100),
     device_id: str | None = Query(default=None),
 ) -> RecentTelemetryResponse:
-    """Return up to ``limit`` newest in-memory snapshots ordered oldest to newest."""
-    store = _get_telemetry_store(request)
-    records = store.get_recent(limit=limit, device_id=device_id)
+    """Return up to ``limit`` newest SQLite snapshots ordered oldest to newest."""
+    repo = _get_telemetry_repository(request)
+    records = repo.get_recent(limit=limit, device_id=device_id)
     items = [TelemetryRecordSnapshot(**r.to_dict()) for r in records]
     return RecentTelemetryResponse(
         items=items,
         count=len(items),
         limit=limit,
-        storage_mode=STORAGE_MODE_IN_MEMORY,
+        storage_mode=STORAGE_MODE_SQLITE,
         ordering="oldest_to_newest",
     )
 

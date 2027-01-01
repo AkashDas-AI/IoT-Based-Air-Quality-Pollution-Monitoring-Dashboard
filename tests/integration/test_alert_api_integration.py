@@ -61,8 +61,8 @@ def _payload(
 
 
 def test_app_lifecycle_and_isolated_engine_instances() -> None:
-    app_a = create_app()
-    app_b = create_app()
+    app_a = create_app(database_path=":memory:")
+    app_b = create_app(database_path=":memory:")
 
     with TestClient(app_a) as client_a, TestClient(app_b) as client_b:
         assert app_a.state.alert_engine is not app_b.state.alert_engine
@@ -98,11 +98,11 @@ def test_ingestion_creates_expected_severity_alerts(
     expected_sev: str,
     expected_rule: str,
 ) -> None:
-    with TestClient(create_app()) as client:
+    with TestClient(create_app(database_path=":memory:")) as client:
         r = client.post("/api/v1/readings", json=_payload(pm2_5=pm2_5, pm10=pm10))
         assert r.status_code == 202
         body = r.json()
-        assert body["persisted"] is False
+        assert body["persisted"] is True
         assert body["official_aqi_readiness"]["official_aqi_available"] is False
         ae = body["alert_evaluation"]
         assert ae["action"] == "created"
@@ -116,7 +116,7 @@ def test_ingestion_creates_expected_severity_alerts(
 def test_lifecycle_suppression_escalation_deescalation_ack_and_recovery() -> None:
     clock = FakeClock()
     cfg = AlertConfig(default_cooldown_seconds=300, max_history_entries=50)
-    app = create_app(alert_config=cfg, alert_clock=clock)
+    app = create_app(alert_config=cfg, alert_clock=clock, database_path=":memory:")
 
     with TestClient(app) as client:
         # Initially empty
@@ -209,7 +209,7 @@ def test_lifecycle_suppression_escalation_deescalation_ack_and_recovery() -> Non
 
 
 def test_mq_signals_and_invalid_telemetry_do_not_trigger_alerts() -> None:
-    with TestClient(create_app()) as client:
+    with TestClient(create_app(database_path=":memory:")) as client:
         # High MQ-135/MQ-2 with Good PM -> no alert
         r_mq = client.post(
             "/api/v1/readings",
@@ -228,13 +228,13 @@ def test_mq_signals_and_invalid_telemetry_do_not_trigger_alerts() -> None:
         # Health endpoint remains functional and honest
         health = client.get("/api/v1/health")
         assert health.status_code == 200
-        assert health.json()["persistence_implemented"] is False
-        assert health.json()["database_status"] == "not_implemented"
+        assert health.json()["persistence_implemented"] is True
+        assert health.json()["database_status"] == "sqlite_telemetry_operational_alerts_in_memory"
 
 
 def test_resolved_history_ordering_is_oldest_to_newest() -> None:
     clock = FakeClock()
-    app = create_app(alert_clock=clock)
+    app = create_app(alert_clock=clock, database_path=":memory:")
     with TestClient(app) as client:
         ids: list[str] = []
         for _ in range(3):
@@ -258,7 +258,7 @@ def test_all_five_simulator_scenarios_full_integration() -> None:
         "temp_humidity_variation": "no_alert",
     }
     for scenario in ("normal", "moderate", "hazardous", "smoke_event", "temp_humidity_variation"):
-        with TestClient(create_app()) as client:
+        with TestClient(create_app(database_path=":memory:")) as client:
             cfg = SimulatorConfig(scenario=scenario, seed=42)
             record = TelemetryAssembler(cfg).next_record().to_dict()
             r = client.post("/api/v1/readings", json=record)

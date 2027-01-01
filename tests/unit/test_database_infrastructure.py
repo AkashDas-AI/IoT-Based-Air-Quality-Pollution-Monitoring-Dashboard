@@ -139,5 +139,5 @@ def test_fastapi_lifespan_initializes_db_and_keeps_honest_health(tmp_path: Path)
         h = client.get("/api/v1/health")
         assert h.status_code == 200
         # Health MUST remain honest: CRUD persistence is NOT implemented yet
-        assert h.json()["persistence_implemented"] is False
-        assert h.json()["database_status"] == "not_implemented"
+        assert h.json()["persistence_implemented"] is True
+        assert h.json()["database_status"] == "sqlite_telemetry_operational_alerts_in_memory"
