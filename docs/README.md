@@ -60,6 +60,7 @@ All technical documentation lives exclusively inside `docs/`.
 - [HARDWARE_AND_CIRCUIT_DESIGN.md](HARDWARE_AND_CIRCUIT_DESIGN.md) — ESP32 specifications, planned sensor inventory, circuit block diagram, GPIO pin assignment matrix, electrical protection notes, and hardware limitations.
 
 ### Sensors, Calibration, and Virtual Simulation
+- [SENSOR_AND_COMPONENT_SELECTION_CRITERIA.md](SENSOR_AND_COMPONENT_SELECTION_CRITERIA.md) — Phase 2 selection criteria for sensors, controller/communication, software components, accuracy rules, and evaluation checklist.
 - [SENSOR_DATA_AND_CALIBRATION.md](SENSOR_DATA_AND_CALIBRATION.md) — Environmental measurement acquisition, signal processing pipeline, calibration procedures, and baseline records register.
 - [VIRTUAL_SENSOR_SIMULATION.md](VIRTUAL_SENSOR_SIMULATION.md) — Software-based virtual sensor simulation, scenario/fault profiles, and configuration controls.
 
