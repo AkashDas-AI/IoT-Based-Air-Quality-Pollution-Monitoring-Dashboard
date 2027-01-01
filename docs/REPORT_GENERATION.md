@@ -2,7 +2,7 @@
 
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
-- **Status:** Phase 9 – Task 2 CSV & Task 3 TXT Report Services **IMPLEMENTED – TESTED** (API routes & dashboard controls not implemented yet)
+- **Status:** Phase 9 – Task 4 FastAPI Report Download Endpoints **IMPLEMENTED – TESTED** (Streamlit download controls pending Task 5)
 - **Last Updated:** 2027-01-01
 
 ---
@@ -55,7 +55,9 @@ Every air-quality report record must support the following fields:
   - `backend/app/db/alert_repository.py` — read-only `get_summary_for_report()` counting distinct alerts from `alerts` (`triggered_at`) separately from lifecycle events in `alert_events` (`event_timestamp`) to prevent double-counting.
   - `backend/app/services/report_generator.py` — `generate_telemetry_summary_txt()` producing UTF-8 6-section plain-text summary reports (`A–F`) with explicit `Persisted`/`Derived`/`Unavailable` classification provenance and `Official CPCB AQI: UNAVAILABLE`.
   - `tests/unit/test_txt_report_generator.py` — `5` unit test functions covering empty datasets, NULL/`N/A` stats, provenance derivation, alert filtering without double-counting, `MAX_REPORT_ROWS`, and DB error handling.
-- **Not Yet Implemented:** FastAPI `/api/v1/reports/*` endpoints, Streamlit download buttons, and optional PDF export.
+  - `backend/app/api/routes.py` — `GET /api/v1/reports/telemetry.csv` (`StreamingResponse`, `text/csv; charset=utf-8`) and `GET /api/v1/reports/summary.txt` (`text/plain; charset=utf-8`), with centralized `422` / `413` / safe `500` mapping and `Content-Disposition`, `X-Content-Type-Options: nosniff`, `X-Report-Time-Field: received_at`, `X-Report-Record-Count` headers.
+  - `tests/integration/test_report_api.py` — `3` integration test functions covering empty/populated CSV & TXT downloads, headers, formula protection over HTTP, filename sanitization, `422` / `413` / safe `500`, and existing API compatibility.
+- **Not Yet Implemented:** Streamlit dashboard report download controls (Phase 9 – Task 5) and optional PDF export.
 
 ---
 

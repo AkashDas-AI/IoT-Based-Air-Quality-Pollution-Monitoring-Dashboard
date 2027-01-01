@@ -2,7 +2,7 @@
 
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
-- **Status:** Phase 8 – Task 6 End-to-End Persistence Verified (`223/223` passing)
+- **Status:** Phase 9 – Task 4 Implemented (CSV & TXT Report Download Endpoints Operational)
 - **Last Updated:** 2027-01-01
 
 ---
@@ -25,6 +25,8 @@ This document defines the planned **FastAPI HTTP REST** API surface connecting p
 | **Alerts (v1)** | `GET` | `/api/v1/alerts` | List open (`active` & `acknowledged`) SQLite pollution alerts (`storage_mode: "sqlite"`, optional `?device_id=`) | **Implemented & Tested** |
 | **Alerts (v1)** | `GET` | `/api/v1/alerts/history` | List resolved SQLite alerts (`storage_mode: "sqlite"`, `oldest_to_newest`, optional `?device_id=`) | **Implemented & Tested** |
 | **Alerts (v1)** | `POST` | `/api/v1/alerts/{alert_id}/acknowledge` | Acknowledge active alert (`200`/`400`/`404`/`409`) | **Implemented & Tested** |
+| **Report CSV (v1)** | `GET` | `/api/v1/reports/telemetry.csv` | Stream persisted SQLite telemetry as UTF-8 17-column CSV (`text/csv; charset=utf-8`, attachment, optional `?device_id=`, inclusive UTC `?start_time=`/`?end_time=`, `422`/`413`/`500`) | **Implemented & Tested** |
+| **Report TXT (v1)** | `GET` | `/api/v1/reports/summary.txt` | Return UTF-8 plain-text telemetry & alert summary (`text/plain; charset=utf-8`, attachment, optional `?device_id=`, inclusive UTC `?start_time=`/`?end_time=`, `422`/`413`/`500`) | **Implemented & Tested** |
 | **Health** | `GET` | `/api/health` | Legacy planned alias | Planned |
 | **Ingestion** | `POST` | `/api/telemetry` | Ingest telemetry payload from ESP32 or virtual simulator | Planned |
 | **Telemetry** | `GET` | `/api/telemetry/latest` | Fetch latest readings across devices or by `device_id` | Planned |

@@ -12,7 +12,7 @@ import sqlite3
 from typing import Any
 
 from fastapi import APIRouter, Query, Request, status
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response, StreamingResponse
 
 from ..core.config import Settings
 from ..db.alert_repository import AlertRepository
@@ -45,6 +45,14 @@ from ..services.ingestion import (
     evaluate_ingested_alerts,
     evaluate_ingested_telemetry,
     process_telemetry_payload,
+)
+from ..services.report_generator import (
+    ReportSizeLimitExceededError,
+    ReportValidationError,
+    build_report_filename,
+    generate_telemetry_summary_txt,
+    iter_telemetry_csv_chunks,
+    validate_export_filters,
 )
 
 logger = logging.getLogger(__name__)
@@ -492,3 +500,141 @@ def acknowledge_alert_endpoint(alert_id: str, request: Request) -> JSONResponse:
     }
     http_status = status_map.get(ack.status, status.HTTP_500_INTERNAL_SERVER_ERROR)
     return JSONResponse(status_code=http_status, content=payload)
+
+
+def _report_error_response(exc: Exception) -> JSONResponse:
+    """Map report-generation exceptions to safe, predictable HTTP responses."""
+    if isinstance(exc, ReportValidationError):
+        err = ValidationErrorResponse(
+            detail="Invalid report query parameters.",
+            errors=[
+                ValidationErrorItem(
+                    field="query",
+                    code="INVALID_REPORT_FILTER",
+                    category="metadata",
+                    message=str(exc),
+                )
+            ],
+        )
+        return JSONResponse(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            content=err.model_dump(),
+        )
+    if isinstance(exc, ReportSizeLimitExceededError):
+        return JSONResponse(
+            status_code=status.HTTP_413_CONTENT_TOO_LARGE,
+            content={
+                "status": "error",
+                "detail": str(exc),
+                "row_count": exc.row_count,
+                "max_rows": exc.max_rows,
+            },
+        )
+    logger.exception("Failed to generate report from SQLite.")
+    return JSONResponse(
+        status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+        content={"status": "error", "detail": "Failed to generate report."},
+    )
+
+
+@router.get(
+    "/reports/telemetry.csv",
+    tags=["reports"],
+    responses={
+        status.HTTP_413_CONTENT_TOO_LARGE: {"description": "Export exceeds MAX_REPORT_ROWS."},
+        status.HTTP_422_UNPROCESSABLE_CONTENT: {"model": ValidationErrorResponse},
+        status.HTTP_500_INTERNAL_SERVER_ERROR: {"description": "Database or report generation failure."},
+    },
+)
+def export_telemetry_csv(
+    request: Request,
+    device_id: str | None = Query(default=None),
+    start_time: str | None = Query(default=None),
+    end_time: str | None = Query(default=None),
+) -> Response:
+    """Stream persisted SQLite telemetry as a UTF-8 CSV attachment (17 columns)."""
+    tel_repo = _get_telemetry_repository(request)
+    try:
+        norm_device, norm_start, norm_end, limit = validate_export_filters(
+            device_id=device_id,
+            start_time=start_time,
+            end_time=end_time,
+        )
+        row_count = tel_repo.count_for_export(
+            device_id=norm_device,
+            start_time=norm_start,
+            end_time=norm_end,
+        )
+        if row_count > limit:
+            raise ReportSizeLimitExceededError(row_count=row_count, max_rows=limit)
+        filename = build_report_filename(
+            device_id=norm_device,
+            start_time=norm_start,
+            end_time=norm_end,
+            extension="csv",
+        )
+    except (ReportValidationError, ReportSizeLimitExceededError, sqlite3.Error) as exc:
+        return _report_error_response(exc)
+
+    headers = {
+        "Content-Disposition": f'attachment; filename="{filename}"',
+        "X-Content-Type-Options": "nosniff",
+        "X-Report-Time-Field": "received_at",
+        "X-Report-Record-Count": str(row_count),
+    }
+    stream = iter_telemetry_csv_chunks(
+        tel_repo,
+        device_id=norm_device,
+        start_time=norm_start,
+        end_time=norm_end,
+        max_rows=limit,
+    )
+    return StreamingResponse(
+        stream,
+        status_code=status.HTTP_200_OK,
+        media_type="text/csv; charset=utf-8",
+        headers=headers,
+    )
+
+
+@router.get(
+    "/reports/summary.txt",
+    tags=["reports"],
+    responses={
+        status.HTTP_413_CONTENT_TOO_LARGE: {"description": "Report exceeds MAX_REPORT_ROWS."},
+        status.HTTP_422_UNPROCESSABLE_CONTENT: {"model": ValidationErrorResponse},
+        status.HTTP_500_INTERNAL_SERVER_ERROR: {"description": "Database or report generation failure."},
+    },
+)
+def export_summary_txt(
+    request: Request,
+    device_id: str | None = Query(default=None),
+    start_time: str | None = Query(default=None),
+    end_time: str | None = Query(default=None),
+) -> Response:
+    """Return a UTF-8 plain-text telemetry and alert summary report attachment."""
+    tel_repo = _get_telemetry_repository(request)
+    alert_repo = _get_alert_repository(request)
+    try:
+        report_text, row_count, filename = generate_telemetry_summary_txt(
+            tel_repo,
+            alert_repo,
+            device_id=device_id,
+            start_time=start_time,
+            end_time=end_time,
+        )
+    except (ReportValidationError, ReportSizeLimitExceededError, sqlite3.Error) as exc:
+        return _report_error_response(exc)
+
+    headers = {
+        "Content-Disposition": f'attachment; filename="{filename}"',
+        "X-Content-Type-Options": "nosniff",
+        "X-Report-Time-Field": "received_at",
+        "X-Report-Record-Count": str(row_count),
+    }
+    return Response(
+        content=report_text.encode("utf-8"),
+        status_code=status.HTTP_200_OK,
+        media_type="text/plain; charset=utf-8",
+        headers=headers,
+    )
