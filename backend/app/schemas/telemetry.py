@@ -68,6 +68,67 @@ class OfficialAqiReadinessResponse(BaseModel):
     evaluated_at: str
 
 
+class AlertRecordResponse(BaseModel):
+    """Serialized immutable pollution alert record (notification_status='not_sent')."""
+
+    alert_id: str
+    device_id: str
+    source_type: str
+    severity: str
+    severity_rank: int
+    pollution_category: str
+    triggering_pollutant_values: dict[str, float | None]
+    unit: str
+    triggered_at: str
+    message: str
+    status: str
+    acknowledged_at: str | None
+    resolved_at: str | None
+    rule_id: str
+    notification_status: str = Field(default="not_sent")
+    last_observed_at: str
+    suppression_count: int
+
+
+class AlertEvaluationApiResponse(BaseModel):
+    """Result of evaluating a validated Phase 5 classification against the alert engine."""
+
+    action: str
+    alert: AlertRecordResponse | None
+    created: bool
+    suppressed: bool
+    cooldown_active: bool
+    message: str
+    evaluated_at: str
+
+
+class AlertListResponse(BaseModel):
+    """Open (active and acknowledged) in-memory pollution alerts."""
+
+    alerts: list[AlertRecordResponse]
+    count: int
+    storage_mode: str = Field(default="in_memory_only")
+
+
+class AlertHistoryResponse(BaseModel):
+    """Bounded in-memory resolved pollution alert history."""
+
+    alerts: list[AlertRecordResponse]
+    count: int
+    ordering: str = Field(default="oldest_to_newest")
+    max_history_entries: int
+    storage_mode: str = Field(default="in_memory_only")
+
+
+class AlertAcknowledgementApiResponse(BaseModel):
+    """Result of acknowledging a pollution alert."""
+
+    status: str
+    alert: AlertRecordResponse | None
+    message: str
+    processed_at: str
+
+
 class IngestionAcceptedResponse(BaseModel):
     """Acknowledgement body for validated telemetry (NOT durably persisted yet)."""
 
@@ -78,3 +139,4 @@ class IngestionAcceptedResponse(BaseModel):
     data: dict[str, Any]
     pollution_classification: PollutionClassificationResponse
     official_aqi_readiness: OfficialAqiReadinessResponse
+    alert_evaluation: AlertEvaluationApiResponse

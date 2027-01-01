@@ -16,6 +16,8 @@ from typing import Any
 
 from simulator.validation import ValidationResult, validate_record
 
+from ..schemas.alerts import AlertEvaluationResult
+from .alert_engine import PollutionAlertEngine
 from .aqi_readiness import REQUIRED_AVERAGING_PERIODS, AqiReadinessResult, evaluate_aqi_readiness
 from .pollution_classifier import ClassificationResult, classify_pollution
 
@@ -60,3 +62,22 @@ def evaluate_ingested_telemetry(
 
     readiness = evaluate_aqi_readiness(pollutant_windows, evaluated_at=received_at)
     return classification, readiness
+
+
+def evaluate_ingested_alerts(
+    validated_data: Mapping[str, Any],
+    classification: ClassificationResult,
+    received_at: str,
+    alert_engine: PollutionAlertEngine,
+) -> AlertEvaluationResult:
+    """Evaluate a validated Phase 5 classification in the app-owned alert engine.
+
+    Uses only project-defined classification output — never official AQI
+    readiness or raw MQ-135/MQ-2 signals.
+    """
+    return alert_engine.process_classification(
+        device_id=validated_data["device_id"],
+        source_type=validated_data["source_type"],
+        classification=classification,
+        observed_at=received_at,
+    )
