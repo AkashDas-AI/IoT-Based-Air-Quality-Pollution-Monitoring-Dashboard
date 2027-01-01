@@ -4,7 +4,7 @@
 - **Author:** Akash Das
 - **Documentation Directory:** `docs/`
 - **Main Entry Point:** [README.md](README.md)
-- **Current Status:** Phase 2 – Task 3 READY FOR REVIEW (Controller & Communication Selected; Task 4 Not Started)
+- **Current Status:** Phase 2 – Task 4 READY FOR REVIEW (Software Components Finalized; Task 5 Not Started)
 - **Last Updated:** 2027-01-01
 
 ---
@@ -24,6 +24,7 @@ This directory is the single source of truth for all technical documentation of 
 | [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md) | Project goals, scope, authorship, and ten-phase development roadmap | Baseline Ready |
 | [SYSTEM_ARCHITECTURE.md](SYSTEM_ARCHITECTURE.md) | Layered system architecture, component interactions, and deployment view | Baseline Ready |
 | [CONTROLLER_AND_COMMUNICATION_ARCHITECTURE.md](CONTROLLER_AND_COMMUNICATION_ARCHITECTURE.md) | Python simulator & future ESP32 selection, HTTP REST/Wi-Fi protocol, shared JSON contract, deferred alternatives | READY FOR REVIEW |
+| [SOFTWARE_COMPONENT_SELECTION.md](SOFTWARE_COMPONENT_SELECTION.md) | Finalized simulation and software component responsibilities, integration flow, scenarios, and config requirements | READY FOR REVIEW |
 | [HARDWARE_AND_CIRCUIT_DESIGN.md](HARDWARE_AND_CIRCUIT_DESIGN.md) | ESP32 and sensor specs, circuit design, GPIO pin assignments, power, and hardware limitations | Planned |
 | [SENSOR_AND_COMPONENT_SELECTION_CRITERIA.md](SENSOR_AND_COMPONENT_SELECTION_CRITERIA.md) | Phase 2 sensor, controller, communication, and software selection criteria with evaluation checklist | READY FOR REVIEW |
 | [SELECTED_SENSORS_AND_SPECIFICATIONS.md](SELECTED_SENSORS_AND_SPECIFICATIONS.md) | Finalized sensor evaluations (PMS5003, MQ-135, MQ-2, DHT22), specs, comparison, simulation equivalents, and references | READY FOR REVIEW |
@@ -49,7 +50,7 @@ This directory is the single source of truth for all technical documentation of 
 | Phase | Phase Name | Status | Primary Docs Updated |
 | --- | --- | --- | --- |
 | Phase 1 | Environment Setup | READY FOR REVIEW (Simulation-First) | `CONFIGURATION_AND_DEPENDENCIES.md`, `EXECUTION_LOG.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `DEBUGGING_AND_KNOWN_ISSUES.md`, `PROJECT_CONTEXT.md`, `PROJECT_OVERVIEW.md`, `README.md`, `GIT_WORKFLOW.md` |
-| Phase 2 | Sensor and Component Selection | Task 3 READY FOR REVIEW (Task 4 Not Started) | `SENSOR_AND_COMPONENT_SELECTION_CRITERIA.md`, `SELECTED_SENSORS_AND_SPECIFICATIONS.md`, `CONTROLLER_AND_COMMUNICATION_ARCHITECTURE.md`, `README.md`, `DOCUMENTATION_INDEX.md`, `EXECUTION_LOG.md` |
+| Phase 2 | Sensor and Component Selection | Task 4 READY FOR REVIEW (Task 5 Not Started) | `SENSOR_AND_COMPONENT_SELECTION_CRITERIA.md`, `SELECTED_SENSORS_AND_SPECIFICATIONS.md`, `CONTROLLER_AND_COMMUNICATION_ARCHITECTURE.md`, `SOFTWARE_COMPONENT_SELECTION.md`, `README.md`, `DOCUMENTATION_INDEX.md`, `EXECUTION_LOG.md` |
 | Phase 3 | Circuit Design and Simulation | Not Started | Pending |
 | Phase 4 | Sensor Data Reading | Not Started | Pending |
 | Phase 5 | AQI and Pollution Threshold Logic | Not Started | Pending |
