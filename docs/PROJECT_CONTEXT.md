@@ -3,7 +3,7 @@
 - **Project Title:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Project Author:** Akash Das
 - **Category:** Internet of Things (IoT), Environmental Monitoring, Embedded Systems, Python Development, Data Analytics, and Dashboard Development
-- **Current Phase:** Phase 4 – Sensor Data Reading (**READY FOR OWNER REVIEW**; Phase 5 Not Started)
+- **Current Phase:** Phase 5 – AQI and Pollution Threshold Logic (**READY FOR OWNER REVIEW**; Phase 6 Not Started)
 - **Last Updated:** 2027-01-01
 
 ---
@@ -19,8 +19,8 @@ Develop an end-to-end IoT-based air quality and pollution monitoring system that
 1. **Phase 1 – Environment Setup:** Python 3.11, `.venv`, baseline dependencies, SQLite support, VS Code, Git/local repo, directory structure, and verification. *(Completed – **READY FOR REVIEW** under simulation-first policy; Arduino IDE & ESP32 deferred to future physical version)*
 2. **Phase 2 – Sensor and Component Selection:** Selection criteria, PMS5003/MQ-135/MQ-2/DHT22 specs, Python simulator & future ESP32 family, HTTP REST/JSON contract, software components, and Task 6 comprehensive audit. *(Audited — see `PHASE_TWO_AUDIT_REPORT.md`)*
 3. **Phase 3 – Circuit Design and Simulation:** `ESP32-DevKitC V4` (`ESP32-WROOM-32E-N4`) selection, GPIO mapping (`16/17/34/35/23`), `5V/2A` power architecture, complete circuit diagrams, simulation/verification strategy, and Task 6 audit. *(Closed / Approved — see `PHASE_THREE_AUDIT_REPORT.md`)*
-4. **Phase 4 – Sensor Data Reading:** Virtual sensor acquisition, validation, monotonic interval scheduler, HTTPX transport, FastAPI `v1` health/ingestion (`persisted: false`), scenario tests (`62 passed`), and Task 6 audit. *(**READY FOR OWNER REVIEW**; Phase 5 Not Started)*
-5. **Phase 5 – AQI and Pollution Threshold Logic:** Data validation, threshold configuration, PM2.5/PM10 interpretation, CPCB National AQI methodology where valid, educational vs. official classification separation, invalid-reading handling. *(Not Started)*
+4. **Phase 4 – Sensor Data Reading:** Virtual sensor acquisition, validation, monotonic interval scheduler, HTTPX transport, FastAPI `v1` health/ingestion (`persisted: false`), scenario tests (`62 passed`), and Task 6 audit. *(Closed / Approved — see `PHASE_FOUR_AUDIT_REPORT.md`)*
+5. **Phase 5 – AQI and Pollution Threshold Logic:** Project-defined PM2.5/PM10 classification engine, immutable thresholds, official CPCB AQI data-readiness evaluator (no numeric AQI calculated), FastAPI integration, E2E validation (`132 passed`), and Task 6 audit. *(**READY FOR OWNER REVIEW** — see `PHASE_FIVE_AUDIT_REPORT.md`; Phase 6 Not Started)*
 6. **Phase 6 – Alert Generation:** Threshold alerts, warning levels, alert history, dashboard warnings, optional LED/buzzer alerts, cooldowns, duplicate prevention. *(Not Started)*
 7. **Phase 7 – Dashboard Integration:** Streamlit dashboard, current readings, PM2.5/PM10, temperature/humidity, gas sensor response, pollution status, alerts, device status, auto-refresh. *(Not Started)*
 8. **Phase 8 – Data Logging:** SQLite database, schema, timestamps, device ID, historical readings, alert history, validation and integrity. *(Not Started)*
@@ -62,6 +62,6 @@ Develop an end-to-end IoT-based air quality and pollution monitoring system that
 
 ## Current Execution Boundary
 
-- **Completed:** Phase 1 (environment inspection, `.venv`, `requirements.txt`, baseline Python packages, 18 organizational directories with `.gitkeep`, root `README.md`, `.gitignore` hygiene, and local Git commits).
-- **Not Authorized Yet:** Phase 2 (sensor & component selection) and any application code implementation.
-- **Code Status:** Zero firmware, simulator, backend, database, or dashboard source code exists yet.
+- **Completed:** Phases 1–4 closed/approved; Phase 5 Tasks 1–6 implemented, validated (`132 passed, 15 upstream warnings`), and audited (**READY FOR OWNER REVIEW**).
+- **Not Authorized Yet:** Phase 6 (Alert Generation) and any SQLite persistence, official numeric AQI calculation, Streamlit dashboard, Plotly charts, report exports, or ESP32 firmware implementation.
+- **Code Status:** `simulator/` and `backend/` ingestion + classification + AQI readiness modules exist and are tested; no SQLite persistence, alerts, dashboard UI, or ESP32 firmware exists yet.

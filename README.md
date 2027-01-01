@@ -1,7 +1,7 @@
 # IoT-Based Air Quality & Pollution Monitoring Dashboard
 
 **Author:** Akash Das  
-**Status:** Under Development — Phase 4 (Sensor Data Reading — READY FOR OWNER REVIEW; Phase 5 Not Started)  
+**Status:** Under Development — Phase 5 (AQI and Pollution Threshold Logic — READY FOR OWNER REVIEW; Phase 6 Not Started)  
 **Repository Mode:** Local Git Repository (`main` branch; not yet published to GitHub)
 
 ---
@@ -10,7 +10,7 @@
 
 The **IoT-Based Air Quality & Pollution Monitoring Dashboard** is a modular Internet of Things (IoT) platform designed to collect environmental measurements through either physical ESP32-connected sensors or a Python virtual sensor simulator, process and validate readings through a FastAPI backend, evaluate configured pollution thresholds and alerts, store historical telemetry in SQLite, and present live insights, trends, and downloadable reports through a local Streamlit + Plotly dashboard.
 
-> **Current Status:** This application is currently **under development**. Phases 1–3 are complete/closed, and **Phase 4 (Sensor Data Reading — virtual simulator, validation, scheduler, HTTPX transport, and FastAPI `v1` health/ingestion endpoints) is implemented, tested (`62 passed`), and READY FOR OWNER REVIEW**. SQLite persistence, AQI/alert engine, Streamlit dashboard, reporting, and physical ESP32 firmware have **not** been implemented yet.
+> **Current Status:** This application is currently **under development**. Phases 1–4 are complete/closed, and **Phase 5 (AQI and Pollution Threshold Logic — project-defined PM2.5/PM10 classification engine, official CPCB AQI data-readiness evaluator, and FastAPI ingestion integration) is implemented, tested (`132 passed`), and READY FOR OWNER REVIEW**. SQLite persistence, official numeric AQI calculation, alert engine, Streamlit dashboard, reporting, and physical ESP32 firmware have **not** been implemented yet.
 
 ---
 

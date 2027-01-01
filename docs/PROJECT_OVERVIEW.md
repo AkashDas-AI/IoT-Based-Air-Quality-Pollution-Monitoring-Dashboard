@@ -2,7 +2,7 @@
 
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
-- **Status:** Phase 4 – READY FOR OWNER REVIEW (Simulation-First Policy; Phase 5 Not Started)
+- **Status:** Phase 5 – READY FOR OWNER REVIEW (Simulation-First Policy; Phase 6 Not Started)
 - **Last Updated:** 2027-01-01
 
 ---
@@ -40,12 +40,9 @@ The **IoT-Based Air Quality & Pollution Monitoring Dashboard** is an end-to-end 
 - Execution logs, testing/validation reports, debugging records, and known issues tracking.
 
 ### Current Baseline
-- Phase 1 environment setup has been completed.
-- Required Python dependencies have been installed and verified in the project virtual environment (`.venv/`).
-- The modular project directory structure has been established.
-- Application implementation has not yet started.
-- Development is currently in Phase 2 – Sensor and Component Selection (Task 1 completed; Task 2 not started).
-- The project remains simulation-first, with physical hardware and ESP32 firmware implementation deferred to a future extension.
+- Phases 1–4 are complete/closed under the simulation-first policy (`.venv/`, dependencies, modular project structure, virtual simulator, validation, scheduler, HTTPX transport, and FastAPI `v1` health/ingestion endpoints).
+- Phase 5 (AQI and Pollution Threshold Logic — project-defined PM2.5/PM10 classifier, official CPCB AQI data-readiness evaluator, FastAPI integration, E2E validation, and Task 6 audit) is implemented, tested (`132 passed, 15 upstream warnings`), and **READY FOR OWNER REVIEW**.
+- SQLite persistence, official numeric AQI calculation, alert engine, Streamlit dashboard, Plotly charts, report exports, and physical ESP32 firmware have **not** been implemented yet.
 
 ---
 
@@ -56,8 +53,8 @@ The **IoT-Based Air Quality & Pollution Monitoring Dashboard** is an end-to-end 
 | Phase 1 | Environment Setup | Python 3.11, `.venv`, baseline dependencies, SQLite, VS Code, Git/local repo, directory structure, verification (Arduino/ESP32 deferred) | READY FOR REVIEW |
 | Phase 2 | Sensor and Component Selection | Selection criteria, PMS5003/MQ-135/MQ-2/DHT22 specs, controller/HTTP REST, software components, unified JSON contract, Task 6 audit | Audited (`PHASE_TWO_AUDIT_REPORT.md`) |
 | Phase 3 | Circuit Design and Simulation | `ESP32-DevKitC V4` selection, GPIO mapping, `5V/2A` power architecture, complete circuit diagrams, simulation/verification strategy, Task 6 audit | Closed / Approved (`PHASE_THREE_AUDIT_REPORT.md`) |
-| Phase 4 | Sensor Data Reading | Virtual sensor simulator, validation, monotonic scheduler, HTTPX transport, FastAPI `v1` health/ingestion (`persisted: false`), scenario tests (`62 passed`), Task 6 audit | READY FOR OWNER REVIEW |
-| Phase 5 | AQI and Pollution Threshold Logic | Validation, thresholds, PM2.5/PM10 interpretation, CPCB National AQI where valid, educational vs. official labels | Not Started |
+| Phase 4 | Sensor Data Reading | Virtual sensor simulator, validation, monotonic scheduler, HTTPX transport, FastAPI `v1` health/ingestion (`persisted: false`), scenario tests (`62 passed`), Task 6 audit | Closed / Approved (`PHASE_FOUR_AUDIT_REPORT.md`) |
+| Phase 5 | AQI and Pollution Threshold Logic | Project-defined PM2.5/PM10 thresholds, deterministic classifier, official CPCB AQI readiness evaluator (no numeric AQI), FastAPI integration, E2E validation (`132 passed`), Task 6 audit | READY FOR OWNER REVIEW (`PHASE_FIVE_AUDIT_REPORT.md`) |
 | Phase 6 | Alert Generation | Threshold alerts, warning levels, alert history, dashboard warnings, optional LED/buzzer, cooldowns | Not Started |
 | Phase 7 | Dashboard Integration | Streamlit dashboard, live readings, PM/temp/humidity/gas status, alerts, device status, auto-refresh | Not Started |
 | Phase 8 | Data Logging | SQLite database, schema, timestamps, device ID, historical readings, alert history, data integrity | Not Started |

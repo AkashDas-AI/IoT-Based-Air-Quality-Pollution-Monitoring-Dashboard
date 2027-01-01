@@ -2,7 +2,7 @@
 
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
-- **Status:** Active (Phase 4 – Task 1 Unit Tests Executed)
+- **Status:** Active (Phase 5 – Task 6 Audit Suite Executed: `132 passed, 15 warnings`)
 - **Last Updated:** 2027-01-01
 
 ---
@@ -51,6 +51,7 @@
 | 2027-01-01 | Phase 5 – Task 3 | Official AQI readiness evaluator + full suite (`pytest tests`) | PASS | Readiness: `15 passed in 0.07s`; Full suite: `112 passed, 9 warnings in 2.03s` — verified CPCB prerequisites, 16h/24h & 8h averaging, 3-pollutant + PM rule, MQ rejection, instantaneous rejection, `null`/invalid handling, and `official_aqi_available: false` |
 | 2027-01-01 | Phase 5 – Task 4 | Classification & readiness API integration (`pytest tests`) | PASS | Integration: `7 passed, 1 warning in 0.78s`; Full suite: `119 passed, 9 warnings in 2.11s` — verified `pollution_classification` & `official_aqi_readiness` in `202` responses, MQ exclusion, missing PM handling, `422` rejection without classification, and `persisted: false` |
 | 2027-01-01 | Phase 5 – Task 5 | Comprehensive Phase 5 E2E validation (`pytest tests -v`) | PASS | `132 passed, 15 warnings in 2.61s` (`0 failed`, `0 skipped`) — added `tests/integration/test_phase_five_end_to_end.py` (`13` new tests); see [PHASE_FIVE_TEST_EXECUTION_REPORT.md](PHASE_FIVE_TEST_EXECUTION_REPORT.md) |
+| 2027-01-01 | Phase 5 – Task 6 | Final Phase 5 audit suite re-run (`pytest tests -v`) | PASS | `132 passed, 15 warnings in 2.59s` (`0 failed`, `0 skipped`, 15 upstream `StarletteDeprecationWarning` warnings) — see [PHASE_FIVE_AUDIT_REPORT.md](PHASE_FIVE_AUDIT_REPORT.md) |
 | 2026-12-31 | Phase 1 | Directory structure & `.gitkeep` check | PASS | 18 organizational leaf directories created with `.gitkeep`; zero application source code created |
 
 ---

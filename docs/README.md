@@ -3,7 +3,7 @@
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
 - **Entry Point:** `docs/README.md`
-- **Current Status:** Phase 4 READY FOR OWNER REVIEW (All Tasks 1–6 Audited; 62/62 Tests Passed; Phase 5 Not Started)
+- **Current Status:** Phase 5 READY FOR OWNER REVIEW (All Tasks 1–6 Audited; 132/132 Tests Passed; Phase 6 Not Started)
 - **Last Updated:** 2027-01-01
 
 ---
@@ -105,6 +105,7 @@ All technical documentation lives exclusively inside `docs/`.
 - [PHASE_TWO_AUDIT_REPORT.md](PHASE_TWO_AUDIT_REPORT.md) — Comprehensive Phase 2 technical, consistency, telemetry-contract, and documentation integrity audit report.
 - [PHASE_THREE_AUDIT_REPORT.md](PHASE_THREE_AUDIT_REPORT.md) — Comprehensive Phase 3 hardware, GPIO, power, circuit, simulation-strategy, and Git checkpoint audit report.
 - [PHASE_FOUR_AUDIT_REPORT.md](PHASE_FOUR_AUDIT_REPORT.md) — Comprehensive Phase 4 sensor acquisition, validation, scheduler, HTTPX/FastAPI integration, test (`62 passed`), and Git checkpoint audit report.
+- [PHASE_FIVE_AUDIT_REPORT.md](PHASE_FIVE_AUDIT_REPORT.md) — Comprehensive Phase 5 pollution classification, AQI readiness trust-boundary, API integration, test (`132 passed`), and Git checkpoint audit report.
 - [DEBUGGING_AND_KNOWN_ISSUES.md](DEBUGGING_AND_KNOWN_ISSUES.md) — Known issues register, hardware constraints watchlist, and debugging session log.
 
 ---
@@ -149,8 +150,8 @@ All technical documentation lives exclusively inside `docs/`.
 
 ## Project Status
 
-- **Current Phase:** Phase 4 – Sensor Data Reading (**READY FOR OWNER REVIEW**; Phase 5 Not Started)
-- **Application Code:** Virtual sensor simulator, validation, scheduler, HTTPX transport, and FastAPI `v1` health/ingestion endpoints implemented & tested (no SQLite persistence or Streamlit UI yet)
+- **Current Phase:** Phase 5 – AQI and Pollution Threshold Logic (**READY FOR OWNER REVIEW**; Phase 6 Not Started)
+- **Application Code:** Virtual sensor simulator, validation, scheduler, HTTPX transport, FastAPI `v1` health/ingestion endpoints, project-defined PM2.5/PM10 classifier, and official CPCB AQI data-readiness evaluator implemented & tested (no SQLite persistence, numeric official AQI, alerts, or Streamlit UI yet)
 - **Dependencies Installed:** Baseline Python packages installed in `.venv` from `requirements.txt` (verified)
 - **Hardware / Firmware (Deferred Future Version):** Arduino IDE, ESP32 board core, physical sensors, firmware, and Serial Monitor testing are **deferred** and not installed/verified.
 - **Backend / Database / Frontend:** Planned only (local Streamlit + Plotly, FastAPI, SQLite; cloud hosting optional later — not implemented or tested)
