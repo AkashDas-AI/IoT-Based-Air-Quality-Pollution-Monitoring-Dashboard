@@ -2,7 +2,7 @@
 
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
-- **Status:** Phase 9 – Task 2 CSV Export Service **IMPLEMENTED – TESTED** (TXT reports, API routes & dashboard controls not implemented yet)
+- **Status:** Phase 9 – Task 2 CSV & Task 3 TXT Report Services **IMPLEMENTED – TESTED** (API routes & dashboard controls not implemented yet)
 - **Last Updated:** 2027-01-01
 
 ---
@@ -51,7 +51,11 @@ Every air-quality report record must support the following fields:
   - `backend/app/db/telemetry_repository.py` — read-only `count_for_export()` and batched streaming `iter_for_export()` (parameterized SQL, `received_at` inclusive bounds, `ORDER BY received_at ASC, id ASC`).
   - `backend/app/services/report_generator.py` — exact 17-column UTF-8 CSV generator (`CSV_COLUMNS`), `""` for SQL `NULL`, lowercase `true`/`false`, formula-injection protection on text fields (`'` prefix for `=`, `+`, `-`, `@`, `\t`, `\r` without altering numeric columns), upfront `ReportSizeLimitExceededError` overflow rejection (no silent truncation), Windows-safe filename builder, and Phase 5 `classify_pollution()` fallback when classification fields are absent.
   - `tests/unit/test_csv_report_generator.py` — `7` unit test functions covering all 20 required verification scenarios.
-- **Not Yet Implemented:** TXT summary report generation (future task), FastAPI `/api/v1/reports/*` endpoints, Streamlit download buttons, and optional PDF export.
+  - `backend/app/db/telemetry_repository.py` — read-only SQLite aggregation `get_summary_stats()` (`COUNT(col)`, `MIN`, `MAX`, `AVG` ignoring `NULL`, plus persisted vs. blank-classification provenance split).
+  - `backend/app/db/alert_repository.py` — read-only `get_summary_for_report()` counting distinct alerts from `alerts` (`triggered_at`) separately from lifecycle events in `alert_events` (`event_timestamp`) to prevent double-counting.
+  - `backend/app/services/report_generator.py` — `generate_telemetry_summary_txt()` producing UTF-8 6-section plain-text summary reports (`A–F`) with explicit `Persisted`/`Derived`/`Unavailable` classification provenance and `Official CPCB AQI: UNAVAILABLE`.
+  - `tests/unit/test_txt_report_generator.py` — `5` unit test functions covering empty datasets, NULL/`N/A` stats, provenance derivation, alert filtering without double-counting, `MAX_REPORT_ROWS`, and DB error handling.
+- **Not Yet Implemented:** FastAPI `/api/v1/reports/*` endpoints, Streamlit download buttons, and optional PDF export.
 
 ---
 

@@ -237,3 +237,72 @@ class AlertRepository:
                     "SELECT * FROM alert_events ORDER BY event_timestamp ASC, event_id ASC"
                 ).fetchall()
         return [dict(r) for r in rows]
+
+    def get_summary_for_report(
+        self,
+        *,
+        device_id: str | None = None,
+        start_time: str | None = None,
+        end_time: str | None = None,
+    ) -> dict[str, Any]:
+        """Aggregate distinct alert counts and lifecycle events for TXT reports.
+
+        Distinct alerts are filtered by ``triggered_at`` (inclusive UTC) and optional
+        ``device_id`` so multiple lifecycle events never double-count an alert.
+        Lifecycle events are filtered independently by ``event_timestamp`` (inclusive
+        UTC) and optional ``device_id``.
+        """
+        alert_clauses: list[str] = []
+        alert_params: list[Any] = []
+        event_clauses: list[str] = []
+        event_params: list[Any] = []
+
+        if device_id is not None:
+            alert_clauses.append("device_id = ?")
+            alert_params.append(device_id)
+            event_clauses.append("device_id = ?")
+            event_params.append(device_id)
+        if start_time is not None:
+            alert_clauses.append("triggered_at >= ?")
+            alert_params.append(start_time)
+            event_clauses.append("event_timestamp >= ?")
+            event_params.append(start_time)
+        if end_time is not None:
+            alert_clauses.append("triggered_at <= ?")
+            alert_params.append(end_time)
+            event_clauses.append("event_timestamp <= ?")
+            event_params.append(end_time)
+
+        a_where = f" WHERE {' AND '.join(alert_clauses)}" if alert_clauses else ""
+        e_where = f" WHERE {' AND '.join(event_clauses)}" if event_clauses else ""
+
+        with self._db.connect() as conn:
+            totals = conn.execute(
+                f"SELECT COUNT(*) AS total_alerts, "
+                f"COALESCE(SUM(suppression_count), 0) AS total_suppressions "
+                f"FROM alerts{a_where}",
+                tuple(alert_params),
+            ).fetchone()
+            status_rows = conn.execute(
+                f"SELECT status, COUNT(*) AS cnt FROM alerts{a_where} "
+                "GROUP BY status ORDER BY status ASC",
+                tuple(alert_params),
+            ).fetchall()
+            severity_rows = conn.execute(
+                f"SELECT severity, COUNT(*) AS cnt FROM alerts{a_where} "
+                "GROUP BY severity ORDER BY severity ASC",
+                tuple(alert_params),
+            ).fetchall()
+            event_rows = conn.execute(
+                f"SELECT event_type, COUNT(*) AS cnt FROM alert_events{e_where} "
+                "GROUP BY event_type ORDER BY event_type ASC",
+                tuple(event_params),
+            ).fetchall()
+
+        return {
+            "total_alerts": int(totals["total_alerts"]),
+            "total_suppressions": int(totals["total_suppressions"]),
+            "by_status": {str(r["status"]): int(r["cnt"]) for r in status_rows},
+            "by_severity": {str(r["severity"]): int(r["cnt"]) for r in severity_rows},
+            "lifecycle_events": {str(r["event_type"]): int(r["cnt"]) for r in event_rows},
+        }

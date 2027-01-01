@@ -3,7 +3,7 @@
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author / Project Owner:** Akash Das
 - **Phase / Task:** Phase 9 – Task 1 (Report Generation Architecture & Requirements)
-- **Status:** **Task 2 CSV Export Service IMPLEMENTED – TESTED** (TXT reports, HTTP endpoints & dashboard controls not implemented yet)
+- **Status:** **Task 2 CSV & Task 3 TXT Report Services IMPLEMENTED – TESTED** (HTTP endpoints & dashboard controls not implemented yet)
 - **Last Updated:** 2027-01-01
 
 ---

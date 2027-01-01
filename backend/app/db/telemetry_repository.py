@@ -371,3 +371,95 @@ class TelemetryRepository:
                         "official_aqi_available": row["official_aqi_available"],
                         "official_aqi_status": row["official_aqi_status"],
                     }
+
+    def get_summary_stats(
+        self,
+        *,
+        device_id: str | None = None,
+        start_time: str | None = None,
+        end_time: str | None = None,
+    ) -> dict[str, Any]:
+        """Aggregate read-only telemetry summary statistics directly in SQLite.
+
+        Uses ``COUNT(col)``, ``MIN(col)``, ``MAX(col)``, and ``AVG(col)`` so SQL
+        ``NULL`` readings are excluded from calculations and never treated as zero.
+        """
+        metrics = (
+            "pm1_0",
+            "pm2_5",
+            "pm10",
+            "mq135_signal",
+            "mq2_signal",
+            "temperature",
+            "humidity",
+        )
+        where_sql, params = self._build_export_where(
+            device_id=device_id,
+            start_time=start_time,
+            end_time=end_time,
+        )
+        select_parts = [
+            "COUNT(*) AS total_rows",
+            "COALESCE(SUM(CASE WHEN official_aqi_available = 1 THEN 1 ELSE 0 END), 0) AS aqi_avail_count",
+        ]
+        for col in metrics:
+            select_parts.extend(
+                [
+                    f"COUNT({col}) AS {col}_valid",
+                    f"MIN({col}) AS {col}_min",
+                    f"MAX({col}) AS {col}_max",
+                    f"AVG({col}) AS {col}_avg",
+                ]
+            )
+        agg_sql = f"SELECT {', '.join(select_parts)} FROM telemetry_readings{where_sql}"
+        src_sql = (
+            f"SELECT DISTINCT source_type FROM telemetry_readings{where_sql} "
+            "ORDER BY source_type ASC"
+        )
+        cls_sql = (
+            "SELECT classification_status, classification_category, COUNT(*) AS cnt "
+            f"FROM telemetry_readings{where_sql} "
+            "GROUP BY classification_status, classification_category "
+            "ORDER BY classification_status ASC, classification_category ASC"
+        )
+        missing_cls_sql = (
+            "SELECT pm2_5, pm10 FROM telemetry_readings"
+            + (f"{where_sql} AND " if where_sql else " WHERE ")
+            + "(classification_status IS NULL OR trim(classification_status) = '')"
+        )
+
+        with self._db.connect() as conn:
+            agg = conn.execute(agg_sql, params).fetchone()
+            total_rows = int(agg["total_rows"])
+            source_types = [str(r["source_type"]) for r in conn.execute(src_sql, params).fetchall()]
+            cls_rows = [
+                {
+                    "status": str(r["classification_status"]) if r["classification_status"] is not None else "",
+                    "category": r["classification_category"],
+                    "count": int(r["cnt"]),
+                }
+                for r in conn.execute(cls_sql, params).fetchall()
+            ]
+            unpersisted_pm_rows = [
+                (r["pm2_5"], r["pm10"]) for r in conn.execute(missing_cls_sql, params).fetchall()
+            ]
+
+        metric_stats: dict[str, dict[str, Any]] = {}
+        for col in metrics:
+            valid = int(agg[f"{col}_valid"])
+            metric_stats[col] = {
+                "valid_count": valid,
+                "missing_count": total_rows - valid,
+                "min": agg[f"{col}_min"],
+                "max": agg[f"{col}_max"],
+                "avg": agg[f"{col}_avg"],
+            }
+
+        return {
+            "total_rows": total_rows,
+            "source_types": source_types,
+            "metrics": metric_stats,
+            "classification_rows": cls_rows,
+            "unpersisted_pm_rows": unpersisted_pm_rows,
+            "official_aqi_available_count": int(agg["aqi_avail_count"]),
+        }
