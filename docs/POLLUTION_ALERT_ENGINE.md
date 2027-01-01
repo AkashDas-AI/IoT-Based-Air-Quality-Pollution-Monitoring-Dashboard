@@ -3,7 +3,7 @@
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author / Project Owner:** Akash Das
 - **Phase / Task:** Phase 6 – Task 2 (Standalone Pollution Alert Engine)
-- **Status:** IMPLEMENTED – TESTED (`17` new unit tests; `149` total tests passing; NOT integrated into FastAPI yet)
+- **Status:** IMPLEMENTED – TESTED (Integrated into FastAPI in Phase 6 – Task 3; see [ALERT_API_INTEGRATION.md](ALERT_API_INTEGRATION.md))
 - **Last Updated:** 2027-01-01
 
 ---
@@ -150,6 +150,6 @@ print(result.action, result.alert.severity if result.alert else None)
 
 - **In-Memory Only:** Restarting the Python process clears all active alerts, resolved history, cooldown timestamps, and suppression counters.
 - **Single-Process Only:** `threading.RLock` protects threads within one process, not multiple worker processes.
-- **Not Yet Integrated:** FastAPI endpoints and response schemas are unchanged until the integration task.
+- **Integrated into FastAPI (Task 3):** Exposed via `POST /api/v1/readings`, `GET /api/v1/alerts`, `GET /api/v1/alerts/history`, and `POST /api/v1/alerts/{alert_id}/acknowledge` (see [ALERT_API_INTEGRATION.md](ALERT_API_INTEGRATION.md)). Not yet backed by SQLite, external notifications, or Streamlit UI.
 - **No External Notifications:** Email, SMS, push, webhook, LED, and buzzer alerts are not implemented (`notification_status="not_sent"`).
 - **No Persistence / No UI:** SQLite storage and Streamlit dashboard widgets are deferred to later phases.

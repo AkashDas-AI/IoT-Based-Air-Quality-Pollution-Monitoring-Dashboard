@@ -2,7 +2,7 @@
 
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
-- **Status:** Phase 4 – Task 4 Implemented (`GET /api/v1/health` & `POST /api/v1/readings`; others Planned)
+- **Status:** Phase 6 – Task 3 Implemented (`v1` health, readings, alerts, history, acknowledge; others Planned)
 - **Last Updated:** 2027-01-01
 
 ---
@@ -18,7 +18,10 @@ This document defines the planned **FastAPI HTTP REST** API surface connecting p
 | Category | Method | Route (Planned) | Purpose | Status |
 | --- | --- | --- | --- | --- |
 | **Health (v1)** | `GET` | `/api/v1/health` | Service availability (`persistence_implemented: false`) | **Implemented & Tested** |
-| **Ingestion (v1)** | `POST` | `/api/v1/readings` | Validate flat telemetry JSON; return `202`, `persisted: false`, `pollution_classification`, and `official_aqi_readiness` (see [POLLUTION_CLASSIFICATION_API_INTEGRATION.md](POLLUTION_CLASSIFICATION_API_INTEGRATION.md)) | **Implemented & Tested** |
+| **Ingestion (v1)** | `POST` | `/api/v1/readings` | Validate flat telemetry JSON; return `202`, `persisted: false`, `pollution_classification`, `official_aqi_readiness`, and `alert_evaluation` (see [ALERT_API_INTEGRATION.md](ALERT_API_INTEGRATION.md)) | **Implemented & Tested** |
+| **Alerts (v1)** | `GET` | `/api/v1/alerts` | List open (`active` & `acknowledged`) in-memory pollution alerts (optional `?device_id=`) | **Implemented & Tested** |
+| **Alerts (v1)** | `GET` | `/api/v1/alerts/history` | List bounded in-memory resolved alerts (`oldest_to_newest`, optional `?device_id=`) | **Implemented & Tested** |
+| **Alerts (v1)** | `POST` | `/api/v1/alerts/{alert_id}/acknowledge` | Acknowledge active alert (`200`/`400`/`404`/`409`) | **Implemented & Tested** |
 | **Health** | `GET` | `/api/health` | Legacy planned alias | Planned |
 | **Ingestion** | `POST` | `/api/telemetry` | Ingest telemetry payload from ESP32 or virtual simulator | Planned |
 | **Telemetry** | `GET` | `/api/telemetry/latest` | Fetch latest readings across devices or by `device_id` | Planned |
