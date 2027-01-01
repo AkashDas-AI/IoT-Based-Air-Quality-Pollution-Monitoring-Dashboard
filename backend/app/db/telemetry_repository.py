@@ -102,8 +102,9 @@ class TelemetryRepository:
         except Exception:
             return False
 
-    def insert(
+    def insert_in_tx(
         self,
+        conn: sqlite3.Connection,
         *,
         data: Mapping[str, Any],
         received_at: str,
@@ -111,7 +112,7 @@ class TelemetryRepository:
         official_aqi_readiness: Mapping[str, Any],
         idempotency_key: str | None = None,
     ) -> StoredTelemetryRecord:
-        """Atomically insert one accepted telemetry reading into SQLite."""
+        """Insert one accepted telemetry reading inside an existing transaction."""
         sql = """
             INSERT INTO telemetry_readings (
                 device_id,
@@ -160,15 +161,33 @@ class TelemetryRepository:
             official_aqi_readiness["reason"],
             idempotency_key,
         )
-        with self._db.transaction() as conn:
-            conn.execute(sql, params)
-
+        conn.execute(sql, params)
         return StoredTelemetryRecord(
             data=copy.deepcopy(dict(data)),
             received_at=received_at,
             pollution_classification=copy.deepcopy(dict(pollution_classification)),
             official_aqi_readiness=copy.deepcopy(dict(official_aqi_readiness)),
         )
+
+    def insert(
+        self,
+        *,
+        data: Mapping[str, Any],
+        received_at: str,
+        pollution_classification: Mapping[str, Any],
+        official_aqi_readiness: Mapping[str, Any],
+        idempotency_key: str | None = None,
+    ) -> StoredTelemetryRecord:
+        """Atomically insert one accepted telemetry reading into SQLite."""
+        with self._db.transaction() as conn:
+            return self.insert_in_tx(
+                conn,
+                data=data,
+                received_at=received_at,
+                pollution_classification=pollution_classification,
+                official_aqi_readiness=official_aqi_readiness,
+                idempotency_key=idempotency_key,
+            )
 
     def get_latest(self, device_id: str | None = None) -> StoredTelemetryRecord | None:
         """Return the most recently accepted record (optionally filtered by device)."""

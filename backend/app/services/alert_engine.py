@@ -629,6 +629,33 @@ class PollutionAlertEngine:
                 processed_at=ack_ts,
             )
 
+    def restore_state(
+        self,
+        open_alerts: list[AlertRecord],
+        resolved_alerts: list[AlertRecord],
+    ) -> None:
+        """Rebuild working engine state from authoritative SQLite rows."""
+        with self._lock:
+            self._active_alerts.clear()
+            self._resolved_alerts.clear()
+            self._resolved_by_id.clear()
+            self._last_resolved_at.clear()
+            self._last_trigger_event_at.clear()
+            self._suppression_stats.clear()
+
+            for alert in open_alerts:
+                self._active_alerts[alert.device_id] = alert
+                parsed_ts, ts_err = _parse_utc(alert.last_observed_at or alert.triggered_at)
+                if ts_err is None and parsed_ts is not None:
+                    self._last_trigger_event_at[(alert.device_id, alert.rule_id)] = parsed_ts
+
+            for alert in resolved_alerts:
+                self._record_resolved(alert)
+                if alert.resolved_at is not None:
+                    parsed_res, res_err = _parse_utc(alert.resolved_at)
+                    if res_err is None and parsed_res is not None:
+                        self._last_resolved_at[alert.device_id] = parsed_res
+
     def get_active_alerts(self, device_id: str | None = None) -> list[AlertRecord]:
         """Return immutable snapshots of active/acknowledged alerts."""
         with self._lock:

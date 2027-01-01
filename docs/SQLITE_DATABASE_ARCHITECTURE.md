@@ -3,7 +3,7 @@
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author / Project Owner:** Akash Das
 - **Phase / Task:** Phase 8 – Task 1 (SQLite Database Architecture & Schema Design)
-- **Status:** Task 3 Telemetry Persistence IMPLEMENTED – TESTED (`TelemetryRepository`, `persisted: true`, `storage_mode: "sqlite"`; **Alert persistence deferred to Task 4**)
+- **Status:** Task 4 Telemetry **and** Alert Lifecycle Persistence IMPLEMENTED – TESTED (`AlertRepository`, `alert_events`, atomic transactions, restart recovery; `storage_mode: "sqlite"`, `database_status: "sqlite_operational"`)
 - **Last Updated:** 2027-01-01
 
 ---

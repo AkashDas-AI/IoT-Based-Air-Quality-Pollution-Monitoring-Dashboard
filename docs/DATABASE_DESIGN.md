@@ -2,7 +2,7 @@
 
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
-- **Status:** Phase 8 – Task 3 Telemetry Persistence Operational (See [SQLITE_DATABASE_ARCHITECTURE.md](SQLITE_DATABASE_ARCHITECTURE.md); Alert Persistence Deferred to Task 4)
+- **Status:** Phase 8 – Task 4 Telemetry & Alert Lifecycle Persistence Operational in SQLite (See [SQLITE_DATABASE_ARCHITECTURE.md](SQLITE_DATABASE_ARCHITECTURE.md))
 - **Last Updated:** 2027-01-01
 
 ---

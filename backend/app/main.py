@@ -18,6 +18,7 @@ from fastapi import FastAPI
 from .api.routes import router as telemetry_router
 from .core.alert_config import AlertConfig
 from .core.config import Settings
+from .db.alert_repository import AlertRepository
 from .db.database import DatabaseConfig, DatabaseManager
 from .db.migrations import apply_migrations
 from .db.telemetry_repository import TelemetryRepository
@@ -43,12 +44,23 @@ def create_app(
     async def lifespan(application: FastAPI) -> AsyncIterator[None]:
         db_manager = DatabaseManager(config=db_config)
         apply_migrations(db_manager)
-        application.state.database = db_manager
-        application.state.telemetry_repository = TelemetryRepository(db_manager)
-        application.state.alert_engine = PollutionAlertEngine(
+        telemetry_repo = TelemetryRepository(db_manager)
+        alert_repo = AlertRepository(db_manager)
+        alert_engine = PollutionAlertEngine(
             config=alert_config,
             clock=alert_clock,
         )
+        # Restore authoritative persisted alert state on startup
+        alert_engine.restore_state(
+            open_alerts=alert_repo.get_open_alerts(),
+            resolved_alerts=alert_repo.get_resolved_alerts(
+                limit=alert_engine.config.max_history_entries
+            ),
+        )
+        application.state.database = db_manager
+        application.state.telemetry_repository = telemetry_repo
+        application.state.alert_repository = alert_repo
+        application.state.alert_engine = alert_engine
         try:
             yield
         finally:
@@ -59,8 +71,8 @@ def create_app(
         version=settings.app_version,
         description=(
             "Simulation-first HTTP REST API for the IoT-Based Air Quality & "
-            "Pollution Monitoring Dashboard. Telemetry readings persist in SQLite. "
-            "Alert state and alert history remain in-memory only until Phase 8 - Task 4."
+            "Pollution Monitoring Dashboard. Telemetry readings, alert state, "
+            "and alert lifecycle events are persisted in SQLite."
         ),
         lifespan=lifespan,
     )

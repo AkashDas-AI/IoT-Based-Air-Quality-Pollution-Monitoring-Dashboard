@@ -51,7 +51,7 @@ def test_health_endpoint_honest_persistence_status() -> None:
     body = resp.json()
     assert body["status"] == "ok"
     assert body["persistence_implemented"] is True
-    assert body["database_status"] == "sqlite_telemetry_operational_alerts_in_memory"
+    assert body["database_status"] == "sqlite_operational"
 
 
 @pytest.mark.parametrize("source_type", ["simulated", "esp32"])

@@ -122,7 +122,7 @@ def test_lifecycle_suppression_escalation_deescalation_ack_and_recovery() -> Non
         # Initially empty
         empty = client.get("/api/v1/alerts")
         assert empty.status_code == 200
-        assert empty.json() == {"alerts": [], "count": 0, "storage_mode": "in_memory_only"}
+        assert empty.json() == {"alerts": [], "count": 0, "storage_mode": "sqlite"}
 
         # 1. Create low alert (Moderate)
         r1 = client.post("/api/v1/readings", json=_payload(pm2_5=45.0, pm10=60.0))
@@ -195,7 +195,7 @@ def test_lifecycle_suppression_escalation_deescalation_ack_and_recovery() -> Non
         hist = client.get("/api/v1/alerts/history").json()
         assert hist["count"] == 1
         assert hist["ordering"] == "oldest_to_newest"
-        assert hist["storage_mode"] == "in_memory_only"
+        assert hist["storage_mode"] == "sqlite"
         assert hist["alerts"][0]["alert_id"] == alert_id
 
         ack_res = client.post(f"/api/v1/alerts/{alert_id}/acknowledge")
@@ -229,7 +229,7 @@ def test_mq_signals_and_invalid_telemetry_do_not_trigger_alerts() -> None:
         health = client.get("/api/v1/health")
         assert health.status_code == 200
         assert health.json()["persistence_implemented"] is True
-        assert health.json()["database_status"] == "sqlite_telemetry_operational_alerts_in_memory"
+        assert health.json()["database_status"] == "sqlite_operational"
 
 
 def test_resolved_history_ordering_is_oldest_to_newest() -> None:

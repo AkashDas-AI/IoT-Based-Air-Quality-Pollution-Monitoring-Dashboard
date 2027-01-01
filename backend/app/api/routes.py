@@ -14,6 +14,8 @@ from fastapi import APIRouter, Query, Request, status
 from fastapi.responses import JSONResponse
 
 from ..core.config import Settings
+from ..db.alert_repository import AlertRepository
+from ..db.database import DatabaseManager
 from ..db.telemetry_repository import (
     STORAGE_MODE_SQLITE,
     STORAGE_STATUS_PERSISTED_SQLITE,
@@ -67,22 +69,57 @@ def _get_telemetry_repository(request: Request) -> TelemetryRepository:
     return repo
 
 
+def _get_alert_repository(request: Request) -> AlertRepository:
+    repo = getattr(request.app.state, "alert_repository", None)
+    if not isinstance(repo, AlertRepository):
+        raise RuntimeError(
+            "AlertRepository is not initialized on application state. "
+            "Ensure the FastAPI lifespan context has started."
+        )
+    return repo
+
+
+def _get_database_manager(request: Request) -> DatabaseManager:
+    db = getattr(request.app.state, "database", None)
+    if not isinstance(db, DatabaseManager):
+        raise RuntimeError(
+            "DatabaseManager is not initialized on application state. "
+            "Ensure the FastAPI lifespan context has started."
+        )
+    return db
+
+
+def _resync_alert_engine(engine: PollutionAlertEngine, alert_repo: AlertRepository) -> None:
+    try:
+        engine.restore_state(
+            open_alerts=alert_repo.get_open_alerts(),
+            resolved_alerts=alert_repo.get_resolved_alerts(
+                limit=engine.config.max_history_entries
+            ),
+        )
+    except Exception:
+        logger.exception("Failed to resynchronize alert engine state from SQLite.")
+
+
 def _reject_non_finite_constant(token: str) -> Any:
     raise ValueError(f"Non-finite JSON constant '{token}' is not allowed.")
 
 
 @router.get("/health", response_model=HealthResponse)
 def health_check(request: Request) -> HealthResponse:
-    """Report API & SQLite telemetry availability honestly (alerts still in-memory)."""
+    """Report API & SQLite telemetry + alert persistence availability honestly."""
     settings = Settings.from_env()
-    repo = getattr(request.app.state, "telemetry_repository", None)
-    if isinstance(repo, TelemetryRepository) and repo.ping():
+    tel_repo = getattr(request.app.state, "telemetry_repository", None)
+    alert_repo = getattr(request.app.state, "alert_repository", None)
+    tel_ok = isinstance(tel_repo, TelemetryRepository) and tel_repo.ping()
+    alert_ok = isinstance(alert_repo, AlertRepository) and alert_repo.ping()
+    if tel_ok and alert_ok:
         return HealthResponse(
             status="ok",
             service=settings.app_name,
             version=settings.app_version,
             persistence_implemented=True,
-            database_status="sqlite_telemetry_operational_alerts_in_memory",
+            database_status="sqlite_operational",
             timestamp=current_utc_timestamp(),
         )
     return HealthResponse(
@@ -167,17 +204,47 @@ async def ingest_reading(request: Request) -> JSONResponse:
 
     alert_engine = _get_alert_engine(request)
     telemetry_repo = _get_telemetry_repository(request)
+    alert_repo = _get_alert_repository(request)
+    db_manager = _get_database_manager(request)
     classification, readiness = evaluate_ingested_telemetry(result.data, received_at)
 
+    prev_open = alert_engine.get_active_alerts(result.data["device_id"])
+    prev_alert = prev_open[0] if prev_open else None
+    prev_status = prev_alert.status if prev_alert is not None else None
+    prev_severity = prev_alert.severity if prev_alert is not None else None
+
     try:
-        telemetry_repo.insert(
-            data=result.data,
-            received_at=received_at,
-            pollution_classification=classification.to_dict(),
-            official_aqi_readiness=readiness.to_dict(),
-        )
+        with db_manager.transaction() as conn:
+            telemetry_repo.insert_in_tx(
+                conn,
+                data=result.data,
+                received_at=received_at,
+                pollution_classification=classification.to_dict(),
+                official_aqi_readiness=readiness.to_dict(),
+            )
+            alert_eval = evaluate_ingested_alerts(
+                result.data, classification, received_at, alert_engine
+            )
+            if alert_eval.alert is not None and alert_eval.action in {
+                "created",
+                "suppressed",
+                "escalated",
+                "updated_deescalated",
+                "resolved",
+            }:
+                alert_repo.upsert_alert_in_tx(conn, alert_eval.alert, received_at)
+                alert_repo.append_event_in_tx(
+                    conn,
+                    alert=alert_eval.alert,
+                    event_type=alert_eval.action,
+                    previous_status=prev_status,
+                    previous_severity=prev_severity,
+                    event_timestamp=received_at,
+                    note=alert_eval.message,
+                )
     except sqlite3.Error:
-        logger.exception("Failed to persist telemetry reading to SQLite.")
+        _resync_alert_engine(alert_engine, alert_repo)
+        logger.exception("Failed to persist telemetry and alert state to SQLite.")
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             content={
@@ -187,7 +254,6 @@ async def ingest_reading(request: Request) -> JSONResponse:
             },
         )
 
-    alert_eval = evaluate_ingested_alerts(result.data, classification, received_at, alert_engine)
     accepted = IngestionAcceptedResponse(
         status="accepted",
         persisted=True,
@@ -247,10 +313,10 @@ def list_active_alerts(
     request: Request,
     device_id: str | None = Query(default=None),
 ) -> AlertListResponse:
-    """Return currently open (active and acknowledged) in-memory pollution alerts."""
-    engine = _get_alert_engine(request)
-    records = [AlertRecordResponse(**a.to_dict()) for a in engine.get_active_alerts(device_id)]
-    return AlertListResponse(alerts=records, count=len(records), storage_mode="in_memory_only")
+    """Return currently open (active and acknowledged) SQLite pollution alerts."""
+    alert_repo = _get_alert_repository(request)
+    records = [AlertRecordResponse(**a.to_dict()) for a in alert_repo.get_open_alerts(device_id)]
+    return AlertListResponse(alerts=records, count=len(records), storage_mode=STORAGE_MODE_SQLITE)
 
 
 @router.get("/alerts/history", response_model=AlertHistoryResponse, tags=["alerts"])
@@ -258,15 +324,22 @@ def list_resolved_alerts(
     request: Request,
     device_id: str | None = Query(default=None),
 ) -> AlertHistoryResponse:
-    """Return bounded in-memory resolved pollution alert history (oldest to newest)."""
+    """Return resolved SQLite pollution alert history (oldest to newest)."""
     engine = _get_alert_engine(request)
-    records = [AlertRecordResponse(**a.to_dict()) for a in engine.get_resolved_alerts(device_id)]
+    alert_repo = _get_alert_repository(request)
+    records = [
+        AlertRecordResponse(**a.to_dict())
+        for a in alert_repo.get_resolved_alerts(
+            device_id=device_id,
+            limit=engine.config.max_history_entries,
+        )
+    ]
     return AlertHistoryResponse(
         alerts=records,
         count=len(records),
         ordering="oldest_to_newest",
         max_history_entries=engine.config.max_history_entries,
-        storage_mode="in_memory_only",
+        storage_mode=STORAGE_MODE_SQLITE,
     )
 
 
@@ -281,11 +354,33 @@ def list_resolved_alerts(
     },
 )
 def acknowledge_alert_endpoint(alert_id: str, request: Request) -> JSONResponse:
-    """Acknowledge an existing active pollution alert by ``alert_id``."""
+    """Acknowledge an existing active pollution alert and persist the transition."""
     engine = _get_alert_engine(request)
-    ack = engine.acknowledge_alert(alert_id)
-    payload = AlertAcknowledgementApiResponse(**ack.to_dict()).model_dump()
+    alert_repo = _get_alert_repository(request)
+    prev = alert_repo.get_by_id(alert_id)
+    prev_status = prev.status if prev is not None else None
+    prev_severity = prev.severity if prev is not None else None
 
+    ack = engine.acknowledge_alert(alert_id)
+    if ack.status == "acknowledged" and ack.alert is not None:
+        try:
+            alert_repo.save_transition(
+                alert=ack.alert,
+                event_type="acknowledged",
+                previous_status=prev_status,
+                previous_severity=prev_severity,
+                event_timestamp=ack.processed_at,
+                note=ack.message,
+            )
+        except sqlite3.Error:
+            _resync_alert_engine(engine, alert_repo)
+            logger.exception("Failed to persist alert acknowledgement.")
+            return JSONResponse(
+                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                content={"status": "error", "detail": "Failed to persist alert acknowledgement."},
+            )
+
+    payload = AlertAcknowledgementApiResponse(**ack.to_dict()).model_dump()
     status_map = {
         "acknowledged": status.HTTP_200_OK,
         "already_acknowledged": status.HTTP_200_OK,

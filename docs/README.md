@@ -3,7 +3,7 @@
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
 - **Entry Point:** `docs/README.md`
-- **Current Status:** Phase 8 – Task 3 IMPLEMENTED – TESTED (SQLite Telemetry Persistence Operational; `214/214` Passing; Alerts In-Memory Until Task 4)
+- **Current Status:** Phase 8 – Task 4 IMPLEMENTED – TESTED (SQLite Telemetry & Alert Persistence Operational; `218/218` Passing)
 - **Last Updated:** 2027-01-01
 
 ---
@@ -163,7 +163,7 @@ All technical documentation lives exclusively inside `docs/`.
 
 ## Project Status
 
-- **Current Phase:** Phase 8 – Data Logging (Task 3 SQLite Telemetry Persistence **IMPLEMENTED – TESTED**; alert persistence deferred to Task 4)
+- **Current Phase:** Phase 8 – Data Logging (Task 4 Telemetry & Alert Persistence **IMPLEMENTED – TESTED**)
 - **Application Code:** Virtual sensor simulator, validation, scheduler, HTTPX transport, FastAPI `v1` health/ingestion endpoints, project-defined PM2.5/PM10 classifier, and official CPCB AQI data-readiness evaluator implemented & tested (no SQLite persistence, numeric official AQI, alerts, or Streamlit UI yet)
 - **Dependencies Installed:** Baseline Python packages installed in `.venv` from `requirements.txt` (verified)
 - **Hardware / Firmware (Deferred Future Version):** Arduino IDE, ESP32 board core, physical sensors, firmware, and Serial Monitor testing are **deferred** and not installed/verified.

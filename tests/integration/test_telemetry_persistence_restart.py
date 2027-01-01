@@ -53,7 +53,7 @@ def test_telemetry_survives_full_backend_restart(tmp_path: Path) -> None:
         h = client_2.get("/api/v1/health").json()
         assert h["status"] == "ok"
         assert h["persistence_implemented"] is True
-        assert h["database_status"] == "sqlite_telemetry_operational_alerts_in_memory"
+        assert h["database_status"] == "sqlite_operational"
 
         rec = client_2.get("/api/v1/readings/recent", params={"limit": 10}).json()
         assert rec["storage_mode"] == "sqlite"
@@ -69,7 +69,7 @@ def test_database_write_failure_returns_500_without_claiming_persistence(tmp_pat
     with TestClient(app) as client:
         with patch.object(
             app.state.telemetry_repository,
-            "insert",
+            "insert_in_tx",
             side_effect=sqlite3.OperationalError("database is locked"),
         ):
             r = client.post("/api/v1/readings", json=_payload())
