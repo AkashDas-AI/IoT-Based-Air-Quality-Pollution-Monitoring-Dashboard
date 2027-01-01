@@ -77,6 +77,7 @@ This directory is the single source of truth for all technical documentation of 
 | [PHASE_SEVEN_AUDIT_REPORT.md](PHASE_SEVEN_AUDIT_REPORT.md) | Comprehensive Phase 7 dashboard integration, isolation, live lifecycle, compatibility, and test (`203 passed`) audit report | READY FOR OWNER APPROVAL |
 | [PHASE_EIGHT_AUDIT_REPORT.md](PHASE_EIGHT_AUDIT_REPORT.md) | Comprehensive Phase 8 SQLite persistence, alert lifecycle, historical API, restart recovery, integrity, and test (`223 passed`) audit report | READY FOR OWNER APPROVAL |
 | [PHASE_NINE_AUDIT_REPORT.md](PHASE_NINE_AUDIT_REPORT.md) | Comprehensive Phase 9 CSV/TXT reporting, API endpoints, dashboard downloads, E2E verification, and test (`243 passed`) audit report | READY FOR OWNER APPROVAL |
+| [PROJECT_SCREENSHOT_INVENTORY.md](PROJECT_SCREENSHOT_INVENTORY.md) | Inventory of `assets/images/` screenshots (`8` captured automatically, `4` manual browser required, `3` unavailable) | Active |
 | [DEBUGGING_AND_KNOWN_ISSUES.md](DEBUGGING_AND_KNOWN_ISSUES.md) | Debugging records, known issues register, hardware constraints, and resolutions | Active |
 
 ---
