@@ -3,7 +3,7 @@
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
 - **Entry Point:** `docs/README.md`
-- **Current Status:** Phase 6 – Task 3 IMPLEMENTED – TESTED (`10` new integration tests; `159/159` passing; in-memory only)
+- **Current Status:** Phase 6 – Task 4 IMPLEMENTED – TESTED (`167/167` Tests Passed; Task 5 Final Audit Not Started)
 - **Last Updated:** 2027-01-01
 
 ---
@@ -105,6 +105,7 @@ All technical documentation lives exclusively inside `docs/`.
 - [TESTING_AND_VALIDATION_REPORTS.md](TESTING_AND_VALIDATION_REPORTS.md) — Test strategy, validation logs, and report template.
 - [PHASE_FOUR_TEST_EXECUTION_REPORT.md](PHASE_FOUR_TEST_EXECUTION_REPORT.md) — Phase 4 scenario, failure, retry, and scheduling execution results (`62 passed, 0 failed, 0 skipped`).
 - [PHASE_FIVE_TEST_EXECUTION_REPORT.md](PHASE_FIVE_TEST_EXECUTION_REPORT.md) — Phase 5 classification, AQI readiness, and E2E API test execution results (`132 passed, 0 failed, 0 skipped`).
+- [PHASE_SIX_TEST_EXECUTION_REPORT.md](PHASE_SIX_TEST_EXECUTION_REPORT.md) — Phase 6 alert engine, API workflows A–F, cooldown, concurrency, and traceability validation results (`167 passed, 0 failed, 0 skipped`).
 - [PHASE_TWO_AUDIT_REPORT.md](PHASE_TWO_AUDIT_REPORT.md) — Comprehensive Phase 2 technical, consistency, telemetry-contract, and documentation integrity audit report.
 - [PHASE_THREE_AUDIT_REPORT.md](PHASE_THREE_AUDIT_REPORT.md) — Comprehensive Phase 3 hardware, GPIO, power, circuit, simulation-strategy, and Git checkpoint audit report.
 - [PHASE_FOUR_AUDIT_REPORT.md](PHASE_FOUR_AUDIT_REPORT.md) — Comprehensive Phase 4 sensor acquisition, validation, scheduler, HTTPX/FastAPI integration, test (`62 passed`), and Git checkpoint audit report.
@@ -153,7 +154,7 @@ All technical documentation lives exclusively inside `docs/`.
 
 ## Project Status
 
-- **Current Phase:** Phase 6 – Alert Generation (Task 3 FastAPI Integration **IMPLEMENTED – TESTED**; in-memory only, no SQLite/UI/notifications yet)
+- **Current Phase:** Phase 6 – Alert Generation (Task 4 Validation **IMPLEMENTED – TESTED**; `167/167` passed; Task 5 final audit not started)
 - **Application Code:** Virtual sensor simulator, validation, scheduler, HTTPX transport, FastAPI `v1` health/ingestion endpoints, project-defined PM2.5/PM10 classifier, and official CPCB AQI data-readiness evaluator implemented & tested (no SQLite persistence, numeric official AQI, alerts, or Streamlit UI yet)
 - **Dependencies Installed:** Baseline Python packages installed in `.venv` from `requirements.txt` (verified)
 - **Hardware / Firmware (Deferred Future Version):** Arduino IDE, ESP32 board core, physical sensors, firmware, and Serial Monitor testing are **deferred** and not installed/verified.
