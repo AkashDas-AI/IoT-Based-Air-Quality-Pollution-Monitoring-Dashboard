@@ -4,7 +4,7 @@
 - **Author:** Akash Das
 - **Documentation Directory:** `docs/`
 - **Main Entry Point:** [README.md](README.md)
-- **Current Status:** Phase 8 – Data Logging **READY FOR OWNER APPROVAL** (`223/223` Passing — [PHASE_EIGHT_AUDIT_REPORT.md](PHASE_EIGHT_AUDIT_REPORT.md))
+- **Current Status:** Phase 9 – Task 1 **READY FOR REVIEW** (Phase 8 Closed; Report Generation Architecture Only)
 - **Last Updated:** 2027-01-01
 
 ---
@@ -60,6 +60,7 @@ This directory is the single source of truth for all technical documentation of 
 | [DASHBOARD_OVERVIEW_AND_LIVE_METRICS.md](DASHBOARD_OVERVIEW_AND_LIVE_METRICS.md) | Streamlit `app.py`, status panel, 7 KPI cards, pollution panel, and `AppTest` results (`6` new tests) | IMPLEMENTED – TESTED |
 | [DASHBOARD_ALERTS_AND_HISTORICAL_CHARTS.md](DASHBOARD_ALERTS_AND_HISTORICAL_CHARTS.md) | Alert panel, acknowledgement workflow, resolved history, and retained in-memory Plotly charts (`8` focused tests) | IMPLEMENTED – TESTED |
 | [REPORT_GENERATION.md](REPORT_GENERATION.md) | Planned CSV and TXT report generation (PDF optional), required fields, missing-data handling, and evidence | Planned |
+| [REPORT_GENERATION_ARCHITECTURE.md](REPORT_GENERATION_ARCHITECTURE.md) | Phase 9 Task 1 implementation-ready architecture for CSV/TXT exports, API design, dashboard controls, and testing strategy | READY FOR REVIEW |
 | [CONFIGURATION_AND_DEPENDENCIES.md](CONFIGURATION_AND_DEPENDENCIES.md) | Dependencies inventory, runtime configuration, environment variables, and version tracking | Baseline Ready |
 | [GIT_WORKFLOW.md](GIT_WORKFLOW.md) | Local Git workflow, commit message convention, hygiene rules, and Phase 10 publishing procedure | Active |
 | [EXECUTION_LOG.md](EXECUTION_LOG.md) | Chronological log of project actions, phase updates, and implementation milestones | Active |
