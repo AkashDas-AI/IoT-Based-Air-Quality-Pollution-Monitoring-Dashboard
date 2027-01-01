@@ -55,15 +55,14 @@ flowchart TB
 
 ## GPIO Pin Assignment Matrix
 
-> **Important:** Assignments below are placeholders. Final pin numbers will be locked after breadboard verification and documented here.
+> **Updated Cross-Reference:** Detailed pin allocation, power architecture, and electrical protection specs are maintained in [ESP32_BOARD_SELECTION_AND_REQUIREMENTS.md](ESP32_BOARD_SELECTION_AND_REQUIREMENTS.md), [ESP32_GPIO_AND_SENSOR_PIN_MAPPING.md](ESP32_GPIO_AND_SENSOR_PIN_MAPPING.md), and [SENSOR_POWER_SUPPLY_AND_ELECTRICAL_CONNECTIONS.md](SENSOR_POWER_SUPPLY_AND_ELECTRICAL_CONNECTIONS.md).
 
 | ESP32 GPIO | Connected Component | Signal / Bus | Direction | Voltage Level / Protection | Status |
 | --- | --- | --- | --- | --- | --- |
-| TBD | Particulate Matter Sensor | UART RX/TX | Bidirectional | Check 3.3V/5V logic level | Planned |
-| TBD | Gas Sensor(s) | ADC1 Channel | Input | Voltage divider to keep <= 3.3V | Planned |
-| TBD | Temp / Humidity Sensor | I2C SDA / SCL or Data | Bidirectional | 3.3V with pull-up if required | Planned |
-| TBD | CO2 Sensor (if used) | I2C / UART | Bidirectional | Model dependent | Planned |
-| TBD | Status LED / Buzzer (optional) | Digital GPIO | Output | Current-limiting resistor | Planned |
+| `GPIO16` / `GPIO17` | PMS5003 | `UART2` RX (`TXD→16`) / TX (`17→RXD`) | Bidirectional | 3.3V TTL (sensor VCC 5V) | Proposed |
+| `GPIO34` | MQ-135 | `ADC1_CH6` | Input | Verify & condition (ref `10k/8.2k` for 5V `AO`) | Proposed |
+| `GPIO35` | MQ-2 | `ADC1_CH7` | Input | Verify & condition (ref `10k/8.2k` for 5V `AO`) | Proposed |
+| `GPIO23` | DHT22 | Digital single-bus | Bidirectional | 3.3V with single `5.1 kΩ` pull-up (check if onboard) | Proposed |
 
 ---
 
