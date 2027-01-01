@@ -20,8 +20,11 @@ from ..schemas.telemetry import (
     AlertRecordResponse,
     HealthResponse,
     IngestionAcceptedResponse,
+    LatestTelemetryResponse,
     OfficialAqiReadinessResponse,
     PollutionClassificationResponse,
+    RecentTelemetryResponse,
+    TelemetryRecordSnapshot,
     ValidationErrorItem,
     ValidationErrorResponse,
 )
@@ -32,6 +35,7 @@ from ..services.ingestion import (
     evaluate_ingested_telemetry,
     process_telemetry_payload,
 )
+from ..services.telemetry_store import InMemoryTelemetryStore, STORAGE_MODE_IN_MEMORY
 
 router = APIRouter(prefix="/api/v1", tags=["telemetry"])
 
@@ -44,6 +48,16 @@ def _get_alert_engine(request: Request) -> PollutionAlertEngine:
             "Ensure the FastAPI lifespan context has started."
         )
     return engine
+
+
+def _get_telemetry_store(request: Request) -> InMemoryTelemetryStore:
+    store = getattr(request.app.state, "telemetry_store", None)
+    if not isinstance(store, InMemoryTelemetryStore):
+        raise RuntimeError(
+            "InMemoryTelemetryStore is not initialized on application state. "
+            "Ensure the FastAPI lifespan context has started."
+        )
+    return store
 
 
 def _reject_non_finite_constant(token: str) -> Any:
@@ -135,6 +149,7 @@ async def ingest_reading(request: Request) -> JSONResponse:
         )
 
     alert_engine = _get_alert_engine(request)
+    telemetry_store = _get_telemetry_store(request)
     classification, readiness = evaluate_ingested_telemetry(result.data, received_at)
     alert_eval = evaluate_ingested_alerts(result.data, classification, received_at, alert_engine)
     accepted = IngestionAcceptedResponse(
@@ -147,7 +162,54 @@ async def ingest_reading(request: Request) -> JSONResponse:
         official_aqi_readiness=OfficialAqiReadinessResponse(**readiness.to_dict()),
         alert_evaluation=AlertEvaluationApiResponse(**alert_eval.to_dict()),
     )
+    telemetry_store.add(
+        data=result.data,
+        received_at=received_at,
+        pollution_classification=classification.to_dict(),
+        official_aqi_readiness=readiness.to_dict(),
+    )
     return JSONResponse(status_code=status.HTTP_202_ACCEPTED, content=accepted.model_dump())
+
+
+@router.get("/readings/latest", response_model=LatestTelemetryResponse)
+def get_latest_reading(
+    request: Request,
+    device_id: str | None = Query(default=None),
+) -> LatestTelemetryResponse:
+    """Return the most recently accepted in-memory telemetry snapshot."""
+    store = _get_telemetry_store(request)
+    record = store.get_latest(device_id=device_id)
+    if record is None:
+        return LatestTelemetryResponse(
+            found=False,
+            storage_mode=STORAGE_MODE_IN_MEMORY,
+            data=None,
+        )
+    snapshot = TelemetryRecordSnapshot(**record.to_dict())
+    return LatestTelemetryResponse(
+        found=True,
+        storage_mode=STORAGE_MODE_IN_MEMORY,
+        data=snapshot,
+    )
+
+
+@router.get("/readings/recent", response_model=RecentTelemetryResponse)
+def get_recent_readings(
+    request: Request,
+    limit: int = Query(default=50, ge=1, le=100),
+    device_id: str | None = Query(default=None),
+) -> RecentTelemetryResponse:
+    """Return up to ``limit`` newest in-memory snapshots ordered oldest to newest."""
+    store = _get_telemetry_store(request)
+    records = store.get_recent(limit=limit, device_id=device_id)
+    items = [TelemetryRecordSnapshot(**r.to_dict()) for r in records]
+    return RecentTelemetryResponse(
+        items=items,
+        count=len(items),
+        limit=limit,
+        storage_mode=STORAGE_MODE_IN_MEMORY,
+        ordering="oldest_to_newest",
+    )
 
 
 @router.get("/alerts", response_model=AlertListResponse, tags=["alerts"])

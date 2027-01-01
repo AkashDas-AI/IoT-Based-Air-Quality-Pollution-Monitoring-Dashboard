@@ -129,6 +129,33 @@ class AlertAcknowledgementApiResponse(BaseModel):
     processed_at: str
 
 
+class TelemetryRecordSnapshot(BaseModel):
+    """Snapshot of an accepted telemetry record with ingestion evaluation metadata."""
+
+    data: dict[str, Any]
+    received_at: str
+    pollution_classification: PollutionClassificationResponse
+    official_aqi_readiness: OfficialAqiReadinessResponse
+
+
+class LatestTelemetryResponse(BaseModel):
+    """Response for ``GET /api/v1/readings/latest`` (in-memory only)."""
+
+    found: bool
+    storage_mode: str = Field(default="in_memory_only")
+    data: TelemetryRecordSnapshot | None
+
+
+class RecentTelemetryResponse(BaseModel):
+    """Response for ``GET /api/v1/readings/recent`` (in-memory only)."""
+
+    items: list[TelemetryRecordSnapshot]
+    count: int
+    limit: int
+    storage_mode: str = Field(default="in_memory_only")
+    ordering: str = Field(default="oldest_to_newest")
+
+
 class IngestionAcceptedResponse(BaseModel):
     """Acknowledgement body for validated telemetry (NOT durably persisted yet)."""
 

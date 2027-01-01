@@ -18,19 +18,29 @@ from .api.routes import router as telemetry_router
 from .core.alert_config import AlertConfig
 from .core.config import Settings
 from .services.alert_engine import PollutionAlertEngine
+from .services.telemetry_store import InMemoryTelemetryStore
 
 
 def create_app(
     alert_config: AlertConfig | None = None,
     alert_clock: Callable[[], datetime] | None = None,
+    telemetry_max_records: int | None = None,
 ) -> FastAPI:
     settings = Settings.from_env()
+    store_capacity = (
+        telemetry_max_records
+        if telemetry_max_records is not None
+        else settings.telemetry_max_records
+    )
 
     @asynccontextmanager
     async def lifespan(application: FastAPI) -> AsyncIterator[None]:
         application.state.alert_engine = PollutionAlertEngine(
             config=alert_config,
             clock=alert_clock,
+        )
+        application.state.telemetry_store = InMemoryTelemetryStore(
+            max_records=store_capacity,
         )
         yield
 
@@ -39,9 +49,9 @@ def create_app(
         version=settings.app_version,
         description=(
             "Simulation-first HTTP REST API for the IoT-Based Air Quality & "
-            "Pollution Monitoring Dashboard. Note: Alert state and history are "
-            "in-memory only (lost on restart). SQLite persistence and external "
-            "notifications are not implemented."
+            "Pollution Monitoring Dashboard. Note: Alert state, alert history, "
+            "and recent telemetry are in-memory only (lost on restart). "
+            "SQLite persistence and external notifications are not implemented."
         ),
         lifespan=lifespan,
     )
