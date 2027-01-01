@@ -2,8 +2,8 @@
 
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
-- **Status:** Planned (No Endpoints Implemented Yet)
-- **Last Updated:** 2026-12-31
+- **Status:** Phase 4 – Task 4 Implemented (`GET /api/v1/health` & `POST /api/v1/readings`; others Planned)
+- **Last Updated:** 2027-01-01
 
 ---
 
@@ -17,7 +17,9 @@ This document defines the planned **FastAPI HTTP REST** API surface connecting p
 
 | Category | Method | Route (Planned) | Purpose | Status |
 | --- | --- | --- | --- | --- |
-| **Health** | `GET` | `/api/health` | Service and database health check | Planned |
+| **Health (v1)** | `GET` | `/api/v1/health` | Service availability (`persistence_implemented: false`) | **Implemented & Tested** |
+| **Ingestion (v1)** | `POST` | `/api/v1/readings` | Validate & acknowledge flat telemetry JSON (`202`, `persisted: false`) | **Implemented & Tested** |
+| **Health** | `GET` | `/api/health` | Legacy planned alias | Planned |
 | **Ingestion** | `POST` | `/api/telemetry` | Ingest telemetry payload from ESP32 or virtual simulator | Planned |
 | **Telemetry** | `GET` | `/api/telemetry/latest` | Fetch latest readings across devices or by `device_id` | Planned |
 | **Telemetry** | `GET` | `/api/telemetry/history` | Query time-range readings with optional aggregation interval | Planned |

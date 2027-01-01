@@ -83,4 +83,4 @@ python -c "import sqlite3, fastapi, uvicorn, streamlit, plotly, pandas, pydantic
 
 - Never commit real API keys, Wi-Fi credentials, database passwords, or tokens into source control or documentation.
 - Document only placeholder names and descriptions inside `docs/`.
-- Maintain a `.env.example` template when backend configuration is implemented.
+- Maintain a `.env.example` template when backend configuration is implemented. *(Created in Phase 4 – Task 4: [../.env.example](../.env.example) covering `APP_NAME`, `APP_VERSION`, `API_HOST`, `API_PORT`, and `SIMULATOR_*` defaults — no secrets.)*

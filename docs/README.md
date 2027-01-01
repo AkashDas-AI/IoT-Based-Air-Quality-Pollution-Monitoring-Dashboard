@@ -3,7 +3,7 @@
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
 - **Entry Point:** `docs/README.md`
-- **Current Status:** Phase 4 – Task 3 IMPLEMENTED – TESTED (Sampling & Scheduling; Task 4 Not Started)
+- **Current Status:** Phase 4 – Task 4 IMPLEMENTED – TESTED (FastAPI + HTTPX Integration; Task 5 Not Started)
 - **Last Updated:** 2027-01-01
 
 ---
@@ -82,6 +82,7 @@ All technical documentation lives exclusively inside `docs/`.
 ### Backend, APIs, and Database
 - [BACKEND_MODULES.md](BACKEND_MODULES.md) — Planned backend service modules, responsibilities, and inter-module dependency flow.
 - [API_REFERENCE.md](API_REFERENCE.md) — Planned FastAPI HTTP REST endpoint inventory, telemetry payload contract, error responses, and security plan.
+- [BACKEND_API_SENSOR_INTEGRATION.md](BACKEND_API_SENSOR_INTEGRATION.md) — Phase 4 implemented FastAPI health/ingestion endpoints, HTTPX transport, scheduler runner, `.env.example` config, and integration test results (no SQLite yet).
 - [DATABASE_DESIGN.md](DATABASE_DESIGN.md) — Conceptual entity-relationship diagram, indexing strategy, retention policy, and migration plan.
 
 ### Frontend Dashboard and Reporting
@@ -141,8 +142,8 @@ All technical documentation lives exclusively inside `docs/`.
 
 ## Project Status
 
-- **Current Phase:** Phase 4 – Sensor Data Reading (**Task 3 IMPLEMENTED – TESTED**; Task 4 Not Started)
-- **Application Code:** Standalone virtual sensor acquisition module implemented in `simulator/` (unit-tested); backend/DB/UI not started yet
+- **Current Phase:** Phase 4 – Sensor Data Reading (**Task 4 IMPLEMENTED – TESTED**; Task 5 Not Started)
+- **Application Code:** Virtual sensor simulator, validation, scheduler, HTTPX transport, and FastAPI `v1` health/ingestion endpoints implemented & tested (no SQLite persistence or Streamlit UI yet)
 - **Dependencies Installed:** Baseline Python packages installed in `.venv` from `requirements.txt` (verified)
 - **Hardware / Firmware (Deferred Future Version):** Arduino IDE, ESP32 board core, physical sensors, firmware, and Serial Monitor testing are **deferred** and not installed/verified.
 - **Backend / Database / Frontend:** Planned only (local Streamlit + Plotly, FastAPI, SQLite; cloud hosting optional later — not implemented or tested)

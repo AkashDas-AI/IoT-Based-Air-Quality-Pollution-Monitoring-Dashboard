@@ -2,8 +2,8 @@
 
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
-- **Status:** Planned (No Modules Implemented Yet)
-- **Last Updated:** 2026-12-31
+- **Status:** Phase 4 – Task 4 Partially Implemented (`core/config.py`, `schemas/telemetry.py`, `services/ingestion.py`, `api/routes.py`, `main.py` — no DB yet)
+- **Last Updated:** 2027-01-01
 
 ---
 
