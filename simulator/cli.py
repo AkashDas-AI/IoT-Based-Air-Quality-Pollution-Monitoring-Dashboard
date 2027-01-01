@@ -16,11 +16,19 @@ from typing import Any
 from .assembler import TelemetryAssembler
 from .config import DEFAULT_DEVICE_ID, DEFAULT_SCENARIO, SimulatorConfig
 from .scenarios import list_scenarios
+from .runner import ScheduledApiRunner
 from .scheduler import (
     DEFAULT_SAMPLING_INTERVAL_SECONDS,
     MIN_DHT22_INTERVAL_SECONDS,
     SamplingScheduler,
     SchedulerConfig,
+)
+from .transport import (
+    DEFAULT_HTTP_TIMEOUT_SECONDS,
+    DEFAULT_MAX_RETRIES,
+    DeliveryResult,
+    HttpTelemetryTransport,
+    TransportConfig,
 )
 
 
@@ -79,6 +87,23 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Allow intervals below DHT22 2.0s minimum for software-only fast testing.",
     )
+    parser.add_argument(
+        "--api-url",
+        default=None,
+        help="Optional FastAPI ingestion endpoint URL (e.g., http://127.0.0.1:8000/api/v1/readings).",
+    )
+    parser.add_argument(
+        "--timeout",
+        type=float,
+        default=DEFAULT_HTTP_TIMEOUT_SECONDS,
+        help=f"HTTP request timeout in seconds. Default: {DEFAULT_HTTP_TIMEOUT_SECONDS}.",
+    )
+    parser.add_argument(
+        "--retries",
+        type=int,
+        default=DEFAULT_MAX_RETRIES,
+        help=f"Bounded retries for transient HTTP errors. Default: {DEFAULT_MAX_RETRIES}.",
+    )
     return parser
 
 
@@ -88,6 +113,17 @@ def _emit_record(data: dict[str, Any]) -> None:
 
 def _emit_error(kind: str, detail: Any) -> None:
     print(f"Warning [{kind}]: {detail}", file=sys.stderr, flush=True)
+
+
+def _emit_delivery(result: DeliveryResult) -> None:
+    payload = {
+        "ok": result.ok,
+        "status_code": result.status_code,
+        "attempts": result.attempts,
+        "error_type": result.error_type,
+        "error_message": result.error_message,
+    }
+    print(json.dumps(payload), flush=True)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -103,7 +139,38 @@ def main(argv: list[str] | None = None) -> int:
         )
         assembler = TelemetryAssembler(config)
 
-        # Scheduled mode if --interval or --continuous is supplied
+        # Scheduled HTTP API delivery mode when --api-url is provided
+        if args.api_url is not None:
+            interval = (
+                args.interval
+                if args.interval is not None
+                else DEFAULT_SAMPLING_INTERVAL_SECONDS
+            )
+            sched_cfg = SchedulerConfig(
+                interval_seconds=interval,
+                enforce_dht22_min_interval=not args.allow_fast_interval,
+            )
+            transport_cfg = TransportConfig(
+                endpoint_url=args.api_url,
+                timeout_seconds=args.timeout,
+                max_retries=args.retries,
+            )
+            max_samples = None if args.continuous else args.count
+            runner = ScheduledApiRunner(
+                assembler=assembler,
+                scheduler_config=sched_cfg,
+                transport=HttpTelemetryTransport(transport_cfg),
+                on_delivery=_emit_delivery,
+                on_error=_emit_error,
+            )
+            try:
+                runner.run_sync(max_samples=max_samples)
+            except KeyboardInterrupt:
+                runner.stop()
+                return 0
+            return 0
+
+        # Scheduled stdout mode if --interval or --continuous is supplied
         if args.interval is not None or args.continuous:
             interval = (
                 args.interval
