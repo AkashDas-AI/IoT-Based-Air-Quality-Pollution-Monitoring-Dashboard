@@ -12,9 +12,9 @@
 
 This document consolidates the approved Phase 3 hardware decisions into one internally consistent, future-ready circuit architecture:
 
-- **Board:** [ESP32_BOARD_SELECTION_AND_REQUIREMENTS.md](ESP32_BOARD_SELECTION_AND_REQUIREMENTS.md) — `ESP32-DevKitC V4` (`ESP32-WROOM-32E-N4`, 4 MB Flash)
-- **GPIO Mapping:** [ESP32_GPIO_AND_SENSOR_PIN_MAPPING.md](ESP32_GPIO_AND_SENSOR_PIN_MAPPING.md) — `GPIO16`, `GPIO17`, `GPIO34`, `GPIO35`, `GPIO23`
-- **Power & Conditioning:** [SENSOR_POWER_SUPPLY_AND_ELECTRICAL_CONNECTIONS.md](SENSOR_POWER_SUPPLY_AND_ELECTRICAL_CONNECTIONS.md) — `5.0V DC ≥ 2.0 A` regulated supply, conditional MQ dividers, DHT22 `5.1 kΩ` pull-up
+- **Board:** [archive/history/ESP32_BOARD_SELECTION_AND_REQUIREMENTS.md](archive/history/ESP32_BOARD_SELECTION_AND_REQUIREMENTS.md) — `ESP32-DevKitC V4` (`ESP32-WROOM-32E-N4`, 4 MB Flash)
+- **GPIO Mapping:** [archive/history/ESP32_GPIO_AND_SENSOR_PIN_MAPPING.md](archive/history/ESP32_GPIO_AND_SENSOR_PIN_MAPPING.md) — `GPIO16`, `GPIO17`, `GPIO34`, `GPIO35`, `GPIO23`
+- **Power & Conditioning:** [archive/history/SENSOR_POWER_SUPPLY_AND_ELECTRICAL_CONNECTIONS.md](archive/history/SENSOR_POWER_SUPPLY_AND_ELECTRICAL_CONNECTIONS.md) — `5.0V DC ≥ 2.0 A` regulated supply, conditional MQ dividers, DHT22 `5.1 kΩ` pull-up
 - **Sensor Specs:** [SELECTED_SENSORS_AND_SPECIFICATIONS.md](SELECTED_SENSORS_AND_SPECIFICATIONS.md) — `PMS5003`, `MQ-135`, `MQ-2`, `DHT22 (AM2302)`
 
 > **Simulation-First Distinction:** The project currently runs in **simulation-first software mode**. The ESP32 is **not** connected to the software backend, and this document represents a **proposed future physical circuit** pending bench verification.
@@ -158,6 +158,26 @@ flowchart LR
 
 | Component | Supply Pin | Ground Pin | Signal Pin | ESP32 Destination | Voltage / Logic | Interface | Conditioning / Protection | Verification Status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **PMS5003** | `VCC → 5V branch` | `GND` | `TXD` / `RXD` | `GPIO16` (`U2RXD`) / `GPIO17` (`U2TXD`) | `5V` VCC / `3.3V TTL` | `UART2` (`9600 8N1`) | Direct (verify pinout; `WROVER` uses PSRAM on `16/17`) | Proposed Reference |
+| **MQ-135** | `VCC → 5V branch` | `GND` | `AO` | `GPIO34` (`ADC1_CH6`) | `5V` VCC / verify `AO` | Analog (`ADC1`) | Conditional `10 kΩ / 8.2 kΩ` divider (check `18.2 kΩ` load!) | Pending Module Check |
+| **MQ-2** | `VCC → 5V branch` | `GND` | `AO` | `GPIO35` (`ADC1_CH7`) | `5V` VCC / verify `AO` | Analog (`ADC1`) | Conditional `10 kΩ / 8.2 kΩ` divider (check `18.2 kΩ` load!) | Pending Module Check |
+| **DHT22** | `VCC → 3.3V` | `GND` | `DATA` | `GPIO23` | `3.3V` / `3.3V` | Single-bus | Single `5.1 kΩ` pull-up to `3.3V` (if not onboard); `≥ 2 s` | Proposed Reference |
+
+---
+
+## 7. Electrical Safety, Thermal Budget & Alternative Pinout
+
+- **Onboard `AMS1117-3.3` Thermal Dissipation:** $P = (V_{\text{in}} - V_{\text{out}}) \times I$. At `5.0V → 3.3V` (`ΔV = 1.7 V`), `0.25 A` dissipates `0.43 W` and `0.50 A` dissipates `0.85 W` (`0.98 W` at `5.25 V`). Bench thermal testing is required during future commissioning.
+- **Conservative Power Sizing Basis (`1,023 mA`, NOT a measured peak):** ESP32 `VDD33` allowance (`500 mA`) + PMS5003 (`100 mA`) + MQ-135 heater (`190 mA`) + est. breakout (`20 mA`) + MQ-2 heater (`190 mA`) + est. breakout (`20 mA`) + DHT22 (`3 mA`). Selected regulated external supply: **`5.0V DC, ≥ 2.0 A`**.
+- **Mutually Exclusive DevKitC V4 Power Rule:** Power via **one and only one** option at a time (Micro-USB **OR** `5V/GND` header **OR** `3V3/GND` header). Disconnect external `5V` before plugging in Micro-USB.
+- **Divider Loading Warning (`18.2 kΩ`):** On bare/high-impedance passive `R_L` MQ modules, `10 kΩ / 8.2 kΩ` (`18.2 kΩ` total) can load `AO` and shift readings; use a unity-gain rail-to-rail op-amp buffer if unbuffered.
+- **Variant & Alternative Pinout:**
+  - `GPIO16`/`GPIO17` conflict with PSRAM on `ESP32-WROVER` modules — remap `UART2` to `GPIO18`/`GPIO19` if switching.
+  - Safe analog alternatives: `GPIO36` (`ADC1_CH0`), `GPIO32` (`ADC1_CH4`) for MQ-135; `GPIO39` (`ADC1_CH3`), `GPIO33` (`ADC1_CH5`) for MQ-2.
+  - Safe DHT22 alternatives: `GPIO19` or `GPIO27`.
+  - Spare expansion: `GPIO21`/`GPIO22` (I2C OLED), `GPIO18/19/25/26/27` (digital LED/buzzer).
+  - Alternative board considered: `ESP32-S3-DevKitC-1` (dual USB, native JTAG/OTG, more flash). Check clone variance (`30-pin` vs `38-pin`, `CP2102` vs `CH340`) on purchase.
+- **Rendered Reference Diagram:** [../assets/circuit_diagrams/circuit-diagram.png](../assets/circuit_diagrams/circuit-diagram.png) *(Planned Reference Design Only — Not Physically Assembled or Tested)*.
 | **ESP32-DevKitC V4** | `5V` header *(or USB, never both)* | `GND` | `UART0` (USB) | Internal bridge | `5V` in / `3.3V` logic | USB-UART | Local bypass caps; mutually exclusive inputs | Mfr spec (Espressif) |
 | **PMS5003** | `VCC` → `5V` rail | `GND` | `TXD` | `GPIO16` (`U2RXD`) | `5V` VCC / `3.3V TTL` | `UART2` RX | Direct crossed UART | Mfr spec; verify cable pinout |
 | **PMS5003** | `VCC` → `5V` rail | `GND` | `RXD` | `GPIO17` (`U2TXD`) | `5V` VCC / `3.3V TTL` | `UART2` TX | Direct crossed UART | Mfr spec; verify cable pinout |
@@ -184,8 +204,8 @@ flowchart LR
 
 ## 8. Cross-References & Pending Physical Verification
 
-- [ESP32_BOARD_SELECTION_AND_REQUIREMENTS.md](ESP32_BOARD_SELECTION_AND_REQUIREMENTS.md)
-- [ESP32_GPIO_AND_SENSOR_PIN_MAPPING.md](ESP32_GPIO_AND_SENSOR_PIN_MAPPING.md)
-- [SENSOR_POWER_SUPPLY_AND_ELECTRICAL_CONNECTIONS.md](SENSOR_POWER_SUPPLY_AND_ELECTRICAL_CONNECTIONS.md)
+- [archive/history/ESP32_BOARD_SELECTION_AND_REQUIREMENTS.md](archive/history/ESP32_BOARD_SELECTION_AND_REQUIREMENTS.md)
+- [archive/history/ESP32_GPIO_AND_SENSOR_PIN_MAPPING.md](archive/history/ESP32_GPIO_AND_SENSOR_PIN_MAPPING.md)
+- [archive/history/SENSOR_POWER_SUPPLY_AND_ELECTRICAL_CONNECTIONS.md](archive/history/SENSOR_POWER_SUPPLY_AND_ELECTRICAL_CONNECTIONS.md)
 - [SELECTED_SENSORS_AND_SPECIFICATIONS.md](SELECTED_SENSORS_AND_SPECIFICATIONS.md)
 - *Deferred:* Circuit simulation and verification strategy (**Phase 3 – Task 5**), final Phase 3 audit, PCB/EDA schematic capture, and physical bench commissioning.

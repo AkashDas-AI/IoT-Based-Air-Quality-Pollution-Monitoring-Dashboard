@@ -2,47 +2,43 @@
 
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
-- **Status:** Phase 7 – READY FOR OWNER APPROVAL (Simulation-First Policy; Phase 8 Not Started)
+- **Status:** **Phases 1–9 Completed and Approved** · Phase 10 Not Authorized / Not Started
+- **Test Baseline:** `243 passed, 15 warnings in 11.85s` (`0 failed`, `0 skipped`; upstream `StarletteDeprecationWarning` notices)
 - **Last Updated:** 2027-01-01
 
 ---
 
 ## Summary
 
-The **IoT-Based Air Quality & Pollution Monitoring Dashboard** is an end-to-end Internet of Things platform designed to collect, simulate, ingest, store, analyze, and visualize real-time air quality and pollution telemetry.
+The **IoT-Based Air Quality & Pollution Monitoring Dashboard** is a modular, simulation-first Internet of Things platform built to simulate, ingest, validate, classify, alert on, persist, visualize, and export air quality and pollution telemetry.
 
-- **Current Version (Simulation-First):** Complete software-based monitoring simulation prioritizing `Python Virtual Sensor Simulator → HTTP REST → FastAPI Backend → SQLite → Streamlit + Plotly Dashboard`.
-- **Future Version (Deferred):** Optional physical ESP32 microcontroller and sensor integration (Arduino IDE, ESP32 board core, firmware, physical wiring, and Serial Monitor testing) sharing the exact same backend data contract. All hardware and sensor docs are preserved for that future phase.
+- **Current Implemented Version (Simulation-First):** `Python Virtual Sensor Simulator → HTTP REST → FastAPI Backend → Validation & Classification & Alert Engine → SQLite (WAL) → Streamlit + Plotly Dashboard & CSV/TXT Reports`.
+- **Deferred Future Version (Physical Hardware):** Optional `ESP32-DevKitC V4` microcontroller (`ESP32-WROOM-32E-N4`) with `PMS5003`, `MQ-135`, `MQ-2`, and `DHT22` sensors sharing the exact same flat 10-field JSON REST contract (`source_type: "esp32"`). Physical wiring, firmware flashing, and Serial Monitor testing have **not** been performed.
 
 ---
 
 ## Core Objectives
 
-- Acquire environmental measurements (particulate matter, gases, temperature, humidity) from ESP32-connected sensors and support a virtual sensor simulator for hardware-free development and testing.
-- Normalize, validate, log, and persist time-series sensor telemetry in a structured database.
-- Compute Air Quality Index (AQI) values and evaluate configurable pollution threshold rules.
-- Generate, deduplicate, track, and surface real-time pollution alerts and sensor fault notifications.
-- Expose well-documented FastAPI HTTP REST APIs connecting edge nodes, simulators, and the local Streamlit + Plotly dashboard (cloud deployment optional in the future; no mandatory ThingSpeak/Blynk dependency).
-- Support repeatable virtual simulation scenarios (Normal, Moderate Pollution, Smoke/Gas Leakage, Hazardous Pollution, and Temperature/Humidity Variation).
-- Provide clear Plotly visualizations, historical trend views, and exportable **CSV** and plain-text **TXT** air quality reports (PDF optional).
-- Maintain complete, auditable technical documentation inside `docs/` across all ten development phases.
+- Model environmental measurements (`PM1.0`, `PM2.5`, `PM10`, broad-response gas indicators, temperature, relative humidity) across 5 repeatable simulation scenarios.
+- Validate, classify (project-defined educational PM2.5/PM10 bands), and persist telemetry and alert history in **SQLite** with `NULL` preservation.
+- Provide non-duplicating alert lifecycle management (suppression, escalation, acknowledgement, resolution, restart recovery).
+- Expose documented **FastAPI `/api/v1/*`** HTTP REST APIs and consume them from a decoupled dark-theme **Streamlit + Plotly** dashboard (`0` `backend.*` imports).
+- Export deterministic, UTF-8 **CSV** (17 columns, formula-injection safe) and **TXT** (6 sections, SQLite-aggregated) reports.
+- Maintain accurate, auditable public technical documentation inside `docs/` with historical phase records preserved in `docs/archive/`.
 
 ---
 
-## Project Scope
+## Mandatory Engineering & Accuracy Rules
 
-### In Scope
-- ESP32 firmware architecture, circuit design, GPIO pin mapping, and sensor calibration documentation.
-- Virtual sensor simulation for development, threshold verification, and load testing.
-- Backend APIs, telemetry ingestion pipeline, data logging, AQI calculation, and alert engine.
-- Database schema, indexing, and historical retention design.
-- Frontend monitoring dashboard, live telemetry integration, charts, and report generation.
-- Execution logs, testing/validation reports, debugging records, and known issues tracking.
+*(Consolidated from `PROJECT_CONTEXT.md`.)*
 
-### Current Baseline
-- Phases 1–6 are complete/closed under the simulation-first policy (`.venv/`, dependencies, modular project structure, virtual simulator, validation, scheduler, HTTPX transport, FastAPI `v1` health/ingestion, PM2.5/PM10 classification, official AQI readiness, and in-memory alert engine/APIs).
-- Phase 7 (Dashboard Integration — in-memory `/readings/{latest,recent}` APIs, `dashboard/` client/formatters, Streamlit overview, 7 KPI cards, pollution panel, alert panel + acknowledgement, retained in-memory Plotly charts, live E2E verification, and Task 7 audit) is implemented, tested (`203 passed, 15 upstream warnings`), and **READY FOR OWNER APPROVAL**.
-- SQLite persistence (Phase 8), official numeric AQI calculation, external notifications, report exports, and physical ESP32 firmware have **not** been implemented yet.
+- **Simulation-First Distinction:** Simulator telemetry carries `source_type: "simulated"` and must **never** be presented as physical ESP32 Serial Monitor output.
+- **Sensor Accuracy:** `MQ-135` and `MQ-2` are broad-response gas sensors; raw ADC/signal values must **never** be reported as calibrated ppm or selective CO₂ measurements. `DHT22` measures temperature (°C) and relative humidity (%RH). `PMS5003` provides optical particulate estimates (`PM1.0`, `PM2.5`, `PM10`).
+- **Electrical Safety:** ESP32 GPIO is **3.3 V logic and NOT 5 V tolerant**. Verify breakout outputs, apply voltage conditioning, size external regulated power properly, and share a common `GND`.
+- **AQI Accuracy:** Official **CPCB National AQI** requires multi-pollutant averaged windows (`≥ 16 h` per sub-index, `≥ 3` qualifying pollutants including PM2.5 or PM10). Because current telemetry consists of instantaneous readings, official CPCB AQI is reported strictly as **`UNAVAILABLE`**. Project-defined PM classifications are explicitly labeled **educational**.
+- **Missing-Data Honesty:** Missing sensor measurements remain JSON `null` → SQL `NULL` → CSV `""` → TXT `N/A` → Dashboard `N/A` (never coerced to `0`).
+- **No ML Claims:** This is an IoT monitoring application — no machine-learning models, training datasets, or ML accuracy metrics are implemented or claimed.
+- **Authorship:** Always attribute the project to **Akash Das**.
 
 ---
 
@@ -50,13 +46,15 @@ The **IoT-Based Air Quality & Pollution Monitoring Dashboard** is an end-to-end 
 
 | Phase | Phase Name | Scope Summary | Status |
 | --- | --- | --- | --- |
-| Phase 1 | Environment Setup | Python 3.11, `.venv`, baseline dependencies, SQLite, VS Code, Git/local repo, directory structure, verification (Arduino/ESP32 deferred) | READY FOR REVIEW |
-| Phase 2 | Sensor and Component Selection | Selection criteria, PMS5003/MQ-135/MQ-2/DHT22 specs, controller/HTTP REST, software components, unified JSON contract, Task 6 audit | Audited (`PHASE_TWO_AUDIT_REPORT.md`) |
-| Phase 3 | Circuit Design and Simulation | `ESP32-DevKitC V4` selection, GPIO mapping, `5V/2A` power architecture, complete circuit diagrams, simulation/verification strategy, Task 6 audit | Closed / Approved (`PHASE_THREE_AUDIT_REPORT.md`) |
-| Phase 4 | Sensor Data Reading | Virtual sensor simulator, validation, monotonic scheduler, HTTPX transport, FastAPI `v1` health/ingestion (`persisted: false`), scenario tests (`62 passed`), Task 6 audit | Closed / Approved (`PHASE_FOUR_AUDIT_REPORT.md`) |
-| Phase 5 | AQI and Pollution Threshold Logic | Project-defined PM2.5/PM10 thresholds, deterministic classifier, official CPCB AQI readiness evaluator (no numeric AQI), FastAPI integration, E2E validation (`132 passed`), Task 6 audit | Closed / Approved (`PHASE_FIVE_AUDIT_REPORT.md`) |
-| Phase 6 | Alert Generation | In-memory alert engine, lifecycle, deduplication/cooldown, FastAPI `lifespan` integration, `/api/v1/alerts` endpoints, E2E validation (`167 passed`), Task 5 audit | Closed / Approved (`PHASE_SIX_AUDIT_REPORT.md`) |
-| Phase 7 | Dashboard Integration | In-memory `/readings/{latest,recent}` APIs, `dashboard/` client/formatters, Streamlit overview, 7 KPIs, pollution panel, alerts + ack, Plotly charts (`203 passed`), Task 7 audit | READY FOR OWNER APPROVAL (`PHASE_SEVEN_AUDIT_REPORT.md`) |
-| Phase 8 | Data Logging | SQLite database, schema, timestamps, device ID, historical readings, alert history, data integrity | Not Started |
-| Phase 9 | Visualization and Report Generation | Plotly charts, historical trends, min/max/avg stats, CSV export, daily summaries, optional PDF reports | Not Started |
-| Phase 10 | GitHub Upload | Repo organization, Git history, README, diagrams, screenshots, setup/simulation/test docs, presentation | Not Started |
+| Phase 1 | Environment Setup | Python `3.11`, `.venv`, baseline dependencies, SQLite, VS Code, local Git repo, directory structure (Arduino/ESP32 deferred) | **Completed and Approved** |
+| Phase 2 | Sensor and Component Selection | Selection criteria, PMS5003/MQ-135/MQ-2/DHT22 specs, HTTP REST, unified JSON contract | **Completed and Approved** (`archive/audits/PHASE_TWO_AUDIT_REPORT.md`) |
+| Phase 3 | Circuit Design and Simulation | `ESP32-DevKitC V4` reference design, GPIO mapping, `5V/2A` power budget, conditional dividers, `T01–T11` strategy *(physical hardware deferred)* | **Completed and Approved** *(with hardware limitations)* |
+| Phase 4 | Sensor Data Reading | Virtual simulator, validation, monotonic scheduler, HTTPX transport, FastAPI `v1` health/ingestion | **Completed and Approved** (`archive/audits/PHASE_FOUR_AUDIT_REPORT.md`) |
+| Phase 5 | AQI and Pollution Threshold Logic | Project-defined PM2.5/PM10 thresholds, deterministic classifier, official CPCB AQI readiness evaluator | **Completed and Approved** (`archive/audits/PHASE_FIVE_AUDIT_REPORT.md`) |
+| Phase 6 | Alert Generation | Alert lifecycle engine, deduplication/cooldown, FastAPI `lifespan` integration, `/api/v1/alerts*` endpoints | **Completed and Approved** (`archive/audits/PHASE_SIX_AUDIT_REPORT.md`) |
+| Phase 7 | Dashboard Integration | Telemetry query APIs, `dashboard/` HTTPX client, Streamlit overview, 7 KPIs, pollution panel, alerts + ack, Plotly charts | **Completed and Approved** (`archive/audits/PHASE_SEVEN_AUDIT_REPORT.md`) |
+| Phase 8 | Data Logging | SQLite `DatabaseManager`, WAL/FK, idempotent migrations, persistent telemetry & alert lifecycle, restart recovery, `/readings/history` | **Completed and Approved** (`archive/audits/PHASE_EIGHT_AUDIT_REPORT.md`) |
+| Phase 9 | Visualization and Report Generation | Streaming 17-col UTF-8 CSV & 6-sec UTF-8 TXT reports, `/api/v1/reports/*` download endpoints, Streamlit `Reports & Exports`, E2E verification | **Completed and Approved** (`archive/audits/PHASE_NINE_AUDIT_REPORT.md`) |
+| Phase 10 | GitHub Upload and Publishing | Remote setup, final GitHub push, public repository verification | **Not Authorized / Not Started** |
+
+*Pre-Phase 10 additions completed and committed:* Dark-theme dashboard visual polishing (`6b796ce`), `12/14` verified screenshot assets (`45b911c`, `1be818f`, `c00c50a`), public `SETUP_AND_RUN_GUIDE.md` & Git-ignored private interview notes (`bd5fff8`), and final documentation consolidation.

@@ -307,3 +307,13 @@ Forward-only numbered SQL migrations stored in `backend/app/db/migrations/` trac
 - **SQL DDL Validation Evidence:** Validated against temporary `:memory:` SQLite (`sqlite3 3.38.4`): `4` tables, `9` indexes, `NULL` preservation confirmed, partial unique index blocked second open alert, FK constraint rejected orphan `alert_events` row, and resolved alert allowed subsequent open alert.
 - **Historical Timestamp Semantics (`received_at` vs `sensor_timestamp`):** `GET /api/v1/readings/history` intentionally filters and orders by server-normalized whole-second UTC `received_at` (`time_field: "received_at"`), matching `idx_telemetry_received_id` and `idx_telemetry_device_received_id`. Raw `sensor_timestamp` is stored verbatim (`Z` or `+00:00`, optional fractional seconds) and is not indexed for text range queries because mixed ISO 8601 representations can misorder lexicographically in SQLite. Supporting measurement-time range queries safely requires normalizing `sensor_timestamp` to canonical UTC and adding dedicated indexes in a future migration.
 - **Validation Bounds Alignment:** API ingestion rejects non-finite JSON constants (`NaN`, `Infinity`, `-Infinity`) with `400` via `parse_constant`, and rejects invalid types, negative PM/MQ, out-of-range DHT22 temperature (`-40.0..80.0 °C`) and humidity (`0.0..99.9 %RH`), PM ordering violations, invalid/non-UTC timestamps, and unsupported `source_type` with `422` before any SQLite write. The SQLite `CHECK` on `humidity` (`<= 100.0`) acts as a slightly looser storage guardrail behind the stricter application validator (`<= 99.9`).
+
+---
+
+## 17. Future Retention & Downsampling Proposals *(Not Implemented)*
+
+*(Consolidated from `DATABASE_DESIGN.md` — future considerations only.)*
+
+- **High-resolution raw telemetry retention window:** 30–90 days (TBD based on storage size and deployment target).
+- **Periodic downsampling:** Hourly / daily averages, min, and max for long-term historical trends and reporting.
+- **Archival exports:** Scheduled CSV/TXT backups before pruning older rows.

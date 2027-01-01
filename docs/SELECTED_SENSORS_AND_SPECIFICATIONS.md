@@ -3,14 +3,14 @@
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
 - **Phase / Task:** Phase 2 – Task 2 (Sensor Selection & Technical Specifications)
-- **Status:** READY FOR REVIEW (Simulation-First; No Physical Sensors Tested Yet)
+- **Status:** **Approved Sensor Baseline** (Simulation-First; Python Simulator Implemented — Physical Sensors Not Tested)
 - **Last Updated:** 2027-01-01
 
 ---
 
 ## 1. Introduction
 
-This document evaluates and finalizes the four environmental sensor models defining the project's sensor architecture, evaluated against the criteria established in [SENSOR_AND_COMPONENT_SELECTION_CRITERIA.md](SENSOR_AND_COMPONENT_SELECTION_CRITERIA.md).
+This document evaluates and finalizes the four environmental sensor models defining the project's sensor architecture, evaluated against the criteria established in [archive/history/SENSOR_AND_COMPONENT_SELECTION_CRITERIA.md](archive/history/SENSOR_AND_COMPONENT_SELECTION_CRITERIA.md).
 
 Because physical hardware is currently unavailable, this project follows a **simulation-first** strategy: all four selected sensors are modeled in Python first while keeping full technical compatibility with a future **ESP32**-based physical implementation.
 
@@ -217,3 +217,17 @@ The **PMS5003 + MQ-135 + MQ-2 (optional/secondary) + DHT22** set balances educat
 - **Phase 3:** Circuit wiring diagram, exact GPIO pin numbers, UART selection, and voltage divider resistor values.
 - **Phase 4:** Exact JSON telemetry schema implementation, Python simulator modules, and future ESP32 firmware.
 - **Phase 5:** Project-defined educational threshold values and CPCB National AQI eligibility checks.
+
+---
+
+## 11. Calibration Procedure & Future Hardware Register
+
+*(Consolidated from `SENSOR_DATA_AND_CALIBRATION.md` — no CO₂ NDIR or barometric pressure sensors exist in this project.)*
+
+- **Baseline / Zero Calibration:** Place sensors in a clean-air reference environment after warm-up (`> 48 h` initial burn-in for new/long-stored MQ sensors; brief stabilization after power interruption) and record `R0` / zero offset.
+- **Span Correction:** `calibrated_value = (raw_engineering_value * scale_factor) + offset`
+- **Signal Processing Plan (Future Hardware):** Raw capture → checksum/bounds/warm-up check → multisampling/median filter → unit conversion → temp/humidity compensation → quality tagging (`valid`, `warming_up`, `suspect`, `fault`, `simulated`).
+
+| Date | Sensor ID | Parameter | Baseline / Reference | Offset | Scale Factor | Operator | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| — | — | — | — | — | — | Akash Das | Pending physical hardware integration |

@@ -259,3 +259,18 @@ The Streamlit dashboard remains strictly isolated from backend modules and SQLit
 3. **Task 3:** Repository export helpers (`TelemetryRepository`, `AlertRepository`) + FastAPI report endpoints (`/api/v1/reports/telemetry.csv`, `/api/v1/reports/summary.txt`) + integration tests.
 4. **Task 4:** Dashboard API client download methods + Streamlit `report_panel.py` integration + `AppTest` verification.
 5. **Task 5:** End-to-end verification (simulator → SQLite → CSV/TXT consistency) + final Phase 9 audit report and Git checkpoint.
+
+---
+
+## 13. Manual Browser Verification Checklist (CSV & TXT Downloads)
+
+*(Consolidated from `REPORT_GENERATION.md`.)*
+
+1. Start FastAPI backend: `.\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000`
+2. Start Streamlit dashboard: `.\.venv\Scripts\python.exe -m streamlit run dashboard/app.py`
+3. Scroll to **Reports & Exports** below Historical Telemetry Charts.
+4. Select **All devices** or an observed device ID, optionally enable **Filter by UTC date range**.
+5. Click **Generate CSV Report** → **Download Telemetry CSV** (`text/csv`).
+6. Click **Generate TXT Report** → **Download Summary Report** (`text/plain`).
+7. Inspect both downloaded files for exact 17-column headers, timestamps, statistics, `Official CPCB AQI: UNAVAILABLE`, and alert totals.
+8. Stop the backend or filter an empty window to confirm clear error / empty-data feedback.

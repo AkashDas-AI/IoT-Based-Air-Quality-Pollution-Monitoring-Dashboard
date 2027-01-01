@@ -1,83 +1,91 @@
-# AQI and Alert Engine
+# AQI, Pollution Classification, and Alert Engine
 
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
-- **Status:** Planned
-- **Last Updated:** 2026-12-31
+- **Status:** **Implemented and Tested** (Phases 5–6 Completed & Approved; SQLite-Persisted in Phase 8)
+- **Source of Truth:** `backend/app/core/{thresholds,alert_config}.py`, `backend/app/services/{pollution_classifier,aqi_readiness,alert_engine}.py`, `backend/app/db/alert_repository.py`
+- **Last Updated:** 2027-01-01
 
 ---
 
-## Overview
+## 1. Project-Defined Educational Pollution Classification
 
-This document defines how raw pollutant concentrations are transformed into standardized Air Quality Index (AQI) scores, classified into severity bands, and evaluated by the alert generation system.
+> **Important Distinction:** The categories below are **project-defined educational classifications** using instantaneous `PM2.5` and `PM10` only. They are **NOT official CPCB National AQI values or regulatory designations**. Raw `MQ-135` / `MQ-2` signals are **never** used for classification or AQI.
 
----
+| Project Category | Rank | PM2.5 (µg/m³) | PM10 (µg/m³) |
+| --- | ---: | --- | --- |
+| **`Good`** | `1` | `[0.0, 30.0]` | `[0.0, 50.0]` |
+| **`Moderate`** | `2` | `(30.0, 90.0]` | `(50.0, 150.0]` |
+| **`Poor`** | `3` | `(90.0, 120.0]` | `(150.0, 250.0]` |
+| **`Very Poor`** | `4` | `(120.0, 250.0]` | `(250.0, 430.0]` |
+| **`Hazardous`** | `5` | `(250.0, 1000.0]` | `(430.0, 1000.0]` |
 
-## AQI Calculation Methodology (Planned)
-
-The standard sub-index linear interpolation formula will be used for each pollutant:
-
-$$I_p = \frac{I_{\text{high}} - I_{\text{low}}}{C_{\text{high}} - C_{\text{low}}} (C_p - C_{\text{low}}) + I_{\text{low}}$$
-
-Where:
-- $C_p$ is the measured (or averaged) concentration of pollutant $p$.
-- $C_{\text{low}}$ and $C_{\text{high}}$ are the breakpoint concentrations bounding $C_p$.
-- $I_{\text{low}}$ and $I_{\text{high}}$ are the corresponding index values.
-- Overall AQI is taken as the maximum sub-index across all valid monitored pollutants: $\text{AQI} = \max(I_p)$.
-- The pollutant producing the highest sub-index is recorded as the **dominant pollutant**.
-
-> **AQI Accuracy Rule:** When implementing Indian AQI, follow the applicable **CPCB National AQI** methodology, including pollutant-specific breakpoints, averaging periods, and data validity requirements. Do **not** invent official AQI values using arbitrary thresholds, and do **not** calculate official AQI from MQ-135/MQ-2 raw ADC values. Always clearly distinguish **educational/simulated threshold classifications** from **official AQI** values.
+- **Decision Rule:** Evaluate valid `pm2_5` and `pm10` independently; when both are present, select the **worst (highest rank)** (`basis="worst_of_pm2_5_and_pm10"`). If only one is present, use it (`pm2_5_only` / `pm10_only`). If both are `None`, return `status="insufficient_data"`, `category=None` (never coerce to `0`).
+- **Tag:** Always emits `classification_type="project_defined_educational"` and `official_aqi_status="unavailable"`.
 
 ---
 
-## Pollution Severity Bands (Baseline Reference)
+## 2. Official CPCB National AQI Methodology & Data-Readiness Evaluator
 
-| State | Severity Level | Dashboard Indicator | Alert Eligibility |
+Under India's **Central Pollution Control Board (CPCB) National Air Quality Index (NAQI)**:
+
+| Official CPCB Category | AQI Index Range | PM2.5 (24-hr, µg/m³) | PM10 (24-hr, µg/m³) |
 | --- | --- | --- | --- |
-| **Normal** | Good / Normal | Green | No alert |
-| **Warning** | Moderate / Elevated | Yellow / Orange | Warning alert when configured threshold exceeded |
-| **High** | Poor / Very Poor | Red | High-priority alert |
-| **Hazardous** | Severe / Hazardous | Maroon / Purple | Critical/Hazardous alert + high-priority banner |
+| Good | `0–50` | `0–30` | `0–50` |
+| Satisfactory | `51–100` | `31–60` | `51–100` |
+| Moderately Polluted | `101–200` | `61–90` | `101–250` |
+| Poor | `201–300` | `91–120` | `251–350` |
+| Very Poor | `301–400` | `121–250` | `351–430` |
+| Severe | `401–500` | `> 250` | `> 430` |
 
-> Educational or project-defined threshold classifications must always be labeled clearly so they are never confused with official CPCB National AQI categories.
+- **Sub-Index Formula:** $I_i = \frac{I_{\text{HI}} - I_{\text{LO}}}{B_{\text{HI}} - B_{\text{LO}}} \times (C_i - B_{\text{LO}}) + I_{\text{LO}}$
+- **Official Data-Sufficiency Rules:**
+  - **≥ 16 hours** of valid data required for an individual pollutant sub-index.
+  - **≥ 3 qualifying pollutants** required for an overall AQI, and **at least one must be `PM2.5` or `PM10`**.
+  - Satisfying the 16-hour rule for 1 or 2 pollutants does **NOT** satisfy the 3-pollutant overall AQI requirement.
+  - **Averaging periods:** `24-hour` for `PM2.5`, `PM10`, `NO₂`, `SO₂`, `NH₃`, `Pb`; `8-hour` for `CO`, `O₃`.
+- **Current Implementation (`backend/app/services/aqi_readiness.py`):** Evaluates readiness prerequisites only — **never computes or invents an official numeric AQI**.
+- **Trust-Boundary Limitation:** `evaluate_aqi_readiness()` validates caller-supplied averaging-window declarations (`valid_hours`, `is_averaged`, `averaging_period_hours`). Instantaneous ingestion always supplies `valid_hours=0.0, is_averaged=False`, so **Official CPCB AQI is always `UNAVAILABLE`**.
+
+### Primary Official CPCB References
+1. **CPCB** — *How is AQI calculated?* — https://www.cpcb.nic.in/displaypdf.php?id=bmF0aW9uYWwtYWlyLXF1YWxpdHktaW5kZXgvSG93X0FRSV9DYWxjdWxhdGVkLnBkZg%3D%3D
+2. **CPCB** — *About National Air Quality Index* — https://www.cpcb.gov.in/displaypdf.php?id=bmF0aW9uYWwtYWlyLXF1YWxpdHktaW5kZXgvQWJvdXRfQVFJLnBkZg%3D%3D
+3. **CPCB** — *National Air Quality Index, Final Technical Report* — https://app.cpcbccr.com/ccr_docs/FINAL-REPORT_AQI_.pdf
 
 ---
 
-## Alert Generation System Design (Planned)
+## 3. Alert Engine Rules, Configuration & Lifecycle
 
-Each recorded alert must capture:
-- Alert status (`ACTIVE`, `ACKNOWLEDGED`, `RESOLVED`)
-- Severity (`Normal`, `Warning`, `High`, `Hazardous`)
-- Triggering measurement (parameter name, observed value, and unit)
-- Threshold or rule that triggered the alert
-- Trigger timestamp (and resolution timestamp when cleared)
-- Device/source identifier (`hardware` vs. `simulated`)
+Implemented in `backend/app/services/alert_engine.py` with immutable config in `backend/app/core/alert_config.py` and SQLite persistence in `backend/app/db/alert_repository.py`.
 
-### Alert Types
-- **Pollutant Threshold Alert:** Triggered when a pollutant concentration or computed AQI exceeds configured warning/critical limits.
-- **Sustained Breach Alert:** Optional persistence rule requiring a threshold breach across consecutive readings or a time window before alerting.
-- **Sensor Fault Alert:** Triggered by repeated invalid packets, checksum failures, stuck values, or out-of-bounds readings.
-- **Device Offline Alert:** Triggered when no heartbeat or telemetry arrives within the configured timeout period.
+### Severity & Rule Mapping
 
-### Deduplication & Cooldown
-- Prevent alert flooding by enforcing a per-device, per-rule cooldown window.
-- Track alert lifecycle states: `ACTIVE` -> `ACKNOWLEDGED` -> `RESOLVED`.
-- Auto-resolve threshold alerts once readings return safely below recovery hysteresis thresholds.
+| Pollution Category | Severity | Rank | Rule ID | Action |
+| --- | --- | ---: | --- | --- |
+| `Good` | `normal` | `0` | `none` | Resolves any open alert for the device |
+| `Moderate` | `low` | `1` | `POLL_PM_LOW` | Create / evaluate low alert |
+| `Poor` | `medium` | `2` | `POLL_PM_MEDIUM` | Create / evaluate medium alert |
+| `Very Poor` | `high` | `3` | `POLL_PM_HIGH` | Create / evaluate high alert |
+| `Hazardous` | `critical` | `4` | `POLL_PM_CRITICAL` | Create / evaluate critical alert |
 
-### Alert Processing Flow
+### Centralized Alert Configuration Defaults (`alert_config.py`)
+- `default_cooldown_seconds = 300`
+- `retrigger_after_resolve_seconds = 0`
+- `allow_escalation_bypass_cooldown = True`
+- `max_history_entries = 1000`
 
+### Lifecycle & Persistence Rules
 ```mermaid
-flowchart LR
-    Reading["Validated Reading / AQI"] --> Eval["Evaluate Rules & Hysteresis"]
-    Eval --> Breach{"Threshold Breached?"}
-    Breach -- "No" --> CheckClear{"Active Alert Exists?"}
-    CheckClear -- "Yes" --> Resolve["Mark Alert RESOLVED"]
-    CheckClear -- "No" --> Done["No Action"]
-    Breach -- "Yes" --> Cooldown{"In Cooldown / Duplicate?"}
-    Cooldown -- "Yes" --> Suppress["Update Count & Suppress"]
-    Cooldown -- "No" --> Create["Create Alert & Dispatch Notification"]
+stateDiagram-v2
+    [*] --> active: Non-Good classified reading
+    active --> active: Same/lower severity (suppressed) or Escalation (bypasses cooldown)
+    active --> acknowledged: POST /api/v1/alerts/{id}/acknowledge
+    acknowledged --> active: Higher severity escalation
+    active --> resolved: Classified Good reading
+    acknowledged --> resolved: Classified Good reading
+    resolved --> [*]
 ```
 
-### Notification Channels (Planned)
-- In-dashboard live alert banner and alert history table.
-- Optional future channels (email, webhook, SMS, or push notifications) as decided in later phases.
+- **Never triggers or resolves** on `insufficient_data`, `invalid_input`, `official_aqi_readiness`, or raw MQ signals.
+- **Thread-safety & persistence:** `PollutionAlertEngine` uses internal locking per FastAPI app instance. Phase 8 persists alerts and append-only `alert_events` atomically in SQLite with partial unique index `idx_alerts_one_open_per_device`. On `sqlite3.Error`, `_resync_alert_engine()` restores committed state from SQLite. On startup, `lifespan` calls `restore_state()`.
+- **External notifications:** Not implemented (`notification_status` remains `"not_sent"`).

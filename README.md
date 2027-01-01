@@ -121,13 +121,16 @@ For full setup and configuration details, see [docs/SETUP_AND_RUN_GUIDE.md](docs
 
 ## Key Documentation
 
-- [Documentation Hub (`docs/README.md`)](docs/README.md) & [Documentation Index](docs/DOCUMENTATION_INDEX.md)
+- [Documentation Hub (`docs/README.md`)](docs/README.md)
 - [Setup and Run Guide](docs/SETUP_AND_RUN_GUIDE.md)
+- [System Architecture](docs/SYSTEM_ARCHITECTURE.md)
+- [Simulator & Telemetry Contract](docs/SIMULATOR_AND_DATA_CONTRACT.md)
 - [API Reference](docs/API_REFERENCE.md)
 - [SQLite Database Architecture](docs/SQLITE_DATABASE_ARCHITECTURE.md)
+- [AQI & Alert Engine](docs/AQI_AND_ALERT_ENGINE.md)
 - [Report Generation Architecture](docs/REPORT_GENERATION_ARCHITECTURE.md)
 - [Complete Circuit Architecture (Planned Reference Design)](docs/COMPLETE_CIRCUIT_ARCHITECTURE.md)
-- [Phase 8 Final Audit Report](docs/PHASE_EIGHT_AUDIT_REPORT.md) & [Phase 9 Final Audit Report](docs/PHASE_NINE_AUDIT_REPORT.md)
+- [Phase 8 Final Audit Report](docs/archive/audits/PHASE_EIGHT_AUDIT_REPORT.md) & [Phase 9 Final Audit Report](docs/archive/audits/PHASE_NINE_AUDIT_REPORT.md)
 - [Screenshot Evidence Inventory](docs/PROJECT_SCREENSHOT_INVENTORY.md)
 
 ---

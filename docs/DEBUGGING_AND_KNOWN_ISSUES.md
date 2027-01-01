@@ -25,7 +25,7 @@
 | Logic Levels | ESP32 GPIO is 3.3V-only | Potential pin damage from 5V sensor signals | Use voltage dividers or level shifters |
 | Sensor Warm-Up | Heater/optical sensors stabilize over time | Noisy or invalid startup readings | Gate telemetry validity behind warm-up timer |
 | Power Delivery | Peak current from Wi-Fi + fans/heaters | Brownouts or resets | Use regulated 5V supply and proper decoupling |
-| Drift & Aging | Environmental wear impacts sensor accuracy | Gradual bias in pollutant measurements | Track calibration logs in [SENSOR_DATA_AND_CALIBRATION.md](SENSOR_DATA_AND_CALIBRATION.md) |
+| Drift & Aging | Environmental wear impacts sensor accuracy | Gradual bias in pollutant measurements | Track calibration logs in [SELECTED_SENSORS_AND_SPECIFICATIONS.md](SELECTED_SENSORS_AND_SPECIFICATIONS.md) |
 
 ---
 
@@ -33,4 +33,7 @@
 
 | Date (IST) | Phase | Component | Symptom | Root Cause | Fix Applied | Verified |
 | --- | --- | --- | --- | --- | --- | --- |
-| — | — | — | None recorded yet | — | — | — |
+| 2027-01-01 | Pre-Phase 8 | `simulator/transport.py` | Simulator sent `POST / 404 Not Found` when passed base URL `--api-url http://127.0.0.1:8000` | Transport did not append `/api/v1/readings` | Added `normalize_ingestion_url()` (`b87cd48`) | Yes (`pytest`) |
+| 2027-01-01 | Phase 7 – Task 7 | `dashboard/` | Streamlit `1.69.0` deprecation warning for `use_container_width=True` | Deprecated kwarg across 5 widget calls | Replaced with `width="stretch"` (`2f1b9b5`) | Yes (`pytest`) |
+| 2027-01-01 | Phase 8 – Task 4 | `backend/app/db/alert_repository.py` | Non-deterministic ordering of alerts resolved within the same second | UUID string tie-break in `ORDER BY resolved_at` | Added `rowid AS _rid` deterministic tie-breaker (`29d5214`) | Yes (`pytest`) |
+| 2027-01-01 | Phase 8 – Task 4 | `backend/app/api/routes.py` | Potential in-memory alert state drift if SQLite write failed mid-transaction | Alert engine mutated before DB commit | Caught `sqlite3.Error`, rolled back SQLite, and called `_resync_alert_engine()` (`29d5214`) | Yes (`pytest`) |

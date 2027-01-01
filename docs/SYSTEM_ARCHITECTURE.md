@@ -2,92 +2,48 @@
 
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
-- **Status:** Phase 8 – Task 6 Implemented & Verified (Simulation-First + FastAPI + SQLite + Streamlit + Plotly; Hardware Deferred)
+- **Status:** **Implemented and Verified** (Phases 1–9 Completed and Approved; Physical ESP32 Deferred)
 - **Last Updated:** 2027-01-01
 
 ---
 
 ## Architectural Overview
 
-The platform follows a layered IoT architecture separating physical/virtual data acquisition, network transport, backend processing, persistent storage, and interactive visualization.
+The platform follows a layered, simulation-first IoT architecture separating data acquisition, HTTP REST transport, FastAPI processing, SQLite persistence, report generation, and Streamlit + Plotly visualization.
 
 ```mermaid
 flowchart LR
-    subgraph Edge["Edge / Source Layer"]
-        Sensors["Environmental Sensors"]
-        ESP32["ESP32 Microcontroller"]
-        Sim["Virtual Sensor Simulator"]
-        Sensors --> ESP32
-    end
-
-    subgraph Backend["Backend & Processing Layer (FastAPI)"]
-        API["FastAPI REST Gateway"]
-        Validate["Validation & Normalization"]
-        AQI["AQI & Threshold Engine"]
-        Alerts["Alert Generation Service"]
-        Logger["Data Logging System"]
-        Reports["Report Generator"]
-    end
-
-    subgraph Storage["Persistence Layer"]
-        DB["SQLite Database"]
-        Logs["Log Files / Audit Store"]
-    end
-
-    subgraph Presentation["Presentation Layer"]
-        Dashboard["Streamlit + Plotly Dashboard"]
-    end
-
-    ESP32 -->|"HTTP REST"| API
-    Sim -->|"HTTP REST"| API
-    API --> Validate
-    Validate --> DB
-    Validate --> AQI
-    Validate --> Logger
-    Logger --> Logs
-    AQI --> DB
-    AQI --> Alerts
-    Alerts --> DB
-    Dashboard <-->|"HTTP REST (auto-refresh)"| API
-    API --> Reports
-    Reports --> DB
+    Sim["Python Virtual Simulator\n(source_type: simulated)"] -->|"HTTP REST POST\n/api/v1/readings (202)"| API["FastAPI Backend"]
+    ESP["Future ESP32-DevKitC V4\n(Deferred; esp32)"] -.->|"Same JSON Contract"| API
+    API --> Val["Validation & PM Classifier\n& Alert Engine"]
+    Val -->|"Atomic SQL Txn\n(WAL + FK + RLock)"| DB["SQLite Database\n4 tables, 9 indexes"]
+    DB --> RPT["CSV (17-col) & TXT (6-sec)\nReport Generator"]
+    API <-->|"HTTP REST\n(0 backend.* imports)"| UI["Streamlit + Plotly\nDark-Theme Dashboard"]
 ```
 
 ---
 
-## Architectural Layers
+## Implemented Module Map
 
-| Layer | Responsibilities | Related Documentation |
+| Layer / Directory | Key Modules | Responsibility |
 | --- | --- | --- |
-| **Edge / Source Layer** | Physical sensor sampling on ESP32 and software-based virtual telemetry generation | [HARDWARE_AND_CIRCUIT_DESIGN.md](HARDWARE_AND_CIRCUIT_DESIGN.md), [VIRTUAL_SENSOR_SIMULATION.md](VIRTUAL_SENSOR_SIMULATION.md) |
-| **Communication Layer** | Secure, reliable transport of telemetry packets and device health heartbeats (protocol to be finalized) | [DATA_FLOW_AND_LOGGING.md](DATA_FLOW_AND_LOGGING.md), [API_REFERENCE.md](API_REFERENCE.md) |
-| **Backend & Processing Layer** | Schema validation, unit calibration, AQI computation, threshold evaluation, alerting, logging, and report generation | [BACKEND_MODULES.md](BACKEND_MODULES.md), [AQI_AND_ALERT_ENGINE.md](AQI_AND_ALERT_ENGINE.md) |
-| **Persistence Layer** | Structured storage of devices, sensors, time-series readings, AQI snapshots, alerts, and calibration logs | [DATABASE_DESIGN.md](DATABASE_DESIGN.md) |
-| **Presentation Layer** | Real-time KPIs, historical charts, alert feed, device status, and report exports | [FRONTEND_DASHBOARD.md](FRONTEND_DASHBOARD.md) |
+| **Virtual Simulator (`simulator/`)** | `config.py`, `sensors.py`, `scenarios/profiles.py`, `assembler.py`, `validation.py`, `scheduler.py`, `transport.py`, `runner.py`, `cli.py` | 4 virtual sensors, 5 scenarios, monotonic scheduler, flat 10-field JSON, HTTPX transport |
+| **Backend Core (`backend/app/core/`)** | `config.py`, `thresholds.py`, `alert_config.py` | Env settings (`DATABASE_PATH`, `MAX_REPORT_ROWS`), immutable PM bands, alert defaults |
+| **Database (`backend/app/db/`)** | `database.py`, `migrations.py`, `telemetry_repository.py`, `alert_repository.py` | `DatabaseManager`, WAL/FK PRAGMAs, idempotent migrations, parameterized SQL CRUD & aggregations |
+| **Services (`backend/app/services/`)** | `ingestion.py`, `pollution_classifier.py`, `aqi_readiness.py`, `alert_engine.py`, `report_generator.py` | Validation bridge, educational PM classifier, CPCB readiness check, alert lifecycle, CSV/TXT reports |
+| **REST API (`backend/app/api/`, `schemas/`)** | `routes.py`, `telemetry.py`, `alerts.py`, `main.py` | 10 live `/api/v1/*` routes, `lifespan` startup/restore, centralized `400`/`404`/`409`/`413`/`422`/`500` errors |
+| **Dashboard (`dashboard/`)** | `app.py`, `config.py`, `services/api_client.py`, `utils/formatting.py`, `components/{status_panel,metric_cards,pollution_panel,alert_panel,charts,report_panel}.py` | Dark-theme UI (`.streamlit/config.toml`), KPIs, alerts + ack, Plotly charts, CSV/TXT downloads |
 
 ---
 
-## High-Level Module Map
+## Key Architectural Decisions & Deferred Alternatives
 
-- **Device & Firmware Module:** Reads environmental sensors on ESP32, applies local smoothing/calibration offsets, and transmits structured payloads.
-- **Virtual Simulator Module:** Generates realistic and fault-scenario telemetry matching the exact ingestion contract used by ESP32 nodes.
-- **Ingestion & Validation Module:** Authenticates sources, validates payloads, attaches server timestamps, and routes readings downstream.
-- **AQI & Alert Engine:** Translates raw pollutant concentrations into AQI values, classifies air quality bands, and raises deduplicated alerts.
-- **Data Logging Module:** Captures telemetry audit trails, system events, error traces, and operational diagnostics.
-- **Report Generation Module:** Aggregates time-range readings into downloadable summaries and structured exports.
-- **Dashboard Frontend Module:** Connects to backend APIs to display live readings, trends, active alerts, and device health.
-
----
-
-## Design Decisions Log
-
-| Decision Area | Current Selection | Status | Notes |
-| --- | --- | --- | --- |
-| Edge Microcontroller | ESP32 | Planned | Programmed via Arduino IDE / C++ |
-| Sensors | MQ-135, DHT22, PMS5003 (optional MQ-2, OLED, LEDs, buzzer) | Planned | Broad-response MQ sensors are not calibrated ppm devices |
-| Sensor Transport Protocol | HTTP REST (initially) | Planned | MQTT deferred as an optional later enhancement |
-| Virtual Simulation | Python HTTP simulator | Planned | Uses the exact same ingestion contract as ESP32 |
-| Backend Framework | Python + FastAPI | Planned | REST API with validation and processing |
-| Database Engine | SQLite | Planned | Stores historical readings, alerts, and device metadata |
-| Frontend Framework | Streamlit + Plotly | Planned | Interactive monitoring dashboard and visualizations |
-| Version Control | Git + GitHub | Planned | Configured in Phase 1 / published in Phase 10 |
+| Decision Area | Current Implemented Choice | Deferred Alternative |
+| --- | --- | --- |
+| Data Source | Python Virtual Sensor Simulator (`simulated`) | Physical `ESP32-DevKitC V4` (`esp32`) |
+| Transport | HTTP REST (`POST /api/v1/readings` → **`202 Accepted`**) | MQTT broker, WebSocket push |
+| Backend | FastAPI + Uvicorn + Pydantic | Multi-worker deployment |
+| Persistence | Stdlib `sqlite3` (WAL, `foreign_keys=ON`) | PostgreSQL / TimescaleDB |
+| Frontend | Local Streamlit + Plotly (periodic auto-refresh) | Cloud hosting / React SPA |
+| Reports | Streaming UTF-8 CSV + SQLite-aggregated TXT | Optional PDF export |
+| Version Control | Local Git (`main`, `0` remotes) | GitHub upload (**Phase 10**) |

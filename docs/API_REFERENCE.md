@@ -27,23 +27,8 @@ This document defines the planned **FastAPI HTTP REST** API surface connecting p
 | **Alerts (v1)** | `POST` | `/api/v1/alerts/{alert_id}/acknowledge` | Acknowledge active alert (`200`/`400`/`404`/`409`) | **Implemented & Tested** |
 | **Report CSV (v1)** | `GET` | `/api/v1/reports/telemetry.csv` | Stream persisted SQLite telemetry as UTF-8 17-column CSV (`text/csv; charset=utf-8`, attachment, optional `?device_id=`, inclusive UTC `?start_time=`/`?end_time=`, `422`/`413`/`500`) | **Implemented & Tested** |
 | **Report TXT (v1)** | `GET` | `/api/v1/reports/summary.txt` | Return UTF-8 plain-text telemetry & alert summary (`text/plain; charset=utf-8`, attachment, optional `?device_id=`, inclusive UTC `?start_time=`/`?end_time=`, `422`/`413`/`500`) | **Implemented & Tested** |
-| **Health** | `GET` | `/api/health` | Legacy planned alias | Planned |
-| **Ingestion** | `POST` | `/api/telemetry` | Ingest telemetry payload from ESP32 or virtual simulator | Planned |
-| **Telemetry** | `GET` | `/api/telemetry/latest` | Fetch latest readings across devices or by `device_id` | Planned |
-| **Telemetry** | `GET` | `/api/telemetry/history` | Query time-range readings with optional aggregation interval | Planned |
-| **AQI** | `GET` | `/api/aqi/current` | Return latest AQI score, category, and dominant pollutant | Planned |
-| **AQI** | `GET` | `/api/aqi/trends` | Return historical AQI trend series | Planned |
-| **Devices** | `GET` | `/api/devices` | List registered ESP32 and virtual devices with status | Planned |
-| **Devices** | `POST` | `/api/devices` | Register a new physical or virtual sensor node | Planned |
-| **Alerts** | `GET` | `/api/alerts` | List active, acknowledged, and resolved alerts | Planned |
-| **Alerts** | `PATCH` | `/api/alerts/{alert_id}` | Acknowledge or resolve an alert | Planned |
-| **Calibration** | `GET` | `/api/calibration/{sensor_id}` | Retrieve calibration history and active offsets | Planned |
-| **Calibration** | `POST` | `/api/calibration/{sensor_id}` | Record a new calibration entry | Planned |
-| **Simulator** | `GET` | `/api/simulator/status` | View current virtual simulator state and active profile | Planned |
-| **Simulator** | `POST` | `/api/simulator/control` | Start, stop, or switch virtual simulation profile | Planned |
-| **Reports** | `GET` | `/api/reports/export` | Export filtered telemetry/AQI summary from stored SQLite readings (**CSV**, plain-text **TXT**; PDF optional) | Planned |
 
-> **Optional Future Enhancements (Not in Initial Baseline):** WebSocket live push (e.g., `/ws/live`) and MQTT ingestion may be considered after the HTTP REST + Streamlit auto-refresh baseline is implemented and tested.
+> **Optional Future Enhancements (Not Implemented):** Device registry (`GET /api/v1/devices`), calibration logs, simulator control endpoints, PDF report export, authentication/TLS, WebSocket push, and MQTT ingestion.
 
 ---
 
@@ -65,7 +50,7 @@ The telemetry schema stores two distinct UTC timestamps:
 
 ## Implemented Telemetry Payload Format (Flat 10-Field Contract)
 
-> Implemented & tested across `simulator/`, `POST /api/v1/readings`, and SQLite persistence. See [SENSOR_DATA_CONTRACT_AND_COMPATIBILITY.md](SENSOR_DATA_CONTRACT_AND_COMPATIBILITY.md).
+> Implemented & tested across `simulator/`, `POST /api/v1/readings`, and SQLite persistence. See [SIMULATOR_AND_DATA_CONTRACT.md](SIMULATOR_AND_DATA_CONTRACT.md).
 
 ```json
 {
