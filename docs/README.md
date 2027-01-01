@@ -63,6 +63,7 @@ All technical documentation lives exclusively inside `docs/`.
 - [ESP32_BOARD_SELECTION_AND_REQUIREMENTS.md](ESP32_BOARD_SELECTION_AND_REQUIREMENTS.md) — Phase 3 selected ESP32 baseline board (`ESP32-DevKitC V4` / `ESP32-WROOM-32E-N4`), candidate comparison, interface compatibility, and power requirements.
 - [ESP32_GPIO_AND_SENSOR_PIN_MAPPING.md](ESP32_GPIO_AND_SENSOR_PIN_MAPPING.md) — Phase 3 proposed GPIO, `UART2`, `ADC1`, and digital pin mapping with reserved/avoided pins and alternatives.
 - [SENSOR_POWER_SUPPLY_AND_ELECTRICAL_CONNECTIONS.md](SENSOR_POWER_SUPPLY_AND_ELECTRICAL_CONNECTIONS.md) — Phase 3 power architecture (`5V/2A` regulated rail), current budget, conditional MQ voltage dividers, DHT22 pull-up, and power distribution diagram.
+- [COMPLETE_CIRCUIT_ARCHITECTURE.md](COMPLETE_CIRCUIT_ARCHITECTURE.md) — Phase 3 consolidated system, power, and signal-interface circuit diagrams, complete connection table, and safety checklist.
 
 ### Sensors, Calibration, and Virtual Simulation
 - [SENSOR_AND_COMPONENT_SELECTION_CRITERIA.md](SENSOR_AND_COMPONENT_SELECTION_CRITERIA.md) — Phase 2 selection criteria for sensors, controller/communication, software components, accuracy rules, and evaluation checklist.
