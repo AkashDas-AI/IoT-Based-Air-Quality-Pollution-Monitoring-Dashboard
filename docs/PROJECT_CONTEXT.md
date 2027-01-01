@@ -3,7 +3,7 @@
 - **Project Title:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Project Author:** Akash Das
 - **Category:** Internet of Things (IoT), Environmental Monitoring, Embedded Systems, Python Development, Data Analytics, and Dashboard Development
-- **Current Phase:** Phase 6 – Alert Generation (**READY FOR OWNER REVIEW**; Phase 7 Not Started)
+- **Current Phase:** Phase 7 – Dashboard Integration (**READY FOR OWNER APPROVAL**; Phase 8 Not Started)
 - **Last Updated:** 2027-01-01
 
 ---
@@ -21,8 +21,8 @@ Develop an end-to-end IoT-based air quality and pollution monitoring system that
 3. **Phase 3 – Circuit Design and Simulation:** `ESP32-DevKitC V4` (`ESP32-WROOM-32E-N4`) selection, GPIO mapping (`16/17/34/35/23`), `5V/2A` power architecture, complete circuit diagrams, simulation/verification strategy, and Task 6 audit. *(Closed / Approved — see `PHASE_THREE_AUDIT_REPORT.md`)*
 4. **Phase 4 – Sensor Data Reading:** Virtual sensor acquisition, validation, monotonic interval scheduler, HTTPX transport, FastAPI `v1` health/ingestion (`persisted: false`), scenario tests (`62 passed`), and Task 6 audit. *(Closed / Approved — see `PHASE_FOUR_AUDIT_REPORT.md`)*
 5. **Phase 5 – AQI and Pollution Threshold Logic:** Project-defined PM2.5/PM10 classification engine, immutable thresholds, official CPCB AQI data-readiness evaluator (no numeric AQI calculated), FastAPI integration, E2E validation (`132 passed`), and Task 6 audit. *(Closed / Approved — see `PHASE_FIVE_AUDIT_REPORT.md`)*
-6. **Phase 6 – Alert Generation:** Project-defined alert rules, in-memory thread-safe alert engine, deduplication/cooldown, escalation/de-escalation/acknowledgement/recovery, FastAPI `lifespan` integration & `/api/v1/alerts` APIs, validation (`167 passed`), and Task 5 audit. *(**READY FOR OWNER REVIEW** — see `PHASE_SIX_AUDIT_REPORT.md`; Phase 7 Not Started)*
-7. **Phase 7 – Dashboard Integration:** Streamlit dashboard, current readings, PM2.5/PM10, temperature/humidity, gas sensor response, pollution status, alerts, device status, auto-refresh. *(Not Started)*
+6. **Phase 6 – Alert Generation:** Project-defined alert rules, in-memory thread-safe alert engine, deduplication/cooldown, escalation/de-escalation/acknowledgement/recovery, FastAPI `lifespan` integration & `/api/v1/alerts` APIs, validation (`167 passed`), and Task 5 audit. *(Closed / Approved — see `PHASE_SIX_AUDIT_REPORT.md`)*
+7. **Phase 7 – Dashboard Integration:** In-memory `/readings/{latest,recent}` APIs, backend-independent `dashboard/` HTTPX client/formatters, Streamlit overview, 7 KPI cards, pollution panel, alert panel + acknowledgement, retained in-memory Plotly charts, live E2E verification (`203 passed`), and Task 7 audit. *(**READY FOR OWNER APPROVAL** — see `PHASE_SEVEN_AUDIT_REPORT.md`; Phase 8 Not Started)*
 8. **Phase 8 – Data Logging:** SQLite database, schema, timestamps, device ID, historical readings, alert history, validation and integrity. *(Not Started)*
 9. **Phase 9 – Visualization and Report Generation:** Plotly charts, historical trends, min/max/avg statistics, CSV export, daily summaries, optional PDF reports. *(Not Started)*
 10. **Phase 10 – GitHub Upload:** Repository organization, Git history, README, architecture/circuit diagrams, screenshots, installation/simulation/testing docs, final presentation. *(Not Started)*
@@ -62,6 +62,6 @@ Develop an end-to-end IoT-based air quality and pollution monitoring system that
 
 ## Current Execution Boundary
 
-- **Completed:** Phases 1–5 closed/approved; Phase 6 Tasks 1–5 implemented, validated (`167 passed, 15 upstream warnings`), and audited (**READY FOR OWNER REVIEW**).
-- **Not Authorized Yet:** Phase 7 (Dashboard Integration) and any SQLite persistence, external notifications, official numeric AQI calculation, Plotly charts, report exports, or ESP32 firmware implementation.
-- **Code Status:** `simulator/` and `backend/` ingestion + classification + AQI readiness + in-memory alert engine/endpoints exist and are tested; no SQLite persistence, external notifications, dashboard UI, or ESP32 firmware exists yet.
+- **Completed:** Phases 1–6 closed/approved; Phase 7 Tasks 1–7 implemented, validated (`203 passed, 15 upstream warnings`), and audited (**READY FOR OWNER APPROVAL**).
+- **Not Authorized Yet:** Phase 8 (Data Logging / SQLite persistence) and any external notifications, official numeric AQI calculation, report exports, or ESP32 firmware implementation.
+- **Code Status:** `simulator/`, `backend/` (ingestion, classification, readiness, alert engine, in-memory telemetry store), and `dashboard/` (Streamlit + Plotly UI) exist and are tested; no SQLite persistence, external notifications, or ESP32 firmware exists yet.

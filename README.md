@@ -1,7 +1,7 @@
 # IoT-Based Air Quality & Pollution Monitoring Dashboard
 
 **Author:** Akash Das  
-**Status:** Under Development — Phase 7 (Dashboard Integration — Task 5 Alert Panel & Plotly Charts IMPLEMENTED – TESTED; In-Memory Only)  
+**Status:** Under Development — Phase 7 (Dashboard Integration — PASS / READY FOR OWNER APPROVAL; Phase 8 Not Started)  
 **Repository Mode:** Local Git Repository (`main` branch; not yet published to GitHub)
 
 ---
@@ -10,7 +10,7 @@
 
 The **IoT-Based Air Quality & Pollution Monitoring Dashboard** is a modular Internet of Things (IoT) platform designed to collect environmental measurements through either physical ESP32-connected sensors or a Python virtual sensor simulator, process and validate readings through a FastAPI backend, evaluate configured pollution thresholds and alerts, store historical telemetry in SQLite, and present live insights, trends, and downloadable reports through a local Streamlit + Plotly dashboard.
 
-> **Current Status:** This application is currently **under development**. Phases 1–5 are complete/closed, and **Phase 6 (Alert Generation — in-memory pollution alert engine, lifecycle, deduplication/cooldown, FastAPI `lifespan` integration, and `/api/v1/alerts` endpoints) is implemented, tested (`167 passed`), and READY FOR OWNER REVIEW**. SQLite persistence, official numeric AQI calculation, external notifications, Streamlit dashboard, reporting, and physical ESP32 firmware have **not** been implemented yet.
+> **Current Status:** This application is currently **under development**. Phases 1–6 are complete/closed, and **Phase 7 (Dashboard Integration — Streamlit overview, 7 KPI cards, pollution panel, alert panel + acknowledgement, retained in-memory Plotly charts, and `/api/v1/readings/{latest,recent}` APIs) is implemented, tested (`203 passed`), and READY FOR OWNER APPROVAL**. SQLite persistence (Phase 8), official numeric AQI calculation, external notifications, and physical ESP32 firmware have **not** been implemented yet.
 
 ---
 
