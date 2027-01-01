@@ -411,7 +411,7 @@ See [docs/TESTING_AND_VALIDATION_REPORTS.md](docs/TESTING_AND_VALIDATION_REPORTS
 
 ### Continuous Integration (GitHub Actions)
 
-The repository includes [.github/workflows/python-tests.yml](.github/workflows/python-tests.yml), which runs `pytest tests -q` on `ubuntu-latest` with Python `3.11` for pushes to `main` and pull requests targeting `main`. It installs dependencies from `requirements.txt` with pip caching, uses read-only `contents: read` permissions, requires no hardware or secrets, and relies on isolated temporary/in-memory SQLite test databases. First remote execution occurs once the repository is pushed to GitHub.
+The repository includes [.github/workflows/python-tests.yml](.github/workflows/python-tests.yml), which runs `python -m pytest tests -q` on `ubuntu-latest` with Python `3.11` for pushes to `main` and pull requests targeting `main`. It installs dependencies from `requirements.txt` with pip caching, uses read-only `contents: read` permissions, requires no hardware or secrets, and relies on isolated temporary/in-memory SQLite test databases. First remote execution occurs once the repository is pushed to GitHub.
 
 ---
 
