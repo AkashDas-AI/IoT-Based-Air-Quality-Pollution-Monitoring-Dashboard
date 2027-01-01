@@ -101,6 +101,7 @@ All technical documentation lives exclusively inside `docs/`.
 - [EXECUTION_LOG.md](EXECUTION_LOG.md) — Chronological audit log of project actions and phase updates.
 - [TESTING_AND_VALIDATION_REPORTS.md](TESTING_AND_VALIDATION_REPORTS.md) — Test strategy, validation logs, and report template.
 - [PHASE_FOUR_TEST_EXECUTION_REPORT.md](PHASE_FOUR_TEST_EXECUTION_REPORT.md) — Phase 4 scenario, failure, retry, and scheduling execution results (`62 passed, 0 failed, 0 skipped`).
+- [PHASE_FIVE_TEST_EXECUTION_REPORT.md](PHASE_FIVE_TEST_EXECUTION_REPORT.md) — Phase 5 classification, AQI readiness, and E2E API test execution results (`132 passed, 0 failed, 0 skipped`).
 - [PHASE_TWO_AUDIT_REPORT.md](PHASE_TWO_AUDIT_REPORT.md) — Comprehensive Phase 2 technical, consistency, telemetry-contract, and documentation integrity audit report.
 - [PHASE_THREE_AUDIT_REPORT.md](PHASE_THREE_AUDIT_REPORT.md) — Comprehensive Phase 3 hardware, GPIO, power, circuit, simulation-strategy, and Git checkpoint audit report.
 - [PHASE_FOUR_AUDIT_REPORT.md](PHASE_FOUR_AUDIT_REPORT.md) — Comprehensive Phase 4 sensor acquisition, validation, scheduler, HTTPX/FastAPI integration, test (`62 passed`), and Git checkpoint audit report.
