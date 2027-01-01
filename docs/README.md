@@ -3,7 +3,7 @@
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
 - **Entry Point:** `docs/README.md`
-- **Current Status:** Phase 7 READY FOR OWNER APPROVAL (All Tasks 1–7 Audited; 203/203 Tests Passed; Phase 8 Not Started)
+- **Current Status:** Phase 8 – Task 1 READY FOR REVIEW (SQLite Architecture & DDL Designed; No DB Code Implemented Yet)
 - **Last Updated:** 2027-01-01
 
 ---
@@ -92,6 +92,7 @@ All technical documentation lives exclusively inside `docs/`.
 - [BACKEND_API_SENSOR_INTEGRATION.md](BACKEND_API_SENSOR_INTEGRATION.md) — Phase 4 implemented FastAPI health/ingestion endpoints, HTTPX transport, scheduler runner, `.env.example` config, and integration test results (no SQLite yet).
 - [TELEMETRY_QUERY_API_AND_IN_MEMORY_STORE.md](TELEMETRY_QUERY_API_AND_IN_MEMORY_STORE.md) — Phase 7 bounded thread-safe in-memory telemetry store and `GET /api/v1/readings/latest` & `/recent` APIs (`10` new tests; `177/177` passing).
 - [DATABASE_DESIGN.md](DATABASE_DESIGN.md) — Conceptual entity-relationship diagram, indexing strategy, retention policy, and migration plan.
+- [SQLITE_DATABASE_ARCHITECTURE.md](SQLITE_DATABASE_ARCHITECTURE.md) — Phase 8 implementation-ready SQLite architecture, validated DDL (`telemetry_readings`, `alerts`, `alert_events`, `schema_migrations`), WAL/FK config, and migration plan.
 
 ### Frontend Dashboard and Reporting
 - [FRONTEND_DASHBOARD.md](FRONTEND_DASHBOARD.md) — Local Streamlit + Plotly dashboard fields, graphs, alert widget, cloud clarification, and required screenshot evidence.
@@ -162,7 +163,7 @@ All technical documentation lives exclusively inside `docs/`.
 
 ## Project Status
 
-- **Current Phase:** Phase 7 – Dashboard Integration (**READY FOR OWNER APPROVAL**; Phase 8 Not Started)
+- **Current Phase:** Phase 8 – Data Logging (Task 1 SQLite Architecture **READY FOR REVIEW**; no database code implemented yet)
 - **Application Code:** Virtual sensor simulator, validation, scheduler, HTTPX transport, FastAPI `v1` health/ingestion endpoints, project-defined PM2.5/PM10 classifier, and official CPCB AQI data-readiness evaluator implemented & tested (no SQLite persistence, numeric official AQI, alerts, or Streamlit UI yet)
 - **Dependencies Installed:** Baseline Python packages installed in `.venv` from `requirements.txt` (verified)
 - **Hardware / Firmware (Deferred Future Version):** Arduino IDE, ESP32 board core, physical sensors, firmware, and Serial Monitor testing are **deferred** and not installed/verified.

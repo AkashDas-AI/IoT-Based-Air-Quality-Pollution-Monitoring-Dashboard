@@ -4,7 +4,7 @@
 - **Author:** Akash Das
 - **Documentation Directory:** `docs/`
 - **Main Entry Point:** [README.md](README.md)
-- **Current Status:** Phase 7 – READY FOR OWNER APPROVAL (All Tasks 1–7 Audited; 203/203 Passing; Phase 8 Not Started)
+- **Current Status:** Phase 8 – Task 1 READY FOR REVIEW (SQLite Architecture & DDL Designed; No DB Code Implemented Yet)
 - **Last Updated:** 2027-01-01
 
 ---
@@ -48,7 +48,8 @@ This directory is the single source of truth for all technical documentation of 
 | [POLLUTION_CLASSIFICATION_ENGINE.md](POLLUTION_CLASSIFICATION_ENGINE.md) | Implemented standalone threshold config, deterministic classifier, result structure, and pytest results (`35 passed`) | IMPLEMENTED – TESTED |
 | [OFFICIAL_AQI_DATA_READINESS.md](OFFICIAL_AQI_DATA_READINESS.md) | Standalone official CPCB AQI data-sufficiency & readiness evaluator (no AQI calculated; `15 passed`) | IMPLEMENTED – TESTED |
 | [POLLUTION_CLASSIFICATION_API_INTEGRATION.md](POLLUTION_CLASSIFICATION_API_INTEGRATION.md) | FastAPI `POST /api/v1/readings` integration of project classification and official AQI readiness (`119 passed`) | IMPLEMENTED – TESTED |
-| [DATABASE_DESIGN.md](DATABASE_DESIGN.md) | Schema design, entity relationships, indexing, and data retention policy | Planned |
+| [DATABASE_DESIGN.md](DATABASE_DESIGN.md) | Schema design, entity relationships, indexing, and data retention policy | Conceptual Baseline |
+| [SQLITE_DATABASE_ARCHITECTURE.md](SQLITE_DATABASE_ARCHITECTURE.md) | Phase 8 implementation-ready SQLite architecture, validated DDL, WAL/FK config, indexes, and migration plan | READY FOR REVIEW |
 | [API_REFERENCE.md](API_REFERENCE.md) | REST API endpoints (`v1` health/ingestion implemented), payload contracts, and error handling | Task 4 Implemented |
 | [BACKEND_API_SENSOR_INTEGRATION.md](BACKEND_API_SENSOR_INTEGRATION.md) | Implemented FastAPI ingestion/health, HTTPX transport, scheduler runner, config, and integration tests (no DB yet) | IMPLEMENTED – TESTED |
 | [TELEMETRY_QUERY_API_AND_IN_MEMORY_STORE.md](TELEMETRY_QUERY_API_AND_IN_MEMORY_STORE.md) | Bounded thread-safe in-memory telemetry store, `GET /api/v1/readings/latest` & `/recent` (`10` new tests) | IMPLEMENTED – TESTED |
@@ -87,8 +88,8 @@ This directory is the single source of truth for all technical documentation of 
 | Phase 4 | Sensor Data Reading | Closed / Approved (`PHASE_FOUR_AUDIT_REPORT.md`) | `VIRTUAL_SENSOR_ACQUISITION_IMPLEMENTATION.md`, `SENSOR_READING_VALIDATION.md`, `SENSOR_SAMPLING_AND_SCHEDULING.md`, `BACKEND_API_SENSOR_INTEGRATION.md`, `PHASE_FOUR_TEST_EXECUTION_REPORT.md`, `PHASE_FOUR_AUDIT_REPORT.md`, `API_REFERENCE.md`, `BACKEND_MODULES.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `README.md`, `DOCUMENTATION_INDEX.md`, `EXECUTION_LOG.md` |
 | Phase 5 | AQI and Pollution Threshold Logic | READY FOR OWNER REVIEW (`PHASE_FIVE_AUDIT_REPORT.md`) | `POLLUTION_THRESHOLDS_AND_AQI_METHODOLOGY.md`, `POLLUTION_CLASSIFICATION_ENGINE.md`, `OFFICIAL_AQI_DATA_READINESS.md`, `POLLUTION_CLASSIFICATION_API_INTEGRATION.md`, `PHASE_FIVE_TEST_EXECUTION_REPORT.md`, `PHASE_FIVE_AUDIT_REPORT.md`, `API_REFERENCE.md`, `BACKEND_MODULES.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `README.md`, `DOCUMENTATION_INDEX.md`, `EXECUTION_LOG.md` |
 | Phase 6 | Alert Generation | Closed / Approved (`PHASE_SIX_AUDIT_REPORT.md`) | `ALERT_RULES_AND_LIFECYCLE.md`, `POLLUTION_ALERT_ENGINE.md`, `ALERT_API_INTEGRATION.md`, `PHASE_SIX_TEST_EXECUTION_REPORT.md`, `PHASE_SIX_AUDIT_REPORT.md`, `API_REFERENCE.md`, `BACKEND_MODULES.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `README.md`, `DOCUMENTATION_INDEX.md`, `EXECUTION_LOG.md` |
-| Phase 7 | Dashboard Integration | READY FOR OWNER APPROVAL (`PHASE_SEVEN_AUDIT_REPORT.md`) | `DASHBOARD_ARCHITECTURE_AND_UI_SPECIFICATION.md`, `TELEMETRY_QUERY_API_AND_IN_MEMORY_STORE.md`, `DASHBOARD_API_CLIENT_AND_FORMATTING.md`, `DASHBOARD_OVERVIEW_AND_LIVE_METRICS.md`, `DASHBOARD_ALERTS_AND_HISTORICAL_CHARTS.md`, `PHASE_SEVEN_TEST_EXECUTION_REPORT.md`, `PHASE_SEVEN_AUDIT_REPORT.md`, `FRONTEND_DASHBOARD.md`, `CONFIGURATION_AND_DEPENDENCIES.md`, `API_REFERENCE.md`, `BACKEND_MODULES.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `README.md`, `DOCUMENTATION_INDEX.md`, `EXECUTION_LOG.md` |
-| Phase 8 | Data Logging | Not Started | Pending |
+| Phase 7 | Dashboard Integration | Closed / Approved (`PHASE_SEVEN_AUDIT_REPORT.md`) | `DASHBOARD_ARCHITECTURE_AND_UI_SPECIFICATION.md`, `TELEMETRY_QUERY_API_AND_IN_MEMORY_STORE.md`, `DASHBOARD_API_CLIENT_AND_FORMATTING.md`, `DASHBOARD_OVERVIEW_AND_LIVE_METRICS.md`, `DASHBOARD_ALERTS_AND_HISTORICAL_CHARTS.md`, `PHASE_SEVEN_TEST_EXECUTION_REPORT.md`, `PHASE_SEVEN_AUDIT_REPORT.md`, `FRONTEND_DASHBOARD.md`, `CONFIGURATION_AND_DEPENDENCIES.md`, `API_REFERENCE.md`, `BACKEND_MODULES.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `README.md`, `DOCUMENTATION_INDEX.md`, `EXECUTION_LOG.md` |
+| Phase 8 | Data Logging | Task 1 Design READY FOR REVIEW | `SQLITE_DATABASE_ARCHITECTURE.md`, `DATABASE_DESIGN.md`, `README.md`, `DOCUMENTATION_INDEX.md`, `EXECUTION_LOG.md` |
 | Phase 9 | Visualization and Report Generation | Not Started | Pending |
 | Phase 10 | GitHub Upload | Not Started | Pending |
 

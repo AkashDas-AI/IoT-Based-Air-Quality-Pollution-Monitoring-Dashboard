@@ -1,7 +1,7 @@
 # IoT-Based Air Quality & Pollution Monitoring Dashboard
 
 **Author:** Akash Das  
-**Status:** Under Development — Phase 7 (Dashboard Integration — PASS / READY FOR OWNER APPROVAL; Phase 8 Not Started)  
+**Status:** Under Development — Phase 8 (Data Logging — Task 1 SQLite Architecture READY FOR REVIEW; No DB Code Implemented Yet)  
 **Repository Mode:** Local Git Repository (`main` branch; not yet published to GitHub)
 
 ---
