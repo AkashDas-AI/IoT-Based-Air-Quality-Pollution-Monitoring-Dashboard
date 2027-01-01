@@ -2,7 +2,7 @@
 
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
-- **Status:** Phase 3 – READY FOR OWNER REVIEW (Simulation-First Policy; Phase 4 Not Started)
+- **Status:** Phase 4 – READY FOR OWNER REVIEW (Simulation-First Policy; Phase 5 Not Started)
 - **Last Updated:** 2027-01-01
 
 ---
@@ -55,8 +55,8 @@ The **IoT-Based Air Quality & Pollution Monitoring Dashboard** is an end-to-end 
 | --- | --- | --- | --- |
 | Phase 1 | Environment Setup | Python 3.11, `.venv`, baseline dependencies, SQLite, VS Code, Git/local repo, directory structure, verification (Arduino/ESP32 deferred) | READY FOR REVIEW |
 | Phase 2 | Sensor and Component Selection | Selection criteria, PMS5003/MQ-135/MQ-2/DHT22 specs, controller/HTTP REST, software components, unified JSON contract, Task 6 audit | Audited (`PHASE_TWO_AUDIT_REPORT.md`) |
-| Phase 3 | Circuit Design and Simulation | `ESP32-DevKitC V4` selection, GPIO mapping, `5V/2A` power architecture, complete circuit diagrams, simulation/verification strategy, Task 6 audit | READY FOR OWNER REVIEW |
-| Phase 4 | Sensor Data Reading | ESP32 firmware, sensor acquisition, Python virtual simulator, validation, standardized format, backend comms | Not Started |
+| Phase 3 | Circuit Design and Simulation | `ESP32-DevKitC V4` selection, GPIO mapping, `5V/2A` power architecture, complete circuit diagrams, simulation/verification strategy, Task 6 audit | Closed / Approved (`PHASE_THREE_AUDIT_REPORT.md`) |
+| Phase 4 | Sensor Data Reading | Virtual sensor simulator, validation, monotonic scheduler, HTTPX transport, FastAPI `v1` health/ingestion (`persisted: false`), scenario tests (`62 passed`), Task 6 audit | READY FOR OWNER REVIEW |
 | Phase 5 | AQI and Pollution Threshold Logic | Validation, thresholds, PM2.5/PM10 interpretation, CPCB National AQI where valid, educational vs. official labels | Not Started |
 | Phase 6 | Alert Generation | Threshold alerts, warning levels, alert history, dashboard warnings, optional LED/buzzer, cooldowns | Not Started |
 | Phase 7 | Dashboard Integration | Streamlit dashboard, live readings, PM/temp/humidity/gas status, alerts, device status, auto-refresh | Not Started |
