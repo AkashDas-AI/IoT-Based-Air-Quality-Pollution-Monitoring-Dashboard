@@ -2,7 +2,7 @@
 
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
-- **Status:** Active (Phase 6 – Task 5 Final Audit Suite Executed: `167 passed, 15 warnings`)
+- **Status:** Active (Phase 7 – Task 2 Telemetry Query API Executed: `177 passed, 15 warnings`)
 - **Last Updated:** 2027-01-01
 
 ---
@@ -56,6 +56,7 @@
 | 2027-01-01 | Phase 6 – Task 3 | FastAPI alert API integration + full suite (`pytest tests -v`) | PASS | Focused: `10 passed, 1 warning in 0.76s`; Full suite: `159 passed, 15 warnings in 2.96s` (`0 failed`, `0 skipped`) — see [ALERT_API_INTEGRATION.md](ALERT_API_INTEGRATION.md) |
 | 2027-01-01 | Phase 6 – Task 4 | Comprehensive Phase 6 alert validation (`pytest tests -v`) | PASS | Unit: `17 passed in 0.08s`; API integration: `10 passed in 0.97s`; E2E validation: `8 passed in 0.74s`; Full suite: `167 passed, 15 warnings in 2.90s` (`0 failed`, `0 skipped`) — see [PHASE_SIX_TEST_EXECUTION_REPORT.md](PHASE_SIX_TEST_EXECUTION_REPORT.md) |
 | 2027-01-01 | Phase 6 – Task 5 | Final Phase 6 audit suite re-run (`pytest tests -v`) | PASS | `167 passed, 15 warnings in 3.04s` (`0 failed`, `0 skipped`, 15 upstream `StarletteDeprecationWarning` warnings) — see [PHASE_SIX_AUDIT_REPORT.md](PHASE_SIX_AUDIT_REPORT.md) |
+| 2027-01-01 | Phase 7 – Task 2 | In-memory telemetry store & query APIs (`pytest tests -v`) | PASS | Unit: `5 passed in 0.07s`; API integration: `5 passed, 1 warning in 0.78s`; Full suite: `177 passed, 15 warnings in 3.25s` (`0 failed`, `0 skipped`) — see [TELEMETRY_QUERY_API_AND_IN_MEMORY_STORE.md](TELEMETRY_QUERY_API_AND_IN_MEMORY_STORE.md) |
 | 2026-12-31 | Phase 1 | Directory structure & `.gitkeep` check | PASS | 18 organizational leaf directories created with `.gitkeep`; zero application source code created |
 
 ---

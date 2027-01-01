@@ -4,7 +4,7 @@
 - **Author:** Akash Das
 - **Documentation Directory:** `docs/`
 - **Main Entry Point:** [README.md](README.md)
-- **Current Status:** Phase 7 – Task 1 READY FOR REVIEW (Dashboard Architecture & UI Specification Defined; No UI Code Implemented)
+- **Current Status:** Phase 7 – Task 2 IMPLEMENTED – TESTED (`177/177` Passing; In-Memory Only; No UI Yet)
 - **Last Updated:** 2027-01-01
 
 ---
@@ -51,6 +51,7 @@ This directory is the single source of truth for all technical documentation of 
 | [DATABASE_DESIGN.md](DATABASE_DESIGN.md) | Schema design, entity relationships, indexing, and data retention policy | Planned |
 | [API_REFERENCE.md](API_REFERENCE.md) | REST API endpoints (`v1` health/ingestion implemented), payload contracts, and error handling | Task 4 Implemented |
 | [BACKEND_API_SENSOR_INTEGRATION.md](BACKEND_API_SENSOR_INTEGRATION.md) | Implemented FastAPI ingestion/health, HTTPX transport, scheduler runner, config, and integration tests (no DB yet) | IMPLEMENTED – TESTED |
+| [TELEMETRY_QUERY_API_AND_IN_MEMORY_STORE.md](TELEMETRY_QUERY_API_AND_IN_MEMORY_STORE.md) | Bounded thread-safe in-memory telemetry store, `GET /api/v1/readings/latest` & `/recent` (`10` new tests) | IMPLEMENTED – TESTED |
 | [BACKEND_MODULES.md](BACKEND_MODULES.md) | Backend service modules, internal workflows, and inter-module dependencies | Planned |
 | [FRONTEND_DASHBOARD.md](FRONTEND_DASHBOARD.md) | Local Streamlit + Plotly dashboard fields, graphs, alert widget, cloud clarification, and screenshot evidence | Baseline / Spec Linked |
 | [DASHBOARD_ARCHITECTURE_AND_UI_SPECIFICATION.md](DASHBOARD_ARCHITECTURE_AND_UI_SPECIFICATION.md) | Phase 7 architecture (`dashboard/`), UI layout, API mapping, latest-reading gap, freshness, config, and task breakdown | READY FOR REVIEW |
@@ -81,7 +82,7 @@ This directory is the single source of truth for all technical documentation of 
 | Phase 4 | Sensor Data Reading | Closed / Approved (`PHASE_FOUR_AUDIT_REPORT.md`) | `VIRTUAL_SENSOR_ACQUISITION_IMPLEMENTATION.md`, `SENSOR_READING_VALIDATION.md`, `SENSOR_SAMPLING_AND_SCHEDULING.md`, `BACKEND_API_SENSOR_INTEGRATION.md`, `PHASE_FOUR_TEST_EXECUTION_REPORT.md`, `PHASE_FOUR_AUDIT_REPORT.md`, `API_REFERENCE.md`, `BACKEND_MODULES.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `README.md`, `DOCUMENTATION_INDEX.md`, `EXECUTION_LOG.md` |
 | Phase 5 | AQI and Pollution Threshold Logic | READY FOR OWNER REVIEW (`PHASE_FIVE_AUDIT_REPORT.md`) | `POLLUTION_THRESHOLDS_AND_AQI_METHODOLOGY.md`, `POLLUTION_CLASSIFICATION_ENGINE.md`, `OFFICIAL_AQI_DATA_READINESS.md`, `POLLUTION_CLASSIFICATION_API_INTEGRATION.md`, `PHASE_FIVE_TEST_EXECUTION_REPORT.md`, `PHASE_FIVE_AUDIT_REPORT.md`, `API_REFERENCE.md`, `BACKEND_MODULES.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `README.md`, `DOCUMENTATION_INDEX.md`, `EXECUTION_LOG.md` |
 | Phase 6 | Alert Generation | Closed / Approved (`PHASE_SIX_AUDIT_REPORT.md`) | `ALERT_RULES_AND_LIFECYCLE.md`, `POLLUTION_ALERT_ENGINE.md`, `ALERT_API_INTEGRATION.md`, `PHASE_SIX_TEST_EXECUTION_REPORT.md`, `PHASE_SIX_AUDIT_REPORT.md`, `API_REFERENCE.md`, `BACKEND_MODULES.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `README.md`, `DOCUMENTATION_INDEX.md`, `EXECUTION_LOG.md` |
-| Phase 7 | Dashboard Integration | Task 1 Design READY FOR REVIEW | `DASHBOARD_ARCHITECTURE_AND_UI_SPECIFICATION.md`, `FRONTEND_DASHBOARD.md`, `README.md`, `DOCUMENTATION_INDEX.md`, `EXECUTION_LOG.md` |
+| Phase 7 | Dashboard Integration | Task 2 IMPLEMENTED – TESTED | `DASHBOARD_ARCHITECTURE_AND_UI_SPECIFICATION.md`, `TELEMETRY_QUERY_API_AND_IN_MEMORY_STORE.md`, `FRONTEND_DASHBOARD.md`, `API_REFERENCE.md`, `BACKEND_MODULES.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `README.md`, `DOCUMENTATION_INDEX.md`, `EXECUTION_LOG.md` |
 | Phase 8 | Data Logging | Not Started | Pending |
 | Phase 9 | Visualization and Report Generation | Not Started | Pending |
 | Phase 10 | GitHub Upload | Not Started | Pending |

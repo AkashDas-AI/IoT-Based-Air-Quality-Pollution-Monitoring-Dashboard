@@ -3,7 +3,7 @@
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
 - **Entry Point:** `docs/README.md`
-- **Current Status:** Phase 7 – Task 1 READY FOR REVIEW (Dashboard Architecture & UI Specification Defined; No UI Code Implemented)
+- **Current Status:** Phase 7 – Task 2 IMPLEMENTED – TESTED (`177/177` Tests Passed; Latest/Recent APIs Live In-Memory; No UI Yet)
 - **Last Updated:** 2027-01-01
 
 ---
@@ -90,6 +90,7 @@ All technical documentation lives exclusively inside `docs/`.
 - [BACKEND_MODULES.md](BACKEND_MODULES.md) — Planned backend service modules, responsibilities, and inter-module dependency flow.
 - [API_REFERENCE.md](API_REFERENCE.md) — Planned FastAPI HTTP REST endpoint inventory, telemetry payload contract, error responses, and security plan.
 - [BACKEND_API_SENSOR_INTEGRATION.md](BACKEND_API_SENSOR_INTEGRATION.md) — Phase 4 implemented FastAPI health/ingestion endpoints, HTTPX transport, scheduler runner, `.env.example` config, and integration test results (no SQLite yet).
+- [TELEMETRY_QUERY_API_AND_IN_MEMORY_STORE.md](TELEMETRY_QUERY_API_AND_IN_MEMORY_STORE.md) — Phase 7 bounded thread-safe in-memory telemetry store and `GET /api/v1/readings/latest` & `/recent` APIs (`10` new tests; `177/177` passing).
 - [DATABASE_DESIGN.md](DATABASE_DESIGN.md) — Conceptual entity-relationship diagram, indexing strategy, retention policy, and migration plan.
 
 ### Frontend Dashboard and Reporting
@@ -156,7 +157,7 @@ All technical documentation lives exclusively inside `docs/`.
 
 ## Project Status
 
-- **Current Phase:** Phase 7 – Dashboard Integration (Task 1 Architecture **READY FOR REVIEW**; no Streamlit code implemented yet)
+- **Current Phase:** Phase 7 – Dashboard Integration (Task 2 Latest/Recent APIs **IMPLEMENTED – TESTED**; no Streamlit UI code yet)
 - **Application Code:** Virtual sensor simulator, validation, scheduler, HTTPX transport, FastAPI `v1` health/ingestion endpoints, project-defined PM2.5/PM10 classifier, and official CPCB AQI data-readiness evaluator implemented & tested (no SQLite persistence, numeric official AQI, alerts, or Streamlit UI yet)
 - **Dependencies Installed:** Baseline Python packages installed in `.venv` from `requirements.txt` (verified)
 - **Hardware / Firmware (Deferred Future Version):** Arduino IDE, ESP32 board core, physical sensors, firmware, and Serial Monitor testing are **deferred** and not installed/verified.

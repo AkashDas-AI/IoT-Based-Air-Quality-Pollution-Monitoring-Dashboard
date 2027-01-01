@@ -40,8 +40,8 @@ Actual repository inspection confirmed:
 | `/api/v1/alerts` | `GET` | **Implemented & Tested** | Open (`active` & `acknowledged`) alerts, optional `?device_id=`, `storage_mode: "in_memory_only"` |
 | `/api/v1/alerts/history` | `GET` | **Implemented & Tested** | Bounded resolved alerts (`oldest_to_newest`), optional `?device_id=`, `max_history_entries` |
 | `/api/v1/alerts/{alert_id}/acknowledge` | `POST` | **Implemented & Tested** | Active alert acknowledgement (`200`/`400`/`404`/`409`) |
-| `/api/v1/readings/latest` | `GET` | **Missing Backend Capability** | **Required** for dashboard KPI cards, PM/temp/humidity display, and pollution status panel |
-| `/api/v1/readings/recent` | `GET` | **Missing Backend Capability** | **Optional** bounded in-memory ring buffer for session-scoped Plotly charts prior to Phase 8 SQLite |
+| `/api/v1/readings/latest` | `GET` | **Implemented & Tested (Task 2, in-memory)** | Returns latest accepted snapshot (`found`, `storage_mode`, `data`) for KPI cards & status panel |
+| `/api/v1/readings/recent` | `GET` | **Implemented & Tested (Task 2, in-memory)** | Bounded (`limit` `1..100`, `oldest_to_newest`) buffer for session-scoped Plotly charts prior to Phase 8 SQLite |
 | `/api/v1/readings/history` (persistent) | `GET` | **Deferred (Phase 8 SQLite)** | Persistent multi-day historical queries |
 
 ---
@@ -171,8 +171,8 @@ Proposed Plotly visualizations (clearly labeled axes, units, UTC timestamps, leg
 | `GET` | `/api/v1/alerts` | Implemented | `device_id?` | `alerts[]`, `count`, `storage_mode` | `200` | `metric_cards.py`, `alert_panel.py`, `charts.py` |
 | `GET` | `/api/v1/alerts/history` | Implemented | `device_id?` | `alerts[]`, `count`, `ordering`, `max_history_entries`, `storage_mode` | `200` | `alert_panel.py`, `charts.py` |
 | `POST` | `/api/v1/alerts/{alert_id}/acknowledge` | Implemented | Path `alert_id` | `status`, `alert`, `message`, `processed_at` | `200`, `400`, `404`, `409` | `alert_panel.py` |
-| `GET` | `/api/v1/readings/latest` | **Proposed (Future Task)** | `device_id?` | `data`, `pollution_classification`, `official_aqi_readiness`, `received_at`, `storage_mode` | `200`, `404` | `metric_cards.py`, `status_panel.py` |
-| `GET` | `/api/v1/readings/recent` | **Proposed Optional (Future Task)** | `device_id?`, `limit?` | `readings[]`, `count`, `max_entries`, `storage_mode` | `200` | `charts.py` |
+| `GET` | `/api/v1/readings/latest` | Implemented (Task 2) | `device_id?` | `found`, `storage_mode`, `data` | `200` | `metric_cards.py`, `status_panel.py` |
+| `GET` | `/api/v1/readings/recent` | Implemented (Task 2) | `device_id?`, `limit?` (`1..100`) | `items[]`, `count`, `limit`, `storage_mode`, `ordering` | `200`, `422` | `charts.py` |
 
 `POST /api/v1/readings` remains strictly for simulator/ESP32 ingestion and is **not** called by the dashboard.
 

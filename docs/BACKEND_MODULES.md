@@ -2,7 +2,7 @@
 
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
-- **Status:** Phase 6 – Task 3 Partially Implemented (`core/{config,thresholds,alert_config}.py`, `schemas/{telemetry,alerts}.py`, `services/{ingestion,pollution_classifier,aqi_readiness,alert_engine}.py`, `api/routes.py`, `main.py` — no SQLite/UI/notifications yet)
+- **Status:** Phase 7 – Task 2 Partially Implemented (`core/{config,thresholds,alert_config}.py`, `schemas/{telemetry,alerts}.py`, `services/{ingestion,telemetry_store,pollution_classifier,aqi_readiness,alert_engine}.py`, `api/routes.py`, `main.py` — no SQLite/UI/notifications yet)
 - **Last Updated:** 2027-01-01
 
 ---
