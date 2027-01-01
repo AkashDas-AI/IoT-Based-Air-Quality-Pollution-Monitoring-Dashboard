@@ -2,7 +2,7 @@
 
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
-- **Status:** Phase 9 – Task 5 Dashboard Report Download Integration **IMPLEMENTED – TESTED** (PDF export deferred; Task 6 E2E verification pending)
+- **Status:** Phase 9 – Task 6 End-to-End Reporting Workflow **VERIFIED** (`243/243` passing; Task 7 final audit pending; manual browser visual inspection not performed in sandbox)
 - **Last Updated:** 2027-01-01
 
 ---
