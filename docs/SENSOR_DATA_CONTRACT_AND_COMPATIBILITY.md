@@ -70,7 +70,7 @@ This document defines the unified logical sensor data contract shared between th
 - **UTC Representation:** Measurement timestamps must use **ISO 8601 UTC** (`YYYY-MM-DDTHH:MM:SSZ`). Local timezone formatting (e.g., IST) belongs strictly in the presentation/report layer.
 - **Timestamp Responsibility:** The data source generates the measurement timestamp (`timestamp`). In future ESP32 mode, if NTP is unavailable, the backend may record a fallback receipt timestamp while flagging the reading appropriately.
 - **Measurement Time vs. Receipt Time:** Distinguish **when the reading was captured** (`timestamp`) from **when FastAPI received it** (server receipt timestamp added during ingestion).
-- **Duplicates & Out-of-Order Packets:** Repeated `(device_id, timestamp)` submissions from retries should be detected/handled without corrupting history. Out-of-order packets must be ordered by measurement timestamp in historical charts and reports.
+- **Duplicates & Out-of-Order Packets:** Repeated `(device_id, timestamp)` submissions from retries should be detected/handled without corrupting history. *Limitation for Phase 8:* Timestamp-only uniqueness has edge cases (sub-second bursts sharing a second-level timestamp, or unsynced ESP32 NTP clocks causing collisions). Evaluate millisecond precision or an optional client-generated idempotency/request ID when designing the SQLite schema in Phase 8. Out-of-order packets must be ordered by measurement timestamp in historical charts and reports.
 
 ---
 
@@ -106,7 +106,7 @@ Internal acquisition methods differ (Python math vs. UART/ADC1/single-bus driver
 ## 8. Sampling and Data Quality Requirements
 
 - **PMS5003:** Streams internally every ~1 s; verify UART frame checksum (`0x42 0x4D` header) and allow airflow stabilization.
-- **MQ-135 & MQ-2:** Account for **> 48 h** initial burn-in (new/long-stored sensors) and minutes of daily warm-up before treating signals as steady.
+- **MQ-135 & MQ-2:** Account for **≥ 48 h** initial manufacturer-specified preheating/burn-in (new/long-stored sensors) and routine stabilization after power interruptions; under continuous powered operation, no repeated daily warm-up cycle is universally required.
 - **DHT22:** Enforce **≥ 2 s** minimum sampling interval and **1 s** power-up delay to avoid self-heating and read errors.
 - **Simulator Sampling:** Configurable emission interval supporting repeatable Scenarios A–E and controlled injection of missing/invalid readings.
 - **Network Interruptions & Retries:** Bounded HTTP timeouts, retry/backoff, and duplicate submission handling.

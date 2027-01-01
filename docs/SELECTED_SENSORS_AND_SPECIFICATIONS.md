@@ -74,7 +74,7 @@ All four candidate sensors meet the project's technical, simulation-first, and f
 - **Typical Characteristics & Limitations:**
   - **Not a selective or calibrated CO₂ sensor.** Responds broadly to multiple gases (ammonia, sulfide, benzene series vapor, toluene, hydrogen, smoke, etc.). Do **not** apply the 10–1000 ppm test-gas range indiscriminately to arbitrary pollutants.
   - **Raw ADC readings must NOT be presented as validated ppm concentrations** without a proper, verified calibration method.
-  - Day-to-day operation typically needs several minutes of warm-up (5–20 min) before readings stabilize.
+  - *Stabilization note:* Initial manufacturer-specified burn-in is **> 48 hours** for new or long-stored sensors. After a power interruption, allow a short operational stabilization period before trusting steady-state values. Under continuous powered operation, no repeated daily warm-up cycle is universally required by the datasheet.
   - Strongly influenced by temperature, humidity, heater aging, and breakout-board resistor tolerances.
 - **Simulation Suitability:** High — modeled as an explicitly labeled **broad-response gas-response index / raw-equivalent signal** (not ppm and not AQI).
 - **Future ESP32 Integration:** Analog output from a 5V breakout module **must not connect directly** to an ESP32 ADC pin; use a voltage divider to keep input strictly **≤ 3.3V** and assign to **ADC1** only (to avoid ADC2/Wi-Fi conflicts). Size regulated 5V supply for ~170 mA heater load.
@@ -94,7 +94,7 @@ All four candidate sensors meet the project's technical, simulation-first, and f
   - Heater power consumption ($P_H$): **≤ 950 mW**.
   - Circuit loop voltage ($V_C$): **≤ 24V DC** (standard test condition: **5.0V ± 0.1V**).
   - Load resistance ($R_L$): **Adjustable**.
-  - Preheat / aging time: **Not less than 48 hours** initial burn-in (typical module warm-up: 10–15 min per power cycle).
+  - Preheat / aging time: **Not less than 48 hours** initial burn-in for new or long-stored sensors *(after power interruption, allow a brief stabilization period; under continuous power, no universal daily warm-up is required)*.
 - **Typical Characteristics & Limitations:**
   - Broad-response only — **cannot selectively identify a specific gas** from an uncalibrated analog reading.
   - Raw ADC counts must **never** be reported as calibrated ppm.
@@ -139,7 +139,7 @@ All four candidate sensors meet the project's technical, simulation-first, and f
 | **Interface** | UART (9600 bps, 8N1) | Analog (voltage) | Analog (voltage) | Digital single-bus |
 | **Logic Level** | 3.3V TTL | Depends on $V_C$ (scale to ≤ 3.3V) | Depends on $V_C$ (scale to ≤ 3.3V) | 3.3V compatible |
 | **Supply Voltage** | 5.0V DC (≤ 100 mA) | 5.0V DC heater (≤ 950 mW) | 5.0V DC heater (≤ 950 mW) | 3.3–5.5V DC |
-| **Warm-Up / Preheat** | ≤ 10 s response | > 48 h initial; mins daily | ≥ 48 h initial; mins daily | 1 s boot; ≥ 2 s interval |
+| **Warm-Up / Preheat** | ≤ 10 s response | > 48 h initial burn-in; stabilize after power-loss | ≥ 48 h initial burn-in; stabilize after power-loss | 1 s boot; ≥ 2 s interval |
 | **Direct ESP32 Safe?** | Yes (TX/RX 3.3V; 5V VCC) | **No** (voltage divider + ADC1) | **No** (voltage divider + ADC1) | Yes (at 3.3V VCC) |
 | **Simulation Feasibility** | High | High | High | High |
 
@@ -169,13 +169,13 @@ All four candidate sensors meet the project's technical, simulation-first, and f
 - **MQ-135 & MQ-2 Analog Outputs:** **ESP32 GPIO is NOT 5V tolerant.** MQ sensor modules and breakout-board output circuits vary significantly by vendor—do **not** assume every module produces the same analog output voltage. Before connecting any MQ module, verify its exact schematic and **measure its actual output voltage**. Apply appropriate voltage conditioning (e.g., resistive divider) so the input remains strictly within the selected ESP32 chip variant's permitted ADC input range. Use **ADC1** channels only (ADC2 conflicts with Wi-Fi). *Note: The exact ESP32 variant and ADC attenuation/configuration remain future decisions (Phase 3 / hardware phase).*
 - **DHT22 Digital Interface:** Power from **3.3V** for safe direct GPIO connection; respect the **≥ 2 s** polling interval and verify pull-up resistor presence on the specific module.
 - **Common Ground & Power Budget:** Maintain shared `GND` across ESP32, 5V regulated supply, and all sensors. Account for combined load: Wi-Fi peaks + PMS5003 (~100 mA) + MQ-135 (~170 mA) + MQ-2 (~170 mA if attached).
-- **Shared Telemetry Contract:** Future ESP32 firmware must emit the same JSON payload fields used by the Python simulator, tagging records `source_type: "hardware"`.
+- **Shared Telemetry Contract:** Future ESP32 firmware must emit the same JSON payload fields used by the Python simulator, tagging records `source_type: "esp32"`.
 
 ---
 
 ## 7. Calibration and Technical Limitations
 
-- **MQ-135 & MQ-2:** Broad-response SnO₂ sensors require 48-hour initial burn-in, minutes of daily warm-up, and clean-air baseline logging. They exhibit cross-sensitivity, temperature/humidity drift, and aging. Raw ADC values **cannot** be reported as calibrated gas concentrations in ppm.
+- **MQ-135 & MQ-2:** Broad-response SnO₂ sensors specify ≥ 48-hour initial preheating/burn-in for new or long-stored units; after power interruptions, allow operational stabilization before treating readings as steady (continuous operation does not require a repeated daily warm-up). They exhibit cross-sensitivity, temperature/humidity drift, and aging. Raw ADC values **cannot** be reported as calibrated gas concentrations in ppm.
 - **PMS5003:** Low-cost optical particulate estimates are affected by high humidity/fog and airflow conditions; they are not regulatory gravimetric monitors.
 - **DHT22:** Requires ≥ 2 s between reads and protection from heat sources (including nearby MQ heaters) to prevent biased temperature readings.
 - **AQI Integrity:** Official **CPCB National AQI** must **not** be calculated unless all applicable CPCB methodology, valid pollutant data, averaging periods, and data validity rules are satisfied — and **never** from MQ-135/MQ-2 raw ADC values.

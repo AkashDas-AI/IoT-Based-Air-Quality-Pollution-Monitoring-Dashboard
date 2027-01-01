@@ -37,23 +37,22 @@ This document defines the planned **FastAPI HTTP REST** API surface connecting p
 
 ---
 
-## Planned Telemetry Payload Format
+## Planned Telemetry Payload Format (Aligned Logical Contract)
+
+> Illustrative proposed contract only — not implemented yet. See [SENSOR_DATA_CONTRACT_AND_COMPATIBILITY.md](SENSOR_DATA_CONTRACT_AND_COMPATIBILITY.md).
 
 ```json
 {
   "device_id": "esp32-node-alpha",
-  "source_type": "hardware",
-  "timestamp": "2026-12-30T19:00:00Z",
-  "readings": {
-    "pm25": null,
-    "pm10": null,
-    "co2": null,
-    "co": null,
-    "voc": null,
-    "temperature": null,
-    "humidity": null
-  },
-  "quality_flag": "valid"
+  "source_type": "esp32",
+  "timestamp": "2027-01-01T08:00:00Z",
+  "pm1_0": null,
+  "pm2_5": null,
+  "pm10": null,
+  "mq135_signal": null,
+  "mq2_signal": null,
+  "temperature": null,
+  "humidity": null
 }
 ```
 

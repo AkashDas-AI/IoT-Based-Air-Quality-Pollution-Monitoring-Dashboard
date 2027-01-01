@@ -23,7 +23,7 @@ This document defines the technical, functional, accuracy, and practical criteri
   `Python Virtual Sensor Simulator → HTTP REST (JSON) → FastAPI Backend → SQLite → Streamlit + Plotly Dashboard`.
 - **Future Version (Deferred Hardware):** Optional physical ESP32 integration must connect to the **same** FastAPI ingestion API, validation pipeline, SQLite database, and Streamlit dashboard.
 - **Tooling Boundary:** Arduino IDE, ESP32 board-core installation, physical wiring, and Serial Monitor testing are deferred and are **not** required for current software implementation.
-- **Data Integrity:** Simulated telemetry must always carry explicit source tagging (`source_type: "simulated"`) to remain strictly distinguishable from future physical telemetry (`source_type: "hardware"`).
+- **Data Integrity:** Simulated telemetry must always carry explicit source tagging (`source_type: "simulated"`) to remain strictly distinguishable from future physical telemetry (`source_type: "esp32"`).
 
 ---
 

@@ -22,7 +22,7 @@ Every air-quality report record must support the following fields:
 | Field | Unit / Type | Meaning & Rules |
 | --- | --- | --- |
 | **Timestamp** | ISO 8601 (UTC / documented local offset) | Time of measurement capture (and receipt where applicable) |
-| **Device / Source ID** | String | Identifies the ESP32 node or virtual simulator instance and `source_type` (`hardware` or `simulated`) |
+| **Device / Source ID** | String | Identifies the ESP32 node or virtual simulator instance and `source_type` (`"esp32"` or `"simulated"`) |
 | **Air-Quality Value** | Numeric or `N/A` | Exact meaning and unit must be labeled; official AQI only when valid, otherwise marked unavailable or explicitly labeled as an educational/project-defined indicator |
 | **PM2.5 Concentration** | µg/m³ | Particulate matter ≤ 2.5 µm estimate from PMS5003 or simulator |
 | **PM10 Concentration** | µg/m³ | Particulate matter ≤ 10 µm estimate from PMS5003 or simulator |
@@ -46,7 +46,7 @@ Every air-quality report record must support the following fields:
 
 ## Report Generation Behaviour (Planned)
 
-1. **Historical Selection:** Filter by date/time range, `device_id`, and `source_type` (`hardware`, `simulated`, or `all` with clear separation).
+1. **Historical Selection:** Filter by date/time range, `device_id`, and `source_type` (`"esp32"`, `"simulated"`, or `all` with clear separation).
 2. **Consistent Schema:** Use standardized column/field names and explicit units across CSV and TXT outputs.
 3. **Missing-Data Handling:** Represent missing/invalid measurements as empty cells (CSV) or `N/A` (TXT) — never coerce missing readings to `0`.
 4. **AQI Integrity:** Leave official AQI unavailable whenever required pollutant inputs, averaging windows, or valid breakpoints are absent. Never derive official AQI from raw MQ-135/MQ-2 ADC counts.

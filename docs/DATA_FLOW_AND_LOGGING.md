@@ -46,7 +46,7 @@ sequenceDiagram
 ## Telemetry Payload Lifecycle
 
 1. **Acquisition:** Edge sensor driver or virtual simulator produces a reading snapshot with local timestamp and source identifier.
-2. **Packaging:** Readings are serialized into a consistent structured payload (e.g., JSON) containing `device_id`, `source_type` (`hardware` or `simulated`), `timestamp`, `readings`, and `quality_flags`.
+2. **Packaging:** Readings are serialized into the unified flat JSON telemetry contract containing `device_id`, `source_type` (`"esp32"` or `"simulated"`), `timestamp` (ISO 8601 UTC), `pm1_0`, `pm2_5`, `pm10`, `mq135_signal`, `mq2_signal`, `temperature`, and `humidity` (see [SENSOR_DATA_CONTRACT_AND_COMPATIBILITY.md](SENSOR_DATA_CONTRACT_AND_COMPATIBILITY.md)).
 3. **Transmission:** ESP32 sends data over Wi-Fi using **HTTP REST** (initial baseline; MQTT may be added later as an optional enhancement). The Python virtual simulator publishes to the same HTTP endpoint using the identical schema contract.
 4. **Ingestion & Validation:** Backend verifies device identity, checks required fields, rejects malformed packets, and attaches server receipt timestamp.
 5. **Enrichment:** Calibration metadata and AQI calculations are applied.

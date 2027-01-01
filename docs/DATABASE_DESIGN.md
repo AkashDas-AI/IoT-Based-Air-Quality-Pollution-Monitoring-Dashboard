@@ -101,7 +101,7 @@ erDiagram
 ## Missing-Data & Integrity Rules (Planned)
 
 - Store missing or invalid sensor measurements as SQL `NULL` — **never** replace missing values with numeric `0`.
-- Preserve `source_type` (`hardware` vs. `simulated`) on every telemetry row so dashboard views, alerts, and CSV/TXT reports separate real and simulated data reliably.
+- Preserve `source_type` (`"esp32"` vs. `"simulated"`) on every telemetry row so dashboard views, alerts, and CSV/TXT reports separate real and simulated data reliably.
 - Store official AQI as `NULL` (reported as unavailable) whenever valid inputs and the applicable CPCB National AQI methodology cannot be satisfied.
 
 ---
