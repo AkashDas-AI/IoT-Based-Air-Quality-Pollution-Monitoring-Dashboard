@@ -2,7 +2,7 @@
 
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
-- **Status:** Phase 8 – Task 4 Implemented (SQLite Telemetry & Alert Persistence Operational)
+- **Status:** Phase 8 – Task 5 Implemented (Historical Telemetry Query API Operational)
 - **Last Updated:** 2027-01-01
 
 ---
@@ -21,6 +21,7 @@ This document defines the planned **FastAPI HTTP REST** API surface connecting p
 | **Ingestion (v1)** | `POST` | `/api/v1/readings` | Validate flat telemetry JSON; atomically persist telemetry + alert transition + `alert_events` in SQLite (`202`, `persisted: true`, `storage_status: "persisted_sqlite"`) | **Implemented & Tested** |
 | **Telemetry Latest (v1)** | `GET` | `/api/v1/readings/latest` | Return latest persisted SQLite telemetry snapshot (`200`, `storage_mode: "sqlite"`, `found: true/false`, optional `?device_id=`) | **Implemented & Tested** |
 | **Telemetry Recent (v1)** | `GET` | `/api/v1/readings/recent` | Return newest `limit` (`1..100`, default `50`) SQLite snapshots ordered `oldest_to_newest` (optional `?device_id=`) | **Implemented & Tested** |
+| **Telemetry History (v1)** | `GET` | `/api/v1/readings/history` | Query SQLite telemetry with optional `?device_id=`, inclusive UTC `?start_time=` / `?end_time=` (`Z` or `+00:00`), `?limit=` (`1..500`, default `100`), `?offset=` (`>= 0`, default `0`), ordered `oldest_to_newest` (`time_field: "received_at"`, `has_more`, `total`, `422` on invalid query, `500` on DB error) | **Implemented & Tested** |
 | **Alerts (v1)** | `GET` | `/api/v1/alerts` | List open (`active` & `acknowledged`) SQLite pollution alerts (`storage_mode: "sqlite"`, optional `?device_id=`) | **Implemented & Tested** |
 | **Alerts (v1)** | `GET` | `/api/v1/alerts/history` | List resolved SQLite alerts (`storage_mode: "sqlite"`, `oldest_to_newest`, optional `?device_id=`) | **Implemented & Tested** |
 | **Alerts (v1)** | `POST` | `/api/v1/alerts/{alert_id}/acknowledge` | Acknowledge active alert (`200`/`400`/`404`/`409`) | **Implemented & Tested** |

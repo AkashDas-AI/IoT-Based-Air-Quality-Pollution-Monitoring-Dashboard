@@ -147,13 +147,30 @@ class LatestTelemetryResponse(BaseModel):
 
 
 class RecentTelemetryResponse(BaseModel):
-    """Response for ``GET /api/v1/readings/recent`` (in-memory only)."""
+    """Response for ``GET /api/v1/readings/recent``."""
 
     items: list[TelemetryRecordSnapshot]
     count: int
     limit: int
-    storage_mode: str = Field(default="in_memory_only")
+    storage_mode: str = Field(default="sqlite")
     ordering: str = Field(default="oldest_to_newest")
+
+
+class HistoricalTelemetryResponse(BaseModel):
+    """Response for ``GET /api/v1/readings/history`` (bounded offset pagination)."""
+
+    items: list[TelemetryRecordSnapshot]
+    count: int
+    total: int
+    limit: int
+    offset: int
+    has_more: bool
+    storage_mode: str = Field(default="sqlite")
+    ordering: str = Field(default="oldest_to_newest")
+    time_field: str = Field(default="received_at")
+    start_time: str | None = None
+    end_time: str | None = None
+    device_id: str | None = None
 
 
 class IngestionAcceptedResponse(BaseModel):

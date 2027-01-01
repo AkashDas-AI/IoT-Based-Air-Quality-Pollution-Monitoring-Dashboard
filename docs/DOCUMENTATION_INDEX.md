@@ -4,7 +4,7 @@
 - **Author:** Akash Das
 - **Documentation Directory:** `docs/`
 - **Main Entry Point:** [README.md](README.md)
-- **Current Status:** Phase 8 – Task 4 IMPLEMENTED – TESTED (`218/218` Passing; SQLite Telemetry & Alerts Operational)
+- **Current Status:** Phase 8 – Task 5 IMPLEMENTED – TESTED (`220/220` Passing; Historical Query API Operational)
 - **Last Updated:** 2027-01-01
 
 ---
@@ -50,7 +50,7 @@ This directory is the single source of truth for all technical documentation of 
 | [POLLUTION_CLASSIFICATION_API_INTEGRATION.md](POLLUTION_CLASSIFICATION_API_INTEGRATION.md) | FastAPI `POST /api/v1/readings` integration of project classification and official AQI readiness (`119 passed`) | IMPLEMENTED – TESTED |
 | [DATABASE_DESIGN.md](DATABASE_DESIGN.md) | Schema design, entity relationships, indexing, and data retention policy | Conceptual Baseline |
 | [SQLITE_DATABASE_ARCHITECTURE.md](SQLITE_DATABASE_ARCHITECTURE.md) | Phase 8 implementation-ready SQLite architecture, validated DDL, WAL/FK config, indexes, and migration plan | READY FOR REVIEW |
-| [API_REFERENCE.md](API_REFERENCE.md) | REST API endpoints (`v1` health/ingestion implemented), payload contracts, and error handling | Task 4 Implemented |
+| [API_REFERENCE.md](API_REFERENCE.md) | REST API endpoints (`v1` health/ingestion/history/alerts implemented), payload contracts, and error handling | Task 5 Implemented |
 | [BACKEND_API_SENSOR_INTEGRATION.md](BACKEND_API_SENSOR_INTEGRATION.md) | Implemented FastAPI ingestion/health, HTTPX transport, scheduler runner, config, and integration tests (no DB yet) | IMPLEMENTED – TESTED |
 | [TELEMETRY_QUERY_API_AND_IN_MEMORY_STORE.md](TELEMETRY_QUERY_API_AND_IN_MEMORY_STORE.md) | Bounded thread-safe in-memory telemetry store, `GET /api/v1/readings/latest` & `/recent` (`10` new tests) | IMPLEMENTED – TESTED |
 | [BACKEND_MODULES.md](BACKEND_MODULES.md) | Backend service modules, internal workflows, and inter-module dependencies | Planned |

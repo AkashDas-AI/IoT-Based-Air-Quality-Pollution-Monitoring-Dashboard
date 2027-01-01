@@ -5,6 +5,7 @@ Project Author: Akash Das
 
 from __future__ import annotations
 
+from datetime import datetime, timedelta, timezone
 import json
 import logging
 import sqlite3
@@ -28,6 +29,7 @@ from ..schemas.telemetry import (
     AlertListResponse,
     AlertRecordResponse,
     HealthResponse,
+    HistoricalTelemetryResponse,
     IngestionAcceptedResponse,
     LatestTelemetryResponse,
     OfficialAqiReadinessResponse,
@@ -306,6 +308,106 @@ def get_recent_readings(
         storage_mode=STORAGE_MODE_SQLITE,
         ordering="oldest_to_newest",
     )
+
+
+def _parse_utc_query_timestamp(name: str, raw: str) -> tuple[str | None, str | None]:
+    text = raw.strip()
+    if not text:
+        return None, f"{name} must not be empty."
+    norm = text[:-1] + "+00:00" if text.endswith("Z") else text
+    try:
+        parsed = datetime.fromisoformat(norm)
+    except ValueError:
+        return None, f"{name} is not a valid ISO 8601 timestamp."
+    if parsed.tzinfo is None or parsed.utcoffset() != timedelta(0):
+        return None, f"{name} must be a timezone-aware UTC timestamp ('Z' or '+00:00')."
+    return parsed.astimezone(timezone.utc).replace(microsecond=0).strftime("%Y-%m-%dT%H:%M:%SZ"), None
+
+
+@router.get(
+    "/readings/history",
+    response_model=HistoricalTelemetryResponse,
+    responses={
+        status.HTTP_422_UNPROCESSABLE_CONTENT: {"model": ValidationErrorResponse},
+    },
+)
+def get_historical_readings(
+    request: Request,
+    device_id: str | None = Query(default=None),
+    start_time: str | None = Query(default=None),
+    end_time: str | None = Query(default=None),
+    limit: int = Query(default=100, ge=1, le=500),
+    offset: int = Query(default=0, ge=0),
+) -> JSONResponse:
+    """Query bounded chronological telemetry history from SQLite (inclusive UTC bounds)."""
+    errors: list[ValidationErrorItem] = []
+    norm_start: str | None = None
+    norm_end: str | None = None
+
+    if start_time is not None:
+        norm_start, err = _parse_utc_query_timestamp("start_time", start_time)
+        if err:
+            errors.append(
+                ValidationErrorItem(field="start_time", code="INVALID_TIMESTAMP", category="timestamp", message=err)
+            )
+    if end_time is not None:
+        norm_end, err = _parse_utc_query_timestamp("end_time", end_time)
+        if err:
+            errors.append(
+                ValidationErrorItem(field="end_time", code="INVALID_TIMESTAMP", category="timestamp", message=err)
+            )
+    if norm_start is not None and norm_end is not None and norm_start > norm_end:
+        errors.append(
+            ValidationErrorItem(
+                field="start_time",
+                code="INVALID_TIME_RANGE",
+                category="timestamp",
+                message="start_time must not be later than end_time.",
+            )
+        )
+
+    if errors:
+        err_resp = ValidationErrorResponse(
+            detail="Invalid historical telemetry query parameters.",
+            errors=errors,
+        )
+        return JSONResponse(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            content=err_resp.model_dump(),
+        )
+
+    repo = _get_telemetry_repository(request)
+    try:
+        records, total = repo.get_history(
+            device_id=device_id,
+            start_time=norm_start,
+            end_time=norm_end,
+            limit=limit,
+            offset=offset,
+        )
+    except sqlite3.Error:
+        logger.exception("Failed to query historical telemetry from SQLite.")
+        return JSONResponse(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            content={"status": "error", "detail": "Failed to query historical telemetry."},
+        )
+
+    items = [TelemetryRecordSnapshot(**r.to_dict()) for r in records]
+    resp = HistoricalTelemetryResponse(
+        items=items,
+        count=len(items),
+        total=total,
+        limit=limit,
+        offset=offset,
+        has_more=(offset + len(items)) < total,
+        storage_mode=STORAGE_MODE_SQLITE,
+        ordering="oldest_to_newest",
+        time_field="received_at",
+        start_time=norm_start,
+        end_time=norm_end,
+        device_id=device_id,
+    )
+    return JSONResponse(status_code=status.HTTP_200_OK, content=resp.model_dump())
 
 
 @router.get("/alerts", response_model=AlertListResponse, tags=["alerts"])

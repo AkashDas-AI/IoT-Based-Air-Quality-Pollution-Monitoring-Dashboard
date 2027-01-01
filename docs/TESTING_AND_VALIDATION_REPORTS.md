@@ -65,6 +65,7 @@
 | 2027-01-01 | Phase 8 – Task 2 | SQLite connection & migration infrastructure (`pytest`) | PASS | Focused: `5 passed, 1 warning in 1.03s`; Full suite: `209 passed, 15 warnings in 8.08s` (`0 failed`, `0 skipped`; CRUD persistence NOT implemented yet) — see [SQLITE_DATABASE_ARCHITECTURE.md](SQLITE_DATABASE_ARCHITECTURE.md) |
 | 2027-01-01 | Phase 8 – Task 3 | SQLite telemetry persistence & restart recovery (`pytest`) | PASS | Full suite: `214 passed, 15 warnings in 6.89s` (`0 failed`, `0 skipped`; real file-backed restart test passed; alerts remain in-memory until Task 4) — see [SQLITE_DATABASE_ARCHITECTURE.md](SQLITE_DATABASE_ARCHITECTURE.md) |
 | 2027-01-01 | Phase 8 – Task 4 | SQLite alert lifecycle persistence & restart (`pytest`) | PASS | Full suite: `218 passed, 15 warnings in 7.65s` (`0 failed`, `0 skipped`; active & acked alert restart + atomic rollback + `alert_events` trail verified) — see [SQLITE_DATABASE_ARCHITECTURE.md](SQLITE_DATABASE_ARCHITECTURE.md) |
+| 2027-01-01 | Phase 8 – Task 5 | Historical telemetry query API & validation (`pytest`) | PASS | Focused: `2 passed, 1 warning in 0.88s`; Full suite: `220 passed, 15 warnings in 7.71s` (`0 failed`, `0 skipped`; pagination, inclusive UTC filters, `device_id`, `NULL` fields, `422` validation, `500` DB error & latest/recent compatibility verified) — see [API_REFERENCE.md](API_REFERENCE.md) |
 | 2026-12-31 | Phase 1 | Directory structure & `.gitkeep` check | PASS | 18 organizational leaf directories created with `.gitkeep`; zero application source code created |
 
 ---

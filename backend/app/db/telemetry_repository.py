@@ -240,3 +240,42 @@ class TelemetryRepository:
                     (device_id,),
                 ).fetchone()[0]
             )
+
+    def get_history(
+        self,
+        *,
+        device_id: str | None = None,
+        start_time: str | None = None,
+        end_time: str | None = None,
+        limit: int = 100,
+        offset: int = 0,
+    ) -> tuple[list[StoredTelemetryRecord], int]:
+        """Query bounded chronological telemetry history using ``received_at`` (inclusive)."""
+        if isinstance(limit, bool) or not isinstance(limit, int) or not (1 <= limit <= 500):
+            raise ValueError(f"limit must be an integer between 1 and 500 (got {limit!r}).")
+        if isinstance(offset, bool) or not isinstance(offset, int) or offset < 0:
+            raise ValueError(f"offset must be a non-negative integer (got {offset!r}).")
+
+        clauses: list[str] = []
+        params: list[Any] = []
+        if device_id is not None:
+            clauses.append("device_id = ?")
+            params.append(device_id)
+        if start_time is not None:
+            clauses.append("received_at >= ?")
+            params.append(start_time)
+        if end_time is not None:
+            clauses.append("received_at <= ?")
+            params.append(end_time)
+
+        where_sql = f" WHERE {' AND '.join(clauses)}" if clauses else ""
+        count_sql = f"SELECT COUNT(*) FROM telemetry_readings{where_sql}"
+        data_sql = (
+            f"SELECT * FROM telemetry_readings{where_sql} "
+            "ORDER BY received_at ASC, id ASC LIMIT ? OFFSET ?"
+        )
+
+        with self._db.connect() as conn:
+            total = int(conn.execute(count_sql, tuple(params)).fetchone()[0])
+            rows = conn.execute(data_sql, tuple(params) + (limit, offset)).fetchall()
+        return [_row_to_snapshot(r) for r in rows], total
