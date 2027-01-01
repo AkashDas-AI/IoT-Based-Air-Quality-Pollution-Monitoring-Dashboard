@@ -3,7 +3,7 @@
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
 - **Entry Point:** `docs/README.md`
-- **Current Status:** Phase 5 READY FOR OWNER REVIEW (All Tasks 1–6 Audited; 132/132 Tests Passed; Phase 6 Not Started)
+- **Current Status:** Phase 6 – Task 1 READY FOR REVIEW (Alert Rules & Lifecycle Designed; No Alert Code Implemented)
 - **Last Updated:** 2027-01-01
 
 ---
@@ -82,6 +82,7 @@ All technical documentation lives exclusively inside `docs/`.
 - [OFFICIAL_AQI_DATA_READINESS.md](OFFICIAL_AQI_DATA_READINESS.md) — Phase 5 standalone official CPCB AQI data-sufficiency and readiness evaluator (never calculates numeric AQI).
 - [POLLUTION_CLASSIFICATION_API_INTEGRATION.md](POLLUTION_CLASSIFICATION_API_INTEGRATION.md) — Phase 5 FastAPI integration adding `pollution_classification` and `official_aqi_readiness` to `POST /api/v1/readings` (`persisted: false`).
 - [AQI_AND_ALERT_ENGINE.md](AQI_AND_ALERT_ENGINE.md) — AQI sub-index interpolation formula, severity bands, alert lifecycle, deduplication/cooldown logic, and planned notification channels.
+- [ALERT_RULES_AND_LIFECYCLE.md](ALERT_RULES_AND_LIFECYCLE.md) — Phase 6 technical design for project-defined pollution alert severities, triggering rules, payload schema, lifecycle transitions, deduplication/cooldown, missing-data policy, and in-memory history.
 
 ### Backend, APIs, and Database
 - [BACKEND_MODULES.md](BACKEND_MODULES.md) — Planned backend service modules, responsibilities, and inter-module dependency flow.
@@ -150,7 +151,7 @@ All technical documentation lives exclusively inside `docs/`.
 
 ## Project Status
 
-- **Current Phase:** Phase 5 – AQI and Pollution Threshold Logic (**READY FOR OWNER REVIEW**; Phase 6 Not Started)
+- **Current Phase:** Phase 6 – Alert Generation (Task 1 Design **READY FOR REVIEW**; no alert code implemented yet)
 - **Application Code:** Virtual sensor simulator, validation, scheduler, HTTPX transport, FastAPI `v1` health/ingestion endpoints, project-defined PM2.5/PM10 classifier, and official CPCB AQI data-readiness evaluator implemented & tested (no SQLite persistence, numeric official AQI, alerts, or Streamlit UI yet)
 - **Dependencies Installed:** Baseline Python packages installed in `.venv` from `requirements.txt` (verified)
 - **Hardware / Firmware (Deferred Future Version):** Arduino IDE, ESP32 board core, physical sensors, firmware, and Serial Monitor testing are **deferred** and not installed/verified.
