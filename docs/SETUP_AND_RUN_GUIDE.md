@@ -110,9 +110,10 @@ Verified baseline: **`243 passed, 15 warnings in 11.85s`** (`0 failed`, `0 skipp
 | `DATABASE_WAL_ENABLED` | `true` | Enable SQLite Write-Ahead Logging |
 | `DATABASE_FOREIGN_KEYS` | `true` | Enforce `PRAGMA foreign_keys = ON` |
 | `MAX_REPORT_ROWS` | `50000` | Upper bound for CSV/TXT exports (HTTP `413` if exceeded) |
-| `API_BASE_URL` | `http://127.0.0.1:8000` | Backend base URL for Streamlit dashboard |
-| `REQUEST_TIMEOUT_SECONDS` | `5.0` | HTTP timeout for dashboard API client |
-| `STALE_AFTER_SECONDS` | `30` | Telemetry freshness threshold in dashboard |
+| `DASHBOARD_API_BASE_URL` | `http://127.0.0.1:8000` | Backend base URL for Streamlit dashboard |
+| `DASHBOARD_REQUEST_TIMEOUT_SECONDS` | `5.0` | HTTP timeout for dashboard API client |
+| `DASHBOARD_REFRESH_INTERVAL_SECONDS` | `5` | Dashboard refresh interval (s) |
+| `DASHBOARD_STALE_AFTER_SECONDS` | `30` | Telemetry freshness threshold in dashboard |
 
 ---
 
