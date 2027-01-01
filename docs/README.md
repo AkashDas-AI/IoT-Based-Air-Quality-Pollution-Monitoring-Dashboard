@@ -60,6 +60,7 @@ All technical documentation lives exclusively inside `docs/`.
 
 ### Hardware and Circuit Design
 - [HARDWARE_AND_CIRCUIT_DESIGN.md](HARDWARE_AND_CIRCUIT_DESIGN.md) — ESP32 specifications, planned sensor inventory, circuit block diagram, GPIO pin assignment matrix, electrical protection notes, and hardware limitations.
+- [ESP32_BOARD_SELECTION_AND_REQUIREMENTS.md](ESP32_BOARD_SELECTION_AND_REQUIREMENTS.md) — Phase 3 selected ESP32 baseline board (`ESP32-DevKitC V4` / `ESP32-WROOM-32E-N4`), candidate comparison, interface compatibility, and power requirements.
 
 ### Sensors, Calibration, and Virtual Simulation
 - [SENSOR_AND_COMPONENT_SELECTION_CRITERIA.md](SENSOR_AND_COMPONENT_SELECTION_CRITERIA.md) — Phase 2 selection criteria for sensors, controller/communication, software components, accuracy rules, and evaluation checklist.
