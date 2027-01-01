@@ -11,12 +11,15 @@ from __future__ import annotations
 from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
 from datetime import datetime
+from pathlib import Path
 
 from fastapi import FastAPI
 
 from .api.routes import router as telemetry_router
 from .core.alert_config import AlertConfig
 from .core.config import Settings
+from .db.database import DatabaseConfig, DatabaseManager
+from .db.migrations import apply_migrations
 from .services.alert_engine import PollutionAlertEngine
 from .services.telemetry_store import InMemoryTelemetryStore
 
@@ -25,6 +28,7 @@ def create_app(
     alert_config: AlertConfig | None = None,
     alert_clock: Callable[[], datetime] | None = None,
     telemetry_max_records: int | None = None,
+    database_path: str | Path | None = None,
 ) -> FastAPI:
     settings = Settings.from_env()
     store_capacity = (
@@ -32,9 +36,18 @@ def create_app(
         if telemetry_max_records is not None
         else settings.telemetry_max_records
     )
+    db_config = DatabaseConfig(
+        database_path=database_path if database_path is not None else settings.database_path,
+        busy_timeout_ms=settings.database_busy_timeout_ms,
+        wal_enabled=settings.database_wal_enabled,
+        foreign_keys=settings.database_foreign_keys,
+    )
 
     @asynccontextmanager
     async def lifespan(application: FastAPI) -> AsyncIterator[None]:
+        db_manager = DatabaseManager(config=db_config)
+        apply_migrations(db_manager)
+        application.state.database = db_manager
         application.state.alert_engine = PollutionAlertEngine(
             config=alert_config,
             clock=alert_clock,
@@ -42,16 +55,19 @@ def create_app(
         application.state.telemetry_store = InMemoryTelemetryStore(
             max_records=store_capacity,
         )
-        yield
+        try:
+            yield
+        finally:
+            db_manager.close()
 
     application = FastAPI(
         title=settings.app_name,
         version=settings.app_version,
         description=(
             "Simulation-first HTTP REST API for the IoT-Based Air Quality & "
-            "Pollution Monitoring Dashboard. Note: Alert state, alert history, "
-            "and recent telemetry are in-memory only (lost on restart). "
-            "SQLite persistence and external notifications are not implemented."
+            "Pollution Monitoring Dashboard. Note: SQLite connection & schema "
+            "infrastructure are initialized, but telemetry/alert CRUD persistence "
+            "is not implemented yet (in-memory only)."
         ),
         lifespan=lifespan,
     )

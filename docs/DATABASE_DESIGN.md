@@ -2,7 +2,7 @@
 
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
-- **Status:** Phase 8 – Task 1 Concrete SQLite Architecture Defined (See [SQLITE_DATABASE_ARCHITECTURE.md](SQLITE_DATABASE_ARCHITECTURE.md); No DB Code Implemented Yet)
+- **Status:** Phase 8 – Task 2 SQLite Connection & Migrations Implemented (See [SQLITE_DATABASE_ARCHITECTURE.md](SQLITE_DATABASE_ARCHITECTURE.md); CRUD Persistence Not Implemented Yet)
 - **Last Updated:** 2027-01-01
 
 ---
