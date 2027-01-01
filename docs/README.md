@@ -3,7 +3,7 @@
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
 - **Entry Point:** `docs/README.md`
-- **Current Status:** Phase 4 – Task 4 IMPLEMENTED – TESTED (FastAPI + HTTPX Integration; Task 5 Not Started)
+- **Current Status:** Phase 4 – Task 5 IMPLEMENTED – TESTED (62/62 Automated Tests Passing; Task 6 Audit Not Started)
 - **Last Updated:** 2027-01-01
 
 ---
@@ -96,6 +96,7 @@ All technical documentation lives exclusively inside `docs/`.
 ### Testing, Execution Logs, Debugging, and Known Issues
 - [EXECUTION_LOG.md](EXECUTION_LOG.md) — Chronological audit log of project actions and phase updates.
 - [TESTING_AND_VALIDATION_REPORTS.md](TESTING_AND_VALIDATION_REPORTS.md) — Test strategy, validation logs, and report template.
+- [PHASE_FOUR_TEST_EXECUTION_REPORT.md](PHASE_FOUR_TEST_EXECUTION_REPORT.md) — Phase 4 scenario, failure, retry, and scheduling execution results (`62 passed, 0 failed, 0 skipped`).
 - [PHASE_TWO_AUDIT_REPORT.md](PHASE_TWO_AUDIT_REPORT.md) — Comprehensive Phase 2 technical, consistency, telemetry-contract, and documentation integrity audit report.
 - [PHASE_THREE_AUDIT_REPORT.md](PHASE_THREE_AUDIT_REPORT.md) — Comprehensive Phase 3 hardware, GPIO, power, circuit, simulation-strategy, and Git checkpoint audit report.
 - [DEBUGGING_AND_KNOWN_ISSUES.md](DEBUGGING_AND_KNOWN_ISSUES.md) — Known issues register, hardware constraints watchlist, and debugging session log.
@@ -142,7 +143,7 @@ All technical documentation lives exclusively inside `docs/`.
 
 ## Project Status
 
-- **Current Phase:** Phase 4 – Sensor Data Reading (**Task 4 IMPLEMENTED – TESTED**; Task 5 Not Started)
+- **Current Phase:** Phase 4 – Sensor Data Reading (**Task 5 IMPLEMENTED – TESTED**; Task 6 Audit Not Started)
 - **Application Code:** Virtual sensor simulator, validation, scheduler, HTTPX transport, and FastAPI `v1` health/ingestion endpoints implemented & tested (no SQLite persistence or Streamlit UI yet)
 - **Dependencies Installed:** Baseline Python packages installed in `.venv` from `requirements.txt` (verified)
 - **Hardware / Firmware (Deferred Future Version):** Arduino IDE, ESP32 board core, physical sensors, firmware, and Serial Monitor testing are **deferred** and not installed/verified.
