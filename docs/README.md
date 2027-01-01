@@ -53,6 +53,7 @@ All technical documentation lives exclusively inside `docs/`.
 - [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) — Master project context, locked technology stack, ten-phase roadmap, accuracy rules, and execution boundaries.
 - [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md) — Project goals, scope, authorship, and ten-phase development roadmap.
 - [SYSTEM_ARCHITECTURE.md](SYSTEM_ARCHITECTURE.md) — Layered architecture, Mermaid system diagram, module map, and design decisions log.
+- [CONTROLLER_AND_COMMUNICATION_ARCHITECTURE.md](CONTROLLER_AND_COMMUNICATION_ARCHITECTURE.md) — Phase 2 controller selection (Python simulator, future ESP32 family), HTTP REST/Wi-Fi architecture, shared JSON telemetry contract, and deferred MQTT/WebSocket evaluation.
 - [DATA_FLOW_AND_LOGGING.md](DATA_FLOW_AND_LOGGING.md) — End-to-end telemetry sequence flow, payload lifecycle, and data logging system design.
 - [DOCUMENTATION_INDEX.md](DOCUMENTATION_INDEX.md) — Complete documentation catalog, ten-phase status tracker, and maintenance rules.
 
