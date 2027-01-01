@@ -4,7 +4,7 @@
 - **Author:** Akash Das
 - **Documentation Directory:** `docs/`
 - **Main Entry Point:** [README.md](README.md)
-- **Current Status:** Phase 2 – Task 1 READY FOR REVIEW (Selection Criteria Defined; Task 2 Not Started)
+- **Current Status:** Phase 2 – Task 2 READY FOR REVIEW (Sensors Selected & Documented; Task 3 Not Started)
 - **Last Updated:** 2027-01-01
 
 ---
@@ -25,6 +25,7 @@ This directory is the single source of truth for all technical documentation of 
 | [SYSTEM_ARCHITECTURE.md](SYSTEM_ARCHITECTURE.md) | Layered system architecture, component interactions, and deployment view | Baseline Ready |
 | [HARDWARE_AND_CIRCUIT_DESIGN.md](HARDWARE_AND_CIRCUIT_DESIGN.md) | ESP32 and sensor specs, circuit design, GPIO pin assignments, power, and hardware limitations | Planned |
 | [SENSOR_AND_COMPONENT_SELECTION_CRITERIA.md](SENSOR_AND_COMPONENT_SELECTION_CRITERIA.md) | Phase 2 sensor, controller, communication, and software selection criteria with evaluation checklist | READY FOR REVIEW |
+| [SELECTED_SENSORS_AND_SPECIFICATIONS.md](SELECTED_SENSORS_AND_SPECIFICATIONS.md) | Finalized sensor evaluations (PMS5003, MQ-135, MQ-2, DHT22), specs, comparison, simulation equivalents, and references | READY FOR REVIEW |
 | [SENSOR_DATA_AND_CALIBRATION.md](SENSOR_DATA_AND_CALIBRATION.md) | Environmental measurement collection, unit conversion, calibration workflow, and baseline logs | Planned |
 | [DATA_FLOW_AND_LOGGING.md](DATA_FLOW_AND_LOGGING.md) | End-to-end data flow (Sensors to Dashboard), payload lifecycle, and data logging system | Planned |
 | [VIRTUAL_SENSOR_SIMULATION.md](VIRTUAL_SENSOR_SIMULATION.md) | Software-based virtual sensor simulation, fault/threshold profiles, and hardware toggle | Planned |
@@ -47,7 +48,7 @@ This directory is the single source of truth for all technical documentation of 
 | Phase | Phase Name | Status | Primary Docs Updated |
 | --- | --- | --- | --- |
 | Phase 1 | Environment Setup | READY FOR REVIEW (Simulation-First) | `CONFIGURATION_AND_DEPENDENCIES.md`, `EXECUTION_LOG.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `DEBUGGING_AND_KNOWN_ISSUES.md`, `PROJECT_CONTEXT.md`, `PROJECT_OVERVIEW.md`, `README.md`, `GIT_WORKFLOW.md` |
-| Phase 2 | Sensor and Component Selection | Task 1 READY FOR REVIEW (Task 2 Not Started) | `SENSOR_AND_COMPONENT_SELECTION_CRITERIA.md`, `README.md`, `DOCUMENTATION_INDEX.md`, `EXECUTION_LOG.md` |
+| Phase 2 | Sensor and Component Selection | Task 2 READY FOR REVIEW (Task 3 Not Started) | `SENSOR_AND_COMPONENT_SELECTION_CRITERIA.md`, `SELECTED_SENSORS_AND_SPECIFICATIONS.md`, `README.md`, `DOCUMENTATION_INDEX.md`, `EXECUTION_LOG.md` |
 | Phase 3 | Circuit Design and Simulation | Not Started | Pending |
 | Phase 4 | Sensor Data Reading | Not Started | Pending |
 | Phase 5 | AQI and Pollution Threshold Logic | Not Started | Pending |
