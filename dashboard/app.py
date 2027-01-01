@@ -148,7 +148,7 @@ def main() -> None:
             step=10,
             help="Bounded in-memory records requested from GET /api/v1/readings/recent (max 100).",
         )
-        if st.button("Refresh Now", use_container_width=True):
+        if st.button("Refresh Now", width="stretch"):
             st.rerun()
         st.divider()
         st.caption(f"API: `{config.api_base_url}`")

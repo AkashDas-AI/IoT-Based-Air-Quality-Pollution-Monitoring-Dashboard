@@ -213,11 +213,11 @@ def render_historical_charts(
             if fig is None:
                 st.info(f"No valid {title} observations in the retained telemetry window.")
             else:
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
 
     with tabs[-1]:
         cls_fig = build_classification_figure(series)
         if cls_fig is None:
             st.info("No classified telemetry records available in the retained window.")
         else:
-            st.plotly_chart(cls_fig, use_container_width=True)
+            st.plotly_chart(cls_fig, width="stretch")

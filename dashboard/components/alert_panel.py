@@ -135,7 +135,7 @@ def render_alert_panel(
                     with right:
                         if row["raw_status"] == "active" and row["alert_id"] != NOT_AVAILABLE:
                             btn_key = f"ack_btn_{row['alert_id']}"
-                            if st.button("Acknowledge", key=btn_key, use_container_width=True):
+                            if st.button("Acknowledge", key=btn_key, width="stretch"):
                                 try:
                                     res = client.acknowledge_alert(row["alert_id"])
                                     st.session_state["alert_ack_feedback"] = classify_ack_feedback(res)
@@ -179,4 +179,4 @@ def render_alert_panel(
                 }
                 for r in hist_rows
             ]
-            st.dataframe(table_data, use_container_width=True, hide_index=True)
+            st.dataframe(table_data, width="stretch", hide_index=True)
