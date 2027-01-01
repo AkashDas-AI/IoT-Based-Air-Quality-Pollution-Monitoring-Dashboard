@@ -3,8 +3,8 @@
 - **Project Title:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Project Author:** Akash Das
 - **Category:** Internet of Things (IoT), Environmental Monitoring, Embedded Systems, Python Development, Data Analytics, and Dashboard Development
-- **Current Phase:** Phase 1 – Environment Setup (Simulation-First Scope Verified — **READY FOR REVIEW**; Phase 2 Not Started)
-- **Last Updated:** 2026-12-31
+- **Current Phase:** Phase 2 – Sensor and Component Selection (**READY FOR OWNER REVIEW**; Phase 3 Not Started)
+- **Last Updated:** 2027-01-01
 
 ---
 
@@ -17,7 +17,7 @@ Develop an end-to-end IoT-based air quality and pollution monitoring system that
 ## Mandatory Ten-Phase Roadmap
 
 1. **Phase 1 – Environment Setup:** Python 3.11, `.venv`, baseline dependencies, SQLite support, VS Code, Git/local repo, directory structure, and verification. *(Completed – **READY FOR REVIEW** under simulation-first policy; Arduino IDE & ESP32 deferred to future physical version)*
-2. **Phase 2 – Sensor and Component Selection:** ESP32, MQ-135, DHT22, PMS5003, optional MQ-2, optional OLED/LEDs/buzzer, specs, compatibility, virtual equivalents. *(Not Started)*
+2. **Phase 2 – Sensor and Component Selection:** Selection criteria, PMS5003/MQ-135/MQ-2/DHT22 specs, Python simulator & future ESP32 family, HTTP REST/JSON contract, software components, and Task 6 comprehensive audit. *(**READY FOR OWNER REVIEW**; Phase 3 Not Started)*
 3. **Phase 3 – Circuit Design and Simulation:** Circuit architecture, GPIO pin assignments, wiring diagrams, voltage/power specs, UART/ADC/digital interfaces, simulation where supported. *(Not Started)*
 4. **Phase 4 – Sensor Data Reading:** ESP32 firmware, sensor initialization and acquisition, Python virtual sensor simulator, validation, standardized payload, backend communication. *(Not Started)*
 5. **Phase 5 – AQI and Pollution Threshold Logic:** Data validation, threshold configuration, PM2.5/PM10 interpretation, CPCB National AQI methodology where valid, educational vs. official classification separation, invalid-reading handling. *(Not Started)*

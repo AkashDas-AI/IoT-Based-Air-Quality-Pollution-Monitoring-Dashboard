@@ -2,8 +2,8 @@
 
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
-- **Status:** Phase 1 – READY FOR REVIEW (Simulation-First Policy; Phase 2 Not Started)
-- **Last Updated:** 2026-12-31
+- **Status:** Phase 2 – READY FOR OWNER REVIEW (Simulation-First Policy; Phase 3 Not Started)
+- **Last Updated:** 2027-01-01
 
 ---
 
@@ -54,7 +54,7 @@ The **IoT-Based Air Quality & Pollution Monitoring Dashboard** is an end-to-end 
 | Phase | Phase Name | Scope Summary | Status |
 | --- | --- | --- | --- |
 | Phase 1 | Environment Setup | Python 3.11, `.venv`, baseline dependencies, SQLite, VS Code, Git/local repo, directory structure, verification (Arduino/ESP32 deferred) | READY FOR REVIEW |
-| Phase 2 | Sensor and Component Selection | ESP32, MQ-135, DHT22, PMS5003, optional MQ-2/OLED/LEDs/buzzer, specs, compatibility, virtual equivalents | Not Started |
+| Phase 2 | Sensor and Component Selection | Selection criteria, PMS5003/MQ-135/MQ-2/DHT22 specs, controller/HTTP REST, software components, unified JSON contract, Task 6 audit | READY FOR OWNER REVIEW |
 | Phase 3 | Circuit Design and Simulation | Circuit architecture, GPIO pins, wiring diagrams, voltage/power specs, UART/ADC/digital interfaces, simulation | Not Started |
 | Phase 4 | Sensor Data Reading | ESP32 firmware, sensor acquisition, Python virtual simulator, validation, standardized format, backend comms | Not Started |
 | Phase 5 | AQI and Pollution Threshold Logic | Validation, thresholds, PM2.5/PM10 interpretation, CPCB National AQI where valid, educational vs. official labels | Not Started |
