@@ -2,7 +2,7 @@
 
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
-- **Status:** Architecture Specified (Task 1) & Backend Query APIs Implemented (Task 2 — [TELEMETRY_QUERY_API_AND_IN_MEMORY_STORE.md](TELEMETRY_QUERY_API_AND_IN_MEMORY_STORE.md); No UI Code Implemented Yet)
+- **Status:** Architecture Specified (Task 1), Backend Query APIs (Task 2), & Config/Formatting/API Client (Task 3 — [DASHBOARD_API_CLIENT_AND_FORMATTING.md](DASHBOARD_API_CLIENT_AND_FORMATTING.md); No UI Code Implemented Yet)
 - **Last Updated:** 2027-01-01
 
 ---

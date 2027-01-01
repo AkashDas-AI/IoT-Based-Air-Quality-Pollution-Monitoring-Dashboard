@@ -3,7 +3,7 @@
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
 - **Entry Point:** `docs/README.md`
-- **Current Status:** Phase 7 – Task 2 IMPLEMENTED – TESTED (`177/177` Tests Passed; Latest/Recent APIs Live In-Memory; No UI Yet)
+- **Current Status:** Phase 7 – Task 3 IMPLEMENTED – TESTED (`191/191` Tests Passed; Dashboard Client & Formatters Ready; No UI Yet)
 - **Last Updated:** 2027-01-01
 
 ---
@@ -96,6 +96,7 @@ All technical documentation lives exclusively inside `docs/`.
 ### Frontend Dashboard and Reporting
 - [FRONTEND_DASHBOARD.md](FRONTEND_DASHBOARD.md) — Local Streamlit + Plotly dashboard fields, graphs, alert widget, cloud clarification, and required screenshot evidence.
 - [DASHBOARD_ARCHITECTURE_AND_UI_SPECIFICATION.md](DASHBOARD_ARCHITECTURE_AND_UI_SPECIFICATION.md) — Phase 7 architecture using existing `dashboard/` directory, UI layout, API mapping, missing latest-reading endpoint gap, freshness policy, config, error handling, and task breakdown.
+- [DASHBOARD_API_CLIENT_AND_FORMATTING.md](DASHBOARD_API_CLIENT_AND_FORMATTING.md) — Phase 7 `dashboard/config.py`, `dashboard/utils/formatting.py`, `dashboard/services/api_client.py`, and unit tests (`14` new tests; `191/191` passing).
 - [REPORT_GENERATION.md](REPORT_GENERATION.md) — Planned CSV and plain-text TXT report generation (PDF optional), required fields, missing-data rules, and report evidence.
 
 ### Configuration and Dependencies
@@ -157,7 +158,7 @@ All technical documentation lives exclusively inside `docs/`.
 
 ## Project Status
 
-- **Current Phase:** Phase 7 – Dashboard Integration (Task 2 Latest/Recent APIs **IMPLEMENTED – TESTED**; no Streamlit UI code yet)
+- **Current Phase:** Phase 7 – Dashboard Integration (Task 3 Config, Formatting & API Client **IMPLEMENTED – TESTED**; no Streamlit UI code yet)
 - **Application Code:** Virtual sensor simulator, validation, scheduler, HTTPX transport, FastAPI `v1` health/ingestion endpoints, project-defined PM2.5/PM10 classifier, and official CPCB AQI data-readiness evaluator implemented & tested (no SQLite persistence, numeric official AQI, alerts, or Streamlit UI yet)
 - **Dependencies Installed:** Baseline Python packages installed in `.venv` from `requirements.txt` (verified)
 - **Hardware / Firmware (Deferred Future Version):** Arduino IDE, ESP32 board core, physical sensors, firmware, and Serial Monitor testing are **deferred** and not installed/verified.
