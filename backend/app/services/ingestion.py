@@ -1,7 +1,9 @@
-"""Telemetry ingestion service reusing simulator.validation directly.
+"""Telemetry ingestion service reusing shared validation, classification, and readiness.
 
-No SQLite persistence is performed in Phase 4 - Task 4. Accepted records are
-validated and acknowledged strictly for the in-memory processing path.
+No SQLite persistence is performed yet. Accepted records are validated,
+classified using project-defined particulate thresholds, checked for official
+CPCB AQI data readiness (without calculating official AQI), and acknowledged
+strictly for the in-memory processing path.
 
 Project Author: Akash Das
 """
@@ -14,6 +16,9 @@ from typing import Any
 
 from simulator.validation import ValidationResult, validate_record
 
+from .aqi_readiness import REQUIRED_AVERAGING_PERIODS, AqiReadinessResult, evaluate_aqi_readiness
+from .pollution_classifier import ClassificationResult, classify_pollution
+
 
 def current_utc_timestamp() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -24,3 +29,34 @@ def process_telemetry_payload(payload: Mapping[str, Any]) -> tuple[ValidationRes
     received_at = current_utc_timestamp()
     result = validate_record(payload)
     return result, received_at
+
+
+def evaluate_ingested_telemetry(
+    validated_data: Mapping[str, Any],
+    received_at: str,
+) -> tuple[ClassificationResult, AqiReadinessResult]:
+    """Evaluate project-defined classification and official AQI readiness.
+
+    Uses only supported particulate fields (``pm2_5``, ``pm10``) — never MQ
+    signals — and accurately marks instantaneous readings as non-averaged.
+    """
+    pm2_5 = validated_data.get("pm2_5")
+    pm10 = validated_data.get("pm10")
+
+    classification = classify_pollution(pm2_5=pm2_5, pm10=pm10, evaluated_at=received_at)
+
+    pollutant_windows: dict[str, dict[str, Any]] = {}
+    sample_ts = validated_data["timestamp"]
+    for key in ("pm2_5", "pm10"):
+        val = validated_data.get(key)
+        if val is not None:
+            pollutant_windows[key] = {
+                "value": val,
+                "averaging_period_hours": REQUIRED_AVERAGING_PERIODS[key],
+                "valid_hours": 0.0,
+                "is_averaged": False,
+                "window_end": sample_ts,
+            }
+
+    readiness = evaluate_aqi_readiness(pollutant_windows, evaluated_at=received_at)
+    return classification, readiness

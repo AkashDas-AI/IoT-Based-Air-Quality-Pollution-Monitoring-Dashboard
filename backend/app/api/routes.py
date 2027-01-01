@@ -15,10 +15,16 @@ from ..core.config import Settings
 from ..schemas.telemetry import (
     HealthResponse,
     IngestionAcceptedResponse,
+    OfficialAqiReadinessResponse,
+    PollutionClassificationResponse,
     ValidationErrorItem,
     ValidationErrorResponse,
 )
-from ..services.ingestion import current_utc_timestamp, process_telemetry_payload
+from ..services.ingestion import (
+    current_utc_timestamp,
+    evaluate_ingested_telemetry,
+    process_telemetry_payload,
+)
 
 router = APIRouter(prefix="/api/v1", tags=["telemetry"])
 
@@ -111,11 +117,14 @@ async def ingest_reading(request: Request) -> JSONResponse:
             content=err.model_dump(),
         )
 
+    classification, readiness = evaluate_ingested_telemetry(result.data, received_at)
     accepted = IngestionAcceptedResponse(
         status="accepted",
         persisted=False,
         storage_status="not_persisted_in_memory_only",
         received_at=received_at,
         data=result.data,
+        pollution_classification=PollutionClassificationResponse(**classification.to_dict()),
+        official_aqi_readiness=OfficialAqiReadinessResponse(**readiness.to_dict()),
     )
     return JSONResponse(status_code=status.HTTP_202_ACCEPTED, content=accepted.model_dump())
