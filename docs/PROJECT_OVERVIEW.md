@@ -40,7 +40,12 @@ The **IoT-Based Air Quality & Pollution Monitoring Dashboard** is an end-to-end 
 - Execution logs, testing/validation reports, debugging records, and known issues tracking.
 
 ### Current Baseline
-No application code has been written, no dependencies have been installed, and Phase 1 has **not** started. This repository currently contains only the `docs/` technical documentation baseline.
+- Phase 1 environment setup has been completed.
+- Required Python dependencies have been installed and verified in the project virtual environment (`.venv/`).
+- The modular project directory structure has been established.
+- Application implementation has not yet started.
+- Development is currently in Phase 2 – Sensor and Component Selection (Task 1 completed; Task 2 not started).
+- The project remains simulation-first, with physical hardware and ESP32 firmware implementation deferred to a future extension.
 
 ---
 
