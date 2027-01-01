@@ -11,7 +11,7 @@
 
 | Issue ID | Phase | Component | Description | Severity | Status | Resolution / Workaround |
 | --- | --- | --- | --- | --- | --- | --- |
-| `ENV-001` | Phase 1 | Arduino IDE | Folder `C:\Users\rishi\AppData\Local\Programs\Arduino IDE` is empty. No executable, Uninstall Registry entry, Start Menu/Desktop shortcut, Appx package, or `arduino-cli` binary was found (prior logs from `2026-08-19` exist in `.arduinoIDE\logs`). | Deferred | Deferred (Future Hardware) | Not required for simulation-first Phase 1; reinstall Arduino IDE 2.x (or use PlatformIO IDE in VS Code) if/when physical hardware integration begins |
+| `ENV-001` | Phase 1 | Arduino IDE | Folder `%LOCALAPPDATA%\Programs\Arduino IDE` is empty. No executable, Uninstall Registry entry, Start Menu/Desktop shortcut, Appx package, or `arduino-cli` binary was found (prior logs from `2026-08-19` exist in `.arduinoIDE\logs`). | Deferred | Deferred (Future Hardware) | Not required for simulation-first Phase 1; reinstall Arduino IDE 2.x (or use PlatformIO IDE in VS Code) if/when physical hardware integration begins |
 | `ENV-002` | Phase 1 | ESP32 Board Package | `Arduino15\packages\esp32\tools` and staged `esp32-core-3.3.11.zip` (46.9 MB) exist, but `packages\esp32\hardware` is missing (`False`), `package_esp32_index.json` is absent, and `arduino-cli.yaml` has `additional_urls: []`. | Deferred | Deferred (Future Hardware) | Not required for simulation-first Phase 1; install/repair official Espressif `esp32` core via Boards Manager before physical ESP32 firmware work |
 | `ENV-003` | Phase 1 | Windows `py` Launcher | `py -0p` reports no installed Pythons in sandboxed view | Low | Mitigated | Direct `python` (`3.11.0`) and `.venv\Scripts\python.exe` work reliably |
 
