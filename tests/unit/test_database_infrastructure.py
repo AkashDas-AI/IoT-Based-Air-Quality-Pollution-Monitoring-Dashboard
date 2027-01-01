@@ -19,13 +19,13 @@ from backend.app.db.migrations import MIGRATIONS, Migration, apply_migrations
 from backend.app.main import create_app
 
 
-def test_database_path_configuration_and_validation() -> None:
+def test_database_path_configuration_and_validation(tmp_path: Path) -> None:
     assert resolve_database_path(":memory:") == ":memory:"
     rel = resolve_database_path("data/runtime/air_quality.db")
     assert isinstance(rel, Path)
     assert rel == (REPO_ROOT / "data/runtime/air_quality.db").resolve()
 
-    abs_p = Path("C:/temp/test_air.db")
+    abs_p = (tmp_path / "test_air.db").resolve()
     assert resolve_database_path(abs_p) == abs_p
 
     with pytest.raises(ValueError):
