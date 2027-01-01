@@ -2,50 +2,42 @@
 
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
-- **Evidence Folder:** `assets/images/`
+- **Evidence Folders:** `assets/images/` (`11` PNGs) and `assets/circuit_diagrams/` (`1` PNG)
 - **Date:** 2027-01-01
-- **Summary:** **9 / 15 captured automatically** (`8` in `assets/images/` + `1` reference circuit diagram in `assets/circuit_diagrams/`), **4 / 15 manually required (live interactive browser Streamlit WebSocket render)**, **2 / 15 unavailable (no Wokwi/Tinkercad project or buzzer/LED firmware)**.
+- **Summary:** **12 / 14 evidence items captured & verified**, **2 / 14 unavailable / not implemented** (no Wokwi/Tinkercad project; no physical buzzer/LED firmware or hardware).
 
-> **Simulated vs. Physical Hardware Evidence:** All captured telemetry, alert, CSV, TXT, and database images were generated using the **Python Virtual Sensor Simulator (`source_type: "simulated"`)** against an **isolated temporary SQLite database**. None of these images represent physical ESP32 Serial Monitor output, calibrated gas ppm measurements, official CPCB AQI values, or real sensor hardware testing.
+> **Simulated vs. Physical Hardware Evidence:** All telemetry, alert, dashboard, CSV, TXT, and database screenshots reflect **Python Virtual Sensor Simulator (`source_type: "simulated"`)** data — **not** physical ESP32 Serial Monitor output, calibrated gas ppm measurements, official CPCB AQI values, or real sensor hardware testing. `circuit-diagram.png` is a **planned reference design only**, not a physically assembled or tested circuit.
 
 ---
 
-## Inventory Table
+## Captured Evidence (`12` Verified `1920×1080` PNGs)
 
-| # | Filename | Location | Dimensions / Size | Capture Method | Status | Description & Limitations |
+| # | Evidence Item | Filename & Location | Dimensions / Size | Capture Method | Status | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | `project-folder.png` | `assets/images/project-folder.png` | `1920×1080` · `70,408 B` | Automated (Pillow render of live repo tree) | **captured** | Organized modular repository layout (`.venv`, `.git`, caches excluded) |
-| 2 | `circuit-diagram.png` | `assets/circuit_diagrams/circuit-diagram.png` | `1920×1080` · `167,825 B` | Automated (rendered from verified Phase 3 `COMPLETE_CIRCUIT_ARCHITECTURE.md`) | **captured** | **PLANNED REFERENCE DESIGN ONLY** — ESP32-DevKitC V4, PMS5003 (`GPIO16`/`17`), MQ-135 (`GPIO34`), MQ-2 (`GPIO35`), DHT22 (`GPIO23`), `5V/2A` PSU, conditional `10k/8.2k` dividers, `5.1 kΩ` pull-up; **not physically assembled or tested** |
-| 3 | `wokwi-simulation.png` | — | — | N/A | **unavailable** | No `.wokwi`, `diagram.json`, or Tinkercad project exists in this repository |
-| 4 | `sensor-readings.png` | `assets/images/sensor-readings.png` | `1920×1080` · `41,262 B` | Automated (actual `simulator.cli` stdout) | **captured** | Real virtual simulator JSON Lines telemetry (`--count 4 --interval 2 --seed 42`); **NOT ESP32 Serial Monitor** |
-| 5 | `pollution-alert.png` | `assets/images/pollution-alert.png` | `1920×1080` · `94,806 B` | Automated (real FastAPI `POST /api/v1/readings` JSON) | **captured** | Actual hazardous classification & critical alert creation payload (`PM2.5=325.0`, `PM10=465.0`) |
-| 6 | `buzzer-led-alert.png` | — | — | N/A | **unavailable** | `firmware/esp32/` is empty; no buzzer/LED hardware or simulation implementation exists |
-| 7 | `dashboard-overview.png` | — | — | Manual browser capture required | **manually required** | Follow-up Chrome CDP attempt (`--remote-debugging-port=9222`) returned an empty HTTP response inside the sandbox (`JSONDecodeError` on `/json/list`), and `--headless=new` exited before Streamlit WebSocket hydration |
-| 8 | `dashboard-live-measurements.png` | — | — | Manual browser capture required | **manually required** | Requires interactive browser session after Streamlit WebSocket hydration |
-| 9 | `dashboard-historical-charts.png` | — | — | Manual browser capture required | **manually required** | Requires interactive browser session to render live Plotly WebGL/SVG canvas |
-| 10 | `dashboard-alert-history.png` | — | — | Manual browser capture required | **manually required** | Requires interactive browser session to render resolved alert table |
-| 11 | `csv-telemetry-log.png` | `assets/images/csv-telemetry-log.png` | `1920×1080` · `63,554 B` | Automated (actual `GET /api/v1/reports/telemetry.csv` output) | **captured** | Real exported CSV rows (`13` of `17` columns shown cleanly at `1920×1080`; full CSV contains all `17` columns) |
-| 12 | `txt-summary-report.png` | `assets/images/txt-summary-report.png` | `1920×1080` · `109,774 B` | Automated (actual `GET /api/v1/reports/summary.txt` output) | **captured** | Real UTF-8 6-section TXT summary report with `Official CPCB AQI: UNAVAILABLE` |
-| 13 | `api-documentation.png` | `assets/images/api-documentation.png` | `1920×1080` · `91,148 B` | Automated (actual live `GET /openapi.json` render) | **captured** | Live FastAPI OpenAPI 3.1 endpoint schema (Swagger UI CDN assets blocked in offline sandbox) |
-| 14 | `database-records.png` | `assets/images/database-records.png` | `1920×1080` · `88,373 B` | Automated (read-only SQLite `SELECT` snapshot) | **captured** | Actual rows from `telemetry_readings`, `alerts`, and `alert_events` on isolated temp DB |
-| 15 | `system-architecture.png` | `assets/images/system-architecture.png` | `1920×1080` · `143,777 B` | Automated (architecture diagram generated from verified components) | **captured** | Simulation-first architecture diagram (dashed box clearly marks deferred ESP32 hardware) |
+| 1 | Project folder | `assets/images/project-folder.png` | `1920×1080` · `70,408 B` | Automated (Pillow tree render) | **captured** | Organized modular repository layout |
+| 2 | Circuit diagram | `assets/circuit_diagrams/circuit-diagram.png` | `1920×1080` · `167,825 B` | Automated (Phase 3 spec render) | **captured** | **Planned reference design only** — not physically assembled or tested |
+| 3 | Sensor readings | `assets/images/sensor-readings.png` | `1920×1080` · `41,262 B` | Automated (`simulator.cli` stdout) | **captured** | Virtual simulator JSON Lines (`source_type: "simulated"`) — **NOT ESP32 Serial Monitor** |
+| 4 | Pollution alert | `assets/images/pollution-alert.png` | `1920×1080` · `94,806 B` | Automated (FastAPI JSON response) | **captured** | Simulated hazardous classification & critical alert creation |
+| 5 | Dashboard overview & live measurements | `assets/images/dashboard-overview.png` | `1920×1080` · `360,900 B` | Owner browser capture | **captured** | Shows title, sidebar, `Backend Online`, `DB: sqlite_operational`, `Telemetry Live`, 5 KPI cards, `Good`, `No Alert`, and Pollution Classification (`Official CPCB AQI: Unavailable`) |
+| 6 | Dashboard alert history | `assets/images/dashboard-alert-history.png` | `1920×1080` · `666,679 B` | Owner browser capture | **captured** | Shows Pollution Classification, Active Alerts panel, and resolved Alert History table (`ID` + `Full Alert ID`) |
+| 7 | Dashboard historical charts & reports | `assets/images/dashboard-historical-charts.png` | `1920×1080` · `315,186 B` | Owner browser capture | **captured** | Shows dark-mode Plotly PM2.5 chart (`Persisted Telemetry History`) and **Reports & Exports** CSV/TXT panel |
+| 8 | CSV telemetry log | `assets/images/csv-telemetry-log.png` | `1920×1080` · `63,554 B` | Automated (actual CSV endpoint output) | **captured** | Real exported CSV rows (`13/17` columns shown cleanly; full CSV has all `17`) |
+| 9 | TXT summary report | `assets/images/txt-summary-report.png` | `1920×1080` · `109,774 B` | Automated (actual TXT endpoint output) | **captured** | UTF-8 6-section TXT summary with `Official CPCB AQI: UNAVAILABLE` |
+| 10 | API documentation | `assets/images/api-documentation.png` | `1920×1080` · `91,148 B` | Automated (`GET /openapi.json` render) | **captured** | Live FastAPI OpenAPI 3.1 endpoint schema |
+| 11 | Database records | `assets/images/database-records.png` | `1920×1080` · `88,373 B` | Automated (read-only SQLite snapshot) | **captured** | Real `telemetry_readings`, `alerts`, and `alert_events` rows (isolated temp DB) |
+| 12 | System architecture | `assets/images/system-architecture.png` | `1920×1080` · `143,777 B` | Automated (architecture diagram) | **captured** | Simulation-first architecture (deferred ESP32 clearly dashed) |
 
 ---
 
-## Capturing the 4 Manual Streamlit Browser Screenshots
+## Unavailable / Not Implemented (`2` Items)
 
-When ready, launch the backend and dashboard locally in two terminals and capture the 4 views at `1920×1080`:
+| # | Evidence Item | Status | Reason |
+| --- | --- | --- | --- |
+| 1 | Wokwi / Tinkercad simulation (`wokwi-simulation.png`) | **unavailable** | No genuine `.wokwi`, `diagram.json`, or Tinkercad project exists in the repository |
+| 2 | Buzzer / LED hardware demonstration (`buzzer-led-alert.png`) | **unavailable** | `firmware/esp32/` is empty; no buzzer/LED hardware or firmware implementation exists |
 
-```powershell
-# Terminal 1: FastAPI backend
-.\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+---
 
-# Terminal 2: Streamlit dashboard
-.\.venv\Scripts\python.exe -m streamlit run dashboard/app.py
-```
+## Directory Retention Note
 
-Save captures to `assets/images/`:
-- `dashboard-overview.png`
-- `dashboard-live-measurements.png`
-- `dashboard-historical-charts.png`
-- `dashboard-alert-history.png`
+- `assets/screenshots/.gitkeep` is **retained** because it is referenced in `docs/CIRCUIT_SIMULATION_AND_VERIFICATION_STRATEGY.md` as a reserved directory for future circuit/simulation verification captures.
