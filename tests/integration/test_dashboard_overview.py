@@ -35,17 +35,23 @@ class _StubClient:
             raise self._latest_exc
         return self._latest
 
+    def get_recent_readings(self, limit=50, device_id=None):
+        return {"items": [], "count": 0, "limit": limit, "storage_mode": "in_memory_only", "ordering": "oldest_to_newest"}
+
+    def get_active_alerts(self, device_id=None):
+        return {"alerts": [], "count": 0, "storage_mode": "in_memory_only"}
+
+    def get_alert_history(self, device_id=None):
+        return {"alerts": [], "count": 0, "ordering": "oldest_to_newest", "max_history_entries": 1000, "storage_mode": "in_memory_only"}
+
 
 def _run_app_with(stub: _StubClient) -> AppTest:
     with (
-        patch(
-            "dashboard.services.api_client.DashboardApiClient.get_health",
-            side_effect=stub.get_health,
-        ),
-        patch(
-            "dashboard.services.api_client.DashboardApiClient.get_latest_reading",
-            side_effect=stub.get_latest_reading,
-        ),
+        patch("dashboard.services.api_client.DashboardApiClient.get_health", side_effect=stub.get_health),
+        patch("dashboard.services.api_client.DashboardApiClient.get_latest_reading", side_effect=stub.get_latest_reading),
+        patch("dashboard.services.api_client.DashboardApiClient.get_recent_readings", side_effect=stub.get_recent_readings),
+        patch("dashboard.services.api_client.DashboardApiClient.get_active_alerts", side_effect=stub.get_active_alerts),
+        patch("dashboard.services.api_client.DashboardApiClient.get_alert_history", side_effect=stub.get_alert_history),
     ):
         at = AppTest.from_file(APP_PATH)
         at.run(timeout=10)
