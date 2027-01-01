@@ -215,3 +215,38 @@ def test_cli_scheduled_mode_and_fast_interval_flag(capsys: pytest.CaptureFixture
     assert len(lines) == 2
     parsed = json.loads(lines[0])
     assert parsed["source_type"] == "simulated"
+
+
+def test_emission_callback_error_isolated_and_prompt_shutdown() -> None:
+    errors: list[str] = []
+
+    def failing_emitter(_rec: dict[str, Any]) -> None:
+        raise RuntimeError("emit boom")
+
+    scheduler = SamplingScheduler(
+        assembler=_make_assembler(),
+        config=SchedulerConfig(interval_seconds=2.0),
+        on_record=failing_emitter,
+        on_error=lambda k, _d: errors.append(k),
+        wait_fn=lambda _ev, _d: False,
+    )
+    stats = scheduler.run_sync(max_samples=2)
+    assert stats.emission_errors == 2
+    assert stats.records_emitted == 0
+    assert errors == ["emission_error", "emission_error"]
+
+    # Prompt wake-up during long wait period + clean restart
+    long_sched = SamplingScheduler(
+        assembler=_make_assembler(),
+        config=SchedulerConfig(interval_seconds=30.0),
+    )
+    long_sched.start()
+    time.sleep(0.05)
+    t0 = time.monotonic()
+    assert long_sched.stop(timeout=2.0) is True
+    assert (time.monotonic() - t0) < 1.0
+    assert long_sched.is_running is False
+    # Can cleanly start and stop again
+    long_sched.start()
+    time.sleep(0.05)
+    assert long_sched.stop(timeout=2.0) is True

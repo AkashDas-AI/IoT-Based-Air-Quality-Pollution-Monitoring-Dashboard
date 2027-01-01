@@ -22,7 +22,9 @@ Coordinates repeated virtual sensor acquisition via `TelemetryAssembler` and val
 
 ## 2. Sampling Policy & Monotonic Timing
 
-- **Fixed-Rate with Overrun Protection:** Tracks elapsed ticks using **`time.monotonic()`** (immune to wall-clock jumps). If a cycle overruns `next_tick`, `stats.missed_cycles` is incremented and `next_tick` resets to `now + interval_seconds` (prevents overlapping jobs and burst catch-up).
+- **Policy:** **Monotonic interval scheduling with overrun resynchronization and no catch-up bursts** *(not strict fixed-rate scheduling)*.
+- **Normal Timing:** Tracks elapsed ticks with **`time.monotonic()`** (immune to wall-clock adjustments) and advances `next_tick += interval_seconds` after each cycle.
+- **Overrun Resynchronization:** If a cycle finishes past `next_tick`, `stats.missed_cycles` is incremented and `next_tick` is reset relative to the current monotonic time (`now + interval_seconds`). This prevents overlapping cycles and burst catch-up storms after delays.
 - **Actual UTC Timestamps:** Emitted record timestamps always come from `datetime.now(timezone.utc)` formatted in ISO 8601 UTC (`Z`). Delayed cycles never fabricate historical timestamps.
 - **Default Interval:** `5.0 s` (`DEFAULT_SAMPLING_INTERVAL_SECONDS`).
 - **DHT22 Minimum Interval Policy:** `enforce_dht22_min_interval=True` by default — rejects any `interval_seconds < 2.0 s` with `ValueError`. An explicit opt-out (`enforce_dht22_min_interval=False` / `--allow-fast-interval`) exists solely for software-only fast testing.
@@ -41,9 +43,12 @@ The software scheduler emits synchronized virtual snapshots at one configurable 
 ## 4. Validation & Error Handling
 
 - Every generated record passes through `validate_record()` before emission.
-- Invalid records are **never** emitted to `on_record`; they are routed to `on_error("validation_failed", result)` and counted in `stats.validation_failures`.
-- Exceptions in generation or validation are caught, counted (`generation_errors` / `validation_errors`), reported to `on_error`, and do not crash the scheduler loop.
-- Calling `start()` while running raises `RuntimeError`. Calling `stop()` before `start()` safely returns `False`.
+- **Error Categories & Counters (Loop Continues):**
+  - `generation_error` (`stats.generation_errors`) — exception raised while generating a record.
+  - `validation_exception` (`stats.validation_errors`) — unexpected exception raised inside the validator.
+  - `validation_failed` (`stats.validation_failures`) — record rejected by validation; never emitted to `on_record`.
+  - `emission_error` (`stats.emission_errors`) — exception raised inside `on_record`; record is **not** counted in `records_emitted`.
+- **Errors That Terminate Execution:** Unhandled exceptions raised inside `on_error` itself are **not** silently swallowed and propagate out to stop the scheduler; invalid `SchedulerConfig` / `max_samples` values fail immediately with `ValueError`; calling `start()` while running raises `RuntimeError`. Calling `stop()` before `start()` safely returns `False`.
 
 ---
 

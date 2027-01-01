@@ -5,11 +5,14 @@ validates every record via ``simulator.validation.validate_record`` before
 emitting it. Independent of HTTP, FastAPI, SQLite, and Streamlit.
 
 Scheduling policy:
-    Fixed-rate using ``time.monotonic()`` with overrun protection. If a cycle
-    finishes past its next scheduled tick, missed cycles are counted and the
-    next tick is reset to ``now + interval_seconds`` (no overlapping jobs or
-    burst catch-up). Telemetry timestamps always reflect actual UTC capture
-    time via ``datetime.now(timezone.utc)`` — never fabricated past times.
+    **Monotonic interval scheduling with overrun resynchronization and no
+    catch-up bursts.** Uses ``time.monotonic()`` for elapsed timing. Under
+    normal execution, ``next_tick`` advances by ``interval_seconds``. If a
+    cycle finishes past its next scheduled tick (overrun), missed cycles are
+    counted and ``next_tick`` is resynchronized to ``now + interval_seconds``
+    (preventing overlapping jobs and catch-up bursts). Telemetry timestamps
+    always reflect actual UTC capture time via ``datetime.now(timezone.utc)``
+    — never fabricated past times.
 
 Project Author: Akash Das
 """
@@ -65,6 +68,7 @@ class SchedulerStats:
     validation_failures: int = 0
     generation_errors: int = 0
     validation_errors: int = 0
+    emission_errors: int = 0
     missed_cycles: int = 0
 
 
@@ -74,7 +78,7 @@ ValidatorFn = Callable[[Any], ValidationResult]
 
 
 class SamplingScheduler:
-    """Thread-safe, fixed-rate monotonic sampling scheduler."""
+    """Thread-safe monotonic interval scheduler with overrun resynchronization."""
 
     def __init__(
         self,
@@ -131,9 +135,15 @@ class SamplingScheduler:
             self._report_error("validation_failed", result)
             return
 
-        self.stats.records_emitted += 1
         if self._on_record is not None:
-            self._on_record(result.data)
+            try:
+                self._on_record(result.data)
+            except Exception as exc:
+                self.stats.emission_errors += 1
+                self._report_error("emission_error", exc)
+                return
+
+        self.stats.records_emitted += 1
 
     def run_sync(self, max_samples: int | None = None) -> SchedulerStats:
         """Run the scheduling loop in the calling thread until stopped or max_samples reached."""
