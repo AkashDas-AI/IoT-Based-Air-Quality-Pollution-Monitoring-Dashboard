@@ -29,7 +29,7 @@ Compatible directly with the approved flat 10-field JSON telemetry contract (`so
 
 ## 3. Project-Defined Pollution Categories
 
-> **Important Distinction:** The categories and ranges below are **project-defined / educational particulate classifications** designed for monitoring and simulation feedback. They are **NOT official CPCB National AQI values or official CPCB category designations**.
+> **Important Distinction:** The categories and ranges below are **project-defined / educational particulate classifications** designed for monitoring and simulation feedback. They are **NOT official CPCB National AQI values or official CPCB category designations**. Using similarly named categories (e.g., `Good`, `Poor`, `Very Poor`) does **not** make these project thresholds equivalent to official CPCB classifications.
 
 Five ordered severity ranks are defined: `Good` (1), `Moderate` (2), `Poor` (3), `Very Poor` (4), and `Hazardous` (5).
 
@@ -83,10 +83,10 @@ All ranges are in **µg/m³** using continuous **closed/half-open boundaries** s
 
 Under India's **Central Pollution Control Board (CPCB) National Air Quality Index (NAQI)** launched in October 2014:
 
-- **Six Official Categories & Index Ranges:** `Good` (`0–50`), `Satisfactory` (`51–100`), `Moderately Polluted` (`101–200`), `Poor` (`201–300`), `Very Poor` (`301–400`), `Severe` (`401–500`).
-- **Official PM2.5 & PM10 Breakpoints (24-hr average, µg/m³):**
+- **Six Official Categories & AQI Index Ranges:** `Good` (`0–50`), `Satisfactory` (`51–100`), `Moderately Polluted` (`101–200`), `Poor` (`201–300`), `Very Poor` (`301–400`), `Severe` (`401–500`).
+- **Official PM2.5 & PM10 Concentration Breakpoints (24-hr average, µg/m³ — distinct from AQI index ranges):**
 
-| Official CPCB Category | AQI Range | PM2.5 (24-hr, µg/m³) | PM10 (24-hr, µg/m³) |
+| Official CPCB Category | AQI Index Range | PM2.5 Concentration (24-hr, µg/m³) | PM10 Concentration (24-hr, µg/m³) |
 | --- | --- | --- | --- |
 | Good | `0–50` | `0–30` | `0–50` |
 | Satisfactory | `51–100` | `31–60` | `51–100` |
@@ -97,8 +97,11 @@ Under India's **Central Pollution Control Board (CPCB) National Air Quality Inde
 
 - **Sub-Index Formula:**
   $$I_i = \frac{I_{\text{HI}} - I_{\text{LO}}}{B_{\text{HI}} - B_{\text{LO}}} \times (C_i - B_{\text{LO}}) + I_{\text{LO}}$$
-- **Overall AQI Rule:** Requires data for **at least 3 pollutants**, and **at least one must be `PM2.5` or `PM10`**. Overall AQI equals the maximum (worst) sub-index across eligible pollutants.
-- **Averaging Periods:** `24-hour` average for PM2.5, PM10, NO₂, SO₂, NH₃, Pb; `8-hour` average for CO and O₃.
+- **Official Data-Sufficiency & Averaging Rules (CPCB Methodology):**
+  - **Individual pollutant sub-index:** Requires a minimum of **16 hours of valid data** within the averaging window for a pollutant sub-index calculation.
+  - **Overall AQI:** Requires data for **at least 3 qualifying pollutants**, and **at least one of those 3 pollutants must be `PM2.5` or `PM10`**. Overall AQI equals the maximum (worst) sub-index across eligible pollutants.
+  - **Combined distinction:** Satisfying the **16-hour valid-data requirement** for one or two pollutants does **NOT** satisfy the **3-pollutant requirement** needed for an overall official AQI.
+  - **Averaging Periods:** `24-hour` average for `PM2.5`, `PM10`, `NO₂`, `SO₂`, `NH₃`, and `Pb`; `8-hour` average for `CO` and `O₃`.
 
 ---
 
@@ -106,9 +109,10 @@ Under India's **Central Pollution Control Board (CPCB) National Air Quality Inde
 
 | CPCB Requirement | Current Project Telemetry | Satisfied? |
 | --- | --- | --- |
+| **Minimum 16 hrs valid data per sub-index** | Single instantaneous / 5-second virtual samples (no historical DB yet) | **No** |
 | **≥ 3 qualifying pollutants** (incl. PM2.5 or PM10) | Only 2 particulate estimates (`pm2_5`, `pm10`) + uncalibrated MQ signals | **No** |
-| **24-hour averaging window** for PM2.5 / PM10 | Single instantaneous / 5-second virtual samples (no historical DB yet) | **No** |
-| **Calibrated / validated concentrations** | Simulated estimates (future low-cost PMS5003 estimates) | **No** |
+| **24-hour averaging window** for PM2.5 / PM10 | Single instantaneous / 5-second virtual samples | **No** |
+| **Validated regulatory-grade evidence** | Simulated estimates (future low-cost PMS5003 estimates) | **No** |
 | **No raw MQ substitution** | `mq135_signal` / `mq2_signal` are broad-response only | **Excluded by rule** |
 
 **Conclusion:** **Official CPCB National AQI CANNOT currently be calculated.** Any future official-AQI output field must report **`status = "unavailable"`** until valid calibrated data, ≥ 3 qualifying pollutants, and 24-hour averaging windows are available. Never claim 5-second readings produce a valid official daily AQI.
@@ -156,11 +160,19 @@ Under India's **Central Pollution Control Board (CPCB) National Air Quality Inde
 
 ## 13. Authoritative References
 
-| Organization | Document / Page Title | URL | Scope |
-| --- | --- | --- | --- |
-| **Central Pollution Control Board (CPCB), India** | *National Air Quality Index (NAQI)* | https://cpcb.gov.in/ | Official Indian AQI framework, pollutants, and averaging periods |
-| **Swechha (CPCB Summary)** | *National Air Quality Index Rules Summary* | https://swechha.in/ | 3-pollutant rule (incl. PM2.5/PM10) & worst sub-index principle |
-| **In-Air (CPCB Breakpoints Ref)** | *India CPCB AQI Breakpoints Reference* | https://in-air.in/ | 24-hr PM2.5 & PM10 breakpoint table (`0–500` index) |
+### Primary Official CPCB Sources
+1. **Central Pollution Control Board (CPCB)** — *How is AQI calculated?*  
+   https://www.cpcb.nic.in/displaypdf.php?id=bmF0aW9uYWwtYWlyLXF1YWxpdHktaW5kZXgvSG93X0FRSV9DYWxjdWxhdGVkLnBkZg%3D%3D
+2. **Central Pollution Control Board (CPCB)** — *About National Air Quality Index*  
+   https://www.cpcb.gov.in/displaypdf.php?id=bmF0aW9uYWwtYWlyLXF1YWxpdHktaW5kZXgvQWJvdXRfQVFJLnBkZg%3D%3D
+3. **Central Pollution Control Board (CPCB)** — *National Air Quality Index, Final Technical Report*  
+   https://app.cpcbccr.com/ccr_docs/FINAL-REPORT_AQI_.pdf
+
+### Supplementary Secondary References
+- **Swechha** — *National Air Quality Index Rules Summary:* https://swechha.in/
+- **In-Air** — *India CPCB AQI Breakpoints Reference:* https://in-air.in/
+
+> *Verification Note:* Primary CPCB PDFs are cited directly as requested; secondary summaries are retained solely as supplementary cross-references. Live remote PDF fetching is restricted in the offline sandbox environment, so breakpoint tables cross-check the previously retrieved CPCB summary values without silent rounding or modification.
 
 ---
 
