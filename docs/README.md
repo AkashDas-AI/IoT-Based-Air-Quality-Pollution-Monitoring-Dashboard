@@ -3,7 +3,7 @@
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
 - **Entry Point:** `docs/README.md`
-- **Current Status:** Phase 9 – Visualization and Report Generation **READY FOR OWNER APPROVAL** (Tasks 1–7 Complete; `243/243` Passing — [PHASE_NINE_AUDIT_REPORT.md](PHASE_NINE_AUDIT_REPORT.md))
+- **Current Status:** Pre-Phase 10 Final Consolidated Documentation (`243/243` Passing · `12/14` Screenshots Verified · Ready for GitHub Publishing)
 - **Last Updated:** 2027-01-01
 
 ---
@@ -167,8 +167,8 @@ All technical documentation lives exclusively inside `docs/`.
 
 ## Project Status
 
-- **Current Phase:** Phase 9 – Visualization and Report Generation (**READY FOR OWNER APPROVAL** — Tasks 1–7 audited in [PHASE_NINE_AUDIT_REPORT.md](PHASE_NINE_AUDIT_REPORT.md))
-- **Implemented & Tested:** Python virtual sensor simulator (`--count` and `--continuous`), validation, scheduler, HTTPX transport, FastAPI `v1` endpoints (health, ingestion, latest/recent/history, alerts/history/acknowledge), project-defined PM2.5/PM10 classifier, official CPCB AQI data-readiness evaluator, SQLite persistence (`telemetry_readings`, `alerts`, `alert_events`, `schema_migrations`), restart recovery, and Streamlit + Plotly dashboard (`223 passed, 15 warnings`).
+- **Current Phase:** Pre-Phase 10 Final Consolidation (Phases 1–9 complete; audited in [PHASE_EIGHT_AUDIT_REPORT.md](PHASE_EIGHT_AUDIT_REPORT.md) and [PHASE_NINE_AUDIT_REPORT.md](PHASE_NINE_AUDIT_REPORT.md))
+- **Implemented & Tested:** Python virtual sensor simulator (`--count` and `--continuous`), validation, scheduler, HTTPX transport, FastAPI `v1` endpoints (health, ingestion, latest/recent/history, alerts/history/acknowledge, CSV/TXT report downloads), project-defined PM2.5/PM10 classifier, official CPCB AQI data-readiness evaluator, SQLite persistence (`telemetry_readings`, `alerts`, `alert_events`, `schema_migrations`), restart recovery, dark-themed Streamlit + Plotly dashboard, and `12/14` verified screenshots (`243 passed, 15 warnings in 11.85s`).
 - **Dependencies Installed:** Baseline Python packages installed in `.venv` from `requirements.txt` (verified; stdlib `sqlite3`).
 - **Hardware / Firmware (Deferred Future Version):** Arduino IDE, ESP32 board core, physical sensors, firmware, and Serial Monitor testing are **deferred** and not installed/verified.
 - **Not Implemented Yet:** Official numeric CPCB AQI calculation, CSV/TXT report generation (Phase 9), external notifications, cloud hosting, MQTT, WebSocket, and GitHub publishing (Phase 10).

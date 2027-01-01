@@ -63,9 +63,9 @@ The telemetry schema stores two distinct UTC timestamps:
 
 ---
 
-## Planned Telemetry Payload Format (Aligned Logical Contract)
+## Implemented Telemetry Payload Format (Flat 10-Field Contract)
 
-> Illustrative proposed contract only — not implemented yet. See [SENSOR_DATA_CONTRACT_AND_COMPATIBILITY.md](SENSOR_DATA_CONTRACT_AND_COMPATIBILITY.md).
+> Implemented & tested across `simulator/`, `POST /api/v1/readings`, and SQLite persistence. See [SENSOR_DATA_CONTRACT_AND_COMPATIBILITY.md](SENSOR_DATA_CONTRACT_AND_COMPATIBILITY.md).
 
 ```json
 {
