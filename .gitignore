@@ -54,3 +54,6 @@ desktop.ini
 
 # Private personal interview preparation notes (never publish to GitHub)
 docs/interview-preparation/
+
+# Local-only environment cleanup and restoration guide (never publish to GitHub)
+docs/LOCAL_CLEANUP_AND_RESTORATION.md
