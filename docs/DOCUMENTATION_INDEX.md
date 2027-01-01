@@ -4,7 +4,7 @@
 - **Author:** Akash Das
 - **Documentation Directory:** `docs/`
 - **Main Entry Point:** [README.md](README.md)
-- **Current Status:** Phase 4 – Task 2 IMPLEMENTED – TESTED (Task 3 Not Started)
+- **Current Status:** Phase 4 – Task 3 IMPLEMENTED – TESTED (Task 4 Not Started)
 - **Last Updated:** 2027-01-01
 
 ---
@@ -39,6 +39,7 @@ This directory is the single source of truth for all technical documentation of 
 | [VIRTUAL_SENSOR_SIMULATION.md](VIRTUAL_SENSOR_SIMULATION.md) | Software-based virtual sensor simulation, fault/threshold profiles, and hardware toggle | Task 1 Implemented |
 | [VIRTUAL_SENSOR_ACQUISITION_IMPLEMENTATION.md](VIRTUAL_SENSOR_ACQUISITION_IMPLEMENTATION.md) | Implemented Python virtual sensor acquisition package, CLI usage, sample output, and pytest results | IMPLEMENTED – TESTED |
 | [SENSOR_READING_VALIDATION.md](SENSOR_READING_VALIDATION.md) | Implemented standalone telemetry validation module, rules, error structures, batch validation, and pytest results | IMPLEMENTED – TESTED |
+| [SENSOR_SAMPLING_AND_SCHEDULING.md](SENSOR_SAMPLING_AND_SCHEDULING.md) | Implemented monotonic sampling scheduler, DHT22 2 s policy, CLI scheduled mode, and pytest results | IMPLEMENTED – TESTED |
 | [AQI_AND_ALERT_ENGINE.md](AQI_AND_ALERT_ENGINE.md) | AQI calculation methodology, pollution threshold logic, and alert generation system | Planned |
 | [DATABASE_DESIGN.md](DATABASE_DESIGN.md) | Schema design, entity relationships, indexing, and data retention policy | Planned |
 | [API_REFERENCE.md](API_REFERENCE.md) | REST and real-time API endpoints, payload contracts, and error handling | Planned |
@@ -62,7 +63,7 @@ This directory is the single source of truth for all technical documentation of 
 | Phase 1 | Environment Setup | READY FOR REVIEW (Simulation-First) | `CONFIGURATION_AND_DEPENDENCIES.md`, `EXECUTION_LOG.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `DEBUGGING_AND_KNOWN_ISSUES.md`, `PROJECT_CONTEXT.md`, `PROJECT_OVERVIEW.md`, `README.md`, `GIT_WORKFLOW.md` |
 | Phase 2 | Sensor and Component Selection | Audited (`PHASE_TWO_AUDIT_REPORT.md`) | `SENSOR_AND_COMPONENT_SELECTION_CRITERIA.md`, `SELECTED_SENSORS_AND_SPECIFICATIONS.md`, `CONTROLLER_AND_COMMUNICATION_ARCHITECTURE.md`, `SOFTWARE_COMPONENT_SELECTION.md`, `SENSOR_DATA_CONTRACT_AND_COMPATIBILITY.md`, `PHASE_TWO_AUDIT_REPORT.md`, `README.md`, `DOCUMENTATION_INDEX.md`, `EXECUTION_LOG.md` |
 | Phase 3 | Circuit Design and Simulation | Closed / Approved (`PHASE_THREE_AUDIT_REPORT.md`) | `ESP32_BOARD_SELECTION_AND_REQUIREMENTS.md`, `ESP32_GPIO_AND_SENSOR_PIN_MAPPING.md`, `SENSOR_POWER_SUPPLY_AND_ELECTRICAL_CONNECTIONS.md`, `COMPLETE_CIRCUIT_ARCHITECTURE.md`, `CIRCUIT_SIMULATION_AND_VERIFICATION_STRATEGY.md`, `PHASE_THREE_AUDIT_REPORT.md`, `HARDWARE_AND_CIRCUIT_DESIGN.md`, `README.md`, `DOCUMENTATION_INDEX.md`, `EXECUTION_LOG.md` |
-| Phase 4 | Sensor Data Reading | Task 2 IMPLEMENTED – TESTED (Task 3 Not Started) | `VIRTUAL_SENSOR_ACQUISITION_IMPLEMENTATION.md`, `SENSOR_READING_VALIDATION.md`, `VIRTUAL_SENSOR_SIMULATION.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `README.md`, `DOCUMENTATION_INDEX.md`, `EXECUTION_LOG.md` |
+| Phase 4 | Sensor Data Reading | Task 3 IMPLEMENTED – TESTED (Task 4 Not Started) | `VIRTUAL_SENSOR_ACQUISITION_IMPLEMENTATION.md`, `SENSOR_READING_VALIDATION.md`, `SENSOR_SAMPLING_AND_SCHEDULING.md`, `VIRTUAL_SENSOR_SIMULATION.md`, `TESTING_AND_VALIDATION_REPORTS.md`, `README.md`, `DOCUMENTATION_INDEX.md`, `EXECUTION_LOG.md` |
 | Phase 5 | AQI and Pollution Threshold Logic | Not Started | Pending |
 | Phase 6 | Alert Generation | Not Started | Pending |
 | Phase 7 | Dashboard Integration | Not Started | Pending |

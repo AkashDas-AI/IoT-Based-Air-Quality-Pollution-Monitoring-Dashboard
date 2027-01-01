@@ -11,7 +11,7 @@
 
 The Python virtual sensor simulator enables full end-to-end development, testing, dashboard validation, threshold verification, and report testing **without requiring physical ESP32 hardware**. It sends telemetry over **HTTP REST** to the **FastAPI** backend using the exact same data contract as physical ESP32 nodes.
 
-> **Implementation Status (Phase 4 – Task 1):** Standalone virtual sensor acquisition is now **implemented and unit-tested** (`simulator/`, CLI JSON Lines output). See [VIRTUAL_SENSOR_ACQUISITION_IMPLEMENTATION.md](VIRTUAL_SENSOR_ACQUISITION_IMPLEMENTATION.md). HTTP transmission to FastAPI, SQLite persistence, alerts, and dashboard integration remain pending subsequent tasks/phases.
+> **Implementation Status (Phase 4 – Tasks 1–3):** Standalone virtual sensor acquisition (`simulator/`), telemetry validation (`simulator/validation.py`), and monotonic sampling scheduler (`simulator/scheduler.py` + CLI) are **implemented and unit-tested**. See [VIRTUAL_SENSOR_ACQUISITION_IMPLEMENTATION.md](VIRTUAL_SENSOR_ACQUISITION_IMPLEMENTATION.md), [SENSOR_READING_VALIDATION.md](SENSOR_READING_VALIDATION.md), and [SENSOR_SAMPLING_AND_SCHEDULING.md](SENSOR_SAMPLING_AND_SCHEDULING.md). HTTP transmission to FastAPI, SQLite persistence, alerts, and dashboard integration remain pending subsequent tasks/phases.
 
 ---
 

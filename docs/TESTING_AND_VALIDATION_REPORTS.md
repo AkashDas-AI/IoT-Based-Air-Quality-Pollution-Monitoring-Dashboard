@@ -43,6 +43,7 @@
 | 2026-12-31 | Phase 1 | Arduino IDE & ESP32 board package check *(Deferred)* | DEFERRED (NOT INSTALLED) | Confirmed outside sandbox: Arduino IDE exe missing and `packages\esp32\hardware` missing. Under the simulation-first Phase 1 policy, hardware/firmware tools are deferred and do not block Phase 1. |
 | 2027-01-01 | Phase 4 – Task 1 | Virtual sensor acquisition unit tests (`pytest`) | PASS | `7 passed in 0.11s` — verified 10-field flat contract, UTC timestamps, bounds, PM ordering, 5 scenarios, deterministic seeding, `None`/`null` missing values, invalid inputs, and CLI output |
 | 2027-01-01 | Phase 4 – Task 2 | Sensor validation + full unit test suite (`pytest tests/unit`) | PASS | `26 passed in 0.09s` (19 new validation cases + 7 preserved Task 1 acquisition tests) — verified metadata, UTC timestamps, `None` preservation, type/bool/NaN/Inf rejection, bounds, PM ordering & partial missing PM, non-mutation, and batch validation |
+| 2027-01-01 | Phase 4 – Task 3 | Sampling scheduler + full unit test suite (`pytest tests/unit`) | PASS | `35 passed in 0.21s` (9 new scheduler/CLI cases + 19 Task 2 validation + 7 Task 1 acquisition) — verified intervals, DHT22 2 s policy, UTC timestamps, validation gating, exception handling, overrun detection, start/stop lifecycle, seeding, and CLI scheduled mode |
 | 2026-12-31 | Phase 1 | Directory structure & `.gitkeep` check | PASS | 18 organizational leaf directories created with `.gitkeep`; zero application source code created |
 
 ---
