@@ -2,7 +2,7 @@
 
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
-- **Status:** Phase 8 – Task 5 Historical Query API Operational in SQLite (`GET /api/v1/readings/history`; see [SQLITE_DATABASE_ARCHITECTURE.md](SQLITE_DATABASE_ARCHITECTURE.md))
+- **Status:** Phase 8 – Task 6 End-to-End SQLite Persistence Verified (`223/223` passing; see [SQLITE_DATABASE_ARCHITECTURE.md](SQLITE_DATABASE_ARCHITECTURE.md))
 - **Last Updated:** 2027-01-01
 
 ---

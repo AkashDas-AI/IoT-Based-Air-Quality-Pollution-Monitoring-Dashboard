@@ -3,7 +3,7 @@
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author / Project Owner:** Akash Das
 - **Phase / Task:** Phase 7 – Task 1 (Dashboard Architecture & UI Design Specification)
-- **Status:** Tasks 1–5 Implemented (`dashboard/app.py`, status, KPIs, pollution, alert panel + ack, Plotly charts — [DASHBOARD_ALERTS_AND_HISTORICAL_CHARTS.md](DASHBOARD_ALERTS_AND_HISTORICAL_CHARTS.md); SQLite persistence is Phase 8)
+- **Status:** Phase 8 – Task 6 Updated for SQLite Persistence Labels (`charts.py` displays `"Persisted Telemetry History"` & `"Measurement Timestamp (UTC)"`; `alert_panel.py` displays dynamic backend `storage_mode: sqlite`)
 - **Last Updated:** 2027-01-01
 
 ---

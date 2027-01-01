@@ -2,7 +2,7 @@
 
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
-- **Status:** Phase 8 – Task 5 Implemented (Historical Telemetry Query API Operational)
+- **Status:** Phase 8 – Task 6 End-to-End Persistence Verified (`223/223` passing)
 - **Last Updated:** 2027-01-01
 
 ---
@@ -57,7 +57,7 @@ The telemetry schema stores two distinct UTC timestamps:
 - Matches existing SQLite indexes (`idx_telemetry_received_id`, `idx_telemetry_device_received_id`).
 - Guarantees reliable lexicographical range filtering and sorting (mixed `+00:00`, `.sss`, and `Z` strings in `sensor_timestamp` can misorder under raw SQLite text comparisons).
 - Query parameters `start_time` / `end_time` accept UTC `Z` or `+00:00` and are normalized to whole-second UTC before inclusive comparison against `received_at`.
-- **Known limitation:** `dashboard/components/charts.py` plots `data["timestamp"]` (falling back to `received_at`) and currently displays the legacy subtitle `"Retained In-Memory Window"` even though the backend uses SQLite. Measurement-time filtering requires a normalized indexed `sensor_timestamp` column (deferred).
+- **Dashboard label alignment (Task 6):** `dashboard/components/charts.py` now labels charts `"Persisted Telemetry History"` with x-axis `"Measurement Timestamp (UTC)"` and dynamically displays backend-reported `storage_mode` (`sqlite`). Measurement-time range filtering on `GET /api/v1/readings/history` remains deferred (requires a canonical UTC normalized `sensor_timestamp` column and index).
 
 ---
 

@@ -2,8 +2,8 @@
 
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
-- **Status:** Planned
-- **Last Updated:** 2026-12-31
+- **Status:** Phase 8 – Task 6 End-to-End SQLite Data Logging Verified (Simulation-First; Hardware Deferred)
+- **Last Updated:** 2027-01-01
 
 ---
 

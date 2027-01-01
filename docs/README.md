@@ -3,7 +3,7 @@
 - **Project:** IoT-Based Air Quality & Pollution Monitoring Dashboard
 - **Author:** Akash Das
 - **Entry Point:** `docs/README.md`
-- **Current Status:** Phase 8 – Task 5 IMPLEMENTED – TESTED (SQLite Historical Query API & Validation Audit Complete; `221/221` Passing)
+- **Current Status:** Phase 8 – Task 6 IMPLEMENTED – TESTED (E2E Persistent Data Logging Verified; `223/223` Passing)
 - **Last Updated:** 2027-01-01
 
 ---
