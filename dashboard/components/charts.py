@@ -1,6 +1,6 @@
-"""Historical Plotly charts built strictly from ``GET /api/v1/readings/recent``.
+"""Historical Plotly charts built from ``GET /api/v1/readings/recent``.
 
-Displays only the bounded in-memory telemetry window returned by the backend.
+Displays the bounded recent telemetry window returned by the backend (SQLite-backed).
 Missing measurements remain ``None`` (plotted as gaps, never replaced with ``0``).
 Does NOT recalculate pollution classifications or invent historical records.
 
@@ -139,8 +139,8 @@ def build_metric_figure(
         ]
     )
     fig.update_layout(
-        title=f"{title} ({unit}) — Retained In-Memory Window",
-        xaxis_title="Timestamp (UTC)",
+        title=f"{title} ({unit}) — Persisted Telemetry History",
+        xaxis_title="Measurement Timestamp (UTC)",
         yaxis_title=f"{title} ({unit})",
         hovermode="x unified",
         margin=dict(l=40, r=20, t=50, b=40),
@@ -172,7 +172,7 @@ def build_classification_figure(series: list[dict[str, Any]]) -> go.Figure | Non
     )
     fig.update_layout(
         title="Pollution Classification History (Project-Defined Educational)",
-        xaxis_title="Timestamp (UTC)",
+        xaxis_title="Measurement Timestamp (UTC)",
         yaxis_title="Category Rank (1=Good .. 5=Hazardous)",
         yaxis=dict(tickmode="array", tickvals=[1, 2, 3, 4, 5], ticktext=["Good", "Moderate", "Poor", "Very Poor", "Hazardous"]),
         margin=dict(l=40, r=20, t=50, b=40),
@@ -186,13 +186,19 @@ def render_historical_charts(
     recent_error: str | None,
     limit: int,
 ) -> None:
-    """Render tabbed historical Plotly visualizations from retained in-memory telemetry."""
+    """Render tabbed historical Plotly visualizations from persisted backend telemetry."""
     import streamlit as st
 
-    st.subheader("Historical Telemetry Charts (Retained In-Memory Window)")
+    storage_mode = (
+        str(recent_payload.get("storage_mode"))
+        if isinstance(recent_payload, Mapping) and recent_payload.get("storage_mode")
+        else "unknown"
+    )
+    st.subheader("Historical Telemetry Charts (Persisted Telemetry History)")
     st.caption(
-        f"Showing up to `{limit}` most recent accepted records from backend memory "
-        "(`storage_mode: in_memory_only`). Not durable SQLite storage — cleared on backend restart."
+        f"Showing up to `{limit}` most recent accepted records from backend storage "
+        f"(`storage_mode: {storage_mode}`). Plotted on sensor measurement timestamps "
+        "(`timestamp`, falling back to server `received_at` when absent)."
     )
 
     if recent_error is not None:
@@ -201,7 +207,7 @@ def render_historical_charts(
 
     series = extract_chart_series(recent_payload)
     if not series:
-        st.info("No retained telemetry records with valid UTC timestamps available yet.")
+        st.info("No persisted telemetry records with valid UTC timestamps available yet.")
         return
 
     tab_labels = [title for _, title, _ in CHART_SPECS] + ["Classification History"]
@@ -211,13 +217,13 @@ def render_historical_charts(
         with tab:
             fig = build_metric_figure(series, field, title, unit)
             if fig is None:
-                st.info(f"No valid {title} observations in the retained telemetry window.")
+                st.info(f"No valid {title} observations in the fetched telemetry window.")
             else:
                 st.plotly_chart(fig, width="stretch")
 
     with tabs[-1]:
         cls_fig = build_classification_figure(series)
         if cls_fig is None:
-            st.info("No classified telemetry records available in the retained window.")
+            st.info("No classified telemetry records available in the fetched window.")
         else:
             st.plotly_chart(cls_fig, width="stretch")

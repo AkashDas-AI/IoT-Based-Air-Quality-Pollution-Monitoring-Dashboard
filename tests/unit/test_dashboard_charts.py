@@ -63,7 +63,8 @@ def test_build_metric_and_classification_figures() -> None:
     assert fig_single is not None
     assert fig_single.data[0].mode == "markers"
     assert "µg/m³" in fig_single.layout.yaxis.title.text
-    assert "In-Memory" in fig_single.layout.title.text
+    assert "Persisted Telemetry History" in fig_single.layout.title.text
+    assert "Measurement Timestamp (UTC)" in fig_single.layout.xaxis.title.text
 
     # Multiple points with None keep connectgaps=False
     multi = extract_chart_series(

@@ -149,21 +149,22 @@ def render_alert_panel(
                             st.caption("Already acknowledged")
 
     st.divider()
-    st.subheader("Alert History (Resolved — In-Memory Only)")
+    st.subheader("Alert History (Resolved)")
     if history_error is not None:
         st.error(f"Unable to load alert history: {history_error}")
     elif not isinstance(history_payload, Mapping) or not isinstance(history_payload.get("alerts"), list):
         st.error("Invalid alert history response from backend.")
     else:
         hist_rows = build_alert_rows(history_payload["alerts"])
+        storage_mode = str(history_payload.get("storage_mode") or "unknown")
         ordering = str(history_payload.get("ordering") or "oldest_to_newest")
         max_entries = history_payload.get("max_history_entries", NOT_AVAILABLE)
         st.caption(
-            f"Storage: `in_memory_only` · Ordering: `{ordering}` · "
+            f"Storage: `{storage_mode}` · Ordering: `{ordering}` · "
             f"Max entries: `{max_entries}` · External notifications are not sent."
         )
         if not hist_rows:
-            st.info("No resolved alerts recorded in this backend session yet.")
+            st.info("No resolved alerts recorded yet.")
         else:
             table_data = [
                 {
